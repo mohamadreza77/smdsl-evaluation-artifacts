@@ -1,0 +1,21 @@
+Vue 2 -> Vue 3 SMDSL Concrete Model Validation
+====================================================
+Model: Vue2ToVue3_EvaluationCase.model
+Validation scope: XML well-formedness; unique xmi:id; internal reference resolution; required fields/cardinalities for key SMDSL constructs; enum sanity checks.
+Note: This is structural/metamodel-aware validation, not execution by an EMF runtime.
+
+Features (top-level + nested): 194
+Top-level mappings: 12
+Transformations: 65
+Bridges: 1
+Preservations: 1
+SemanticEffects: 16
+FullAutomation: 10
+OperatorHelp: 44
+NoDirectMapping: 11
+ApplicabilityConditions: 32
+PreMigrationRequirements: 4
+Strategy steps: 5
+Evidence-record MKIs: 104
+
+RESULT: PASS - 0 structural/reference issues found.

@@ -1,0 +1,460 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<smdsl_updated_updated_prefix:Migration xmlns:smdsl_updated_updated_prefix="smdsl_updated_updated_uri" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmi:version="2.0" xmi:id="_m0001" name="Vue2-to-Vue3-SMDSL-Evaluation">
+  <source xmi:id="_p0001" name="Vue 2.x application">
+    <features xmi:id="_f0001" name="Migration Baseline and Compatibility">
+      <nestedFeatures xmi:id="_f0002" name="Existing Vue 2 application"/>
+      <nestedFeatures xmi:id="_f0003" name="Vue 2 dependencies"/>
+      <nestedFeatures xmi:id="_f0004" name="vue-template-compiler"/>
+      <nestedFeatures xmi:id="_f0005" name="Vue 2 compatibility behavior"/>
+      <nestedFeatures xmi:id="_f0006" name="Deprecated named/scoped slot syntax"/>
+      <nestedFeatures xmi:id="_f0007" name="Vue 2 internal/undocumented API dependencies"/>
+      <nestedFeatures xmi:id="_f0008" name="IE11 support requirement"/>
+      <nestedFeatures xmi:id="_f0009" name="Custom Vue 2 SSR setup"/>
+      <nestedFeatures xmi:id="_f0010" name="Vue Router 3"/>
+      <nestedFeatures xmi:id="_f0011" name="Vuex 3"/>
+      <nestedFeatures xmi:id="_f0012" name="Vue CLI / webpack toolchain"/>
+    </features>
+    <features xmi:id="_f0013" name="Global and Application APIs">
+      <nestedFeatures xmi:id="_f0014" name="new Vue() root instance"/>
+      <nestedFeatures xmi:id="_f0015" name="Vue.config"/>
+      <nestedFeatures xmi:id="_f0016" name="Vue.component"/>
+      <nestedFeatures xmi:id="_f0017" name="Vue.directive"/>
+      <nestedFeatures xmi:id="_f0018" name="Vue.mixin"/>
+      <nestedFeatures xmi:id="_f0019" name="Vue.use"/>
+      <nestedFeatures xmi:id="_f0020" name="Vue.prototype"/>
+      <nestedFeatures xmi:id="_f0021" name="Vue.extend"/>
+      <nestedFeatures xmi:id="_f0022" name="Vue.config.productionTip"/>
+      <nestedFeatures xmi:id="_f0023" name="Vue.config.ignoredElements"/>
+      <nestedFeatures xmi:id="_f0024" name="Vue.observable"/>
+      <nestedFeatures xmi:id="_f0025" name="Vue.set / Vue.delete / $set / $delete"/>
+      <nestedFeatures xmi:id="_f0181" name="non-mutating global Vue APIs"/>
+      <nestedFeatures xmi:id="_f0188" name="Vue.config.devtools"/>
+    <nestedFeatures xmi:id="_f0190" name="Vue.util private API"/><nestedFeatures xmi:id="_f0191" name="Vue.config.silent"/></features>
+    <features xmi:id="_f0026" name="Template Directives and Events">
+      <nestedFeatures xmi:id="_f0027" name="component v-model value prop"/>
+      <nestedFeatures xmi:id="_f0028" name="component v-model input event"/>
+      <nestedFeatures xmi:id="_f0029" name="component model option"/>
+      <nestedFeatures xmi:id="_f0030" name="v-bind .sync"/>
+      <nestedFeatures xmi:id="_f0031" name="v-if/v-else manual keys"/>
+      <nestedFeatures xmi:id="_f0032" name="template v-for child key"/>
+      <nestedFeatures xmi:id="_f0033" name="same-element v-if + v-for"/>
+      <nestedFeatures xmi:id="_f0034" name="v-bind object merge semantics"/>
+      <nestedFeatures xmi:id="_f0035" name="v-on .native"/>
+      <nestedFeatures xmi:id="_f0036" name="undeclared component events"/>
+      <nestedFeatures xmi:id="_f0037" name="numeric keyCode modifiers"/>
+      <nestedFeatures xmi:id="_f0038" name="config.keyCodes"/>
+      <nestedFeatures xmi:id="_f0039" name="plain template behavior"/>
+      <nestedFeatures xmi:id="_f0182" name="plain &lt;template&gt; without special directive"/>
+    <nestedFeatures xmi:id="_f0193" name="Vue 2 compiler whitespace default"/></features>
+    <features xmi:id="_f0040" name="Components">
+      <nestedFeatures xmi:id="_f0041" name="functional:true component option"/>
+      <nestedFeatures xmi:id="_f0042" name="functional SFC template attribute"/>
+      <nestedFeatures xmi:id="_f0043" name="Vue 2 async component factory"/>
+      <nestedFeatures xmi:id="_f0044" name="async component component option"/>
+      <nestedFeatures xmi:id="_f0045" name="resolve/reject async loader"/>
+      <nestedFeatures xmi:id="_f0046" name="implicit component event contract"/>
+      <nestedFeatures xmi:id="_f0183" name="root/native listener re-emission pattern"/>
+    </features>
+    <features xmi:id="_f0047" name="Render, Slots, Listeners, Attributes">
+      <nestedFeatures xmi:id="_f0048" name="render(h) contextual h"/>
+      <nestedFeatures xmi:id="_f0049" name="string component name in render function"/>
+      <nestedFeatures xmi:id="_f0050" name="nested VNode data object"/>
+      <nestedFeatures xmi:id="_f0051" name="$scopedSlots"/>
+      <nestedFeatures xmi:id="_f0052" name="slot values"/>
+      <nestedFeatures xmi:id="_f0053" name="$listeners"/>
+      <nestedFeatures xmi:id="_f0054" name="$attrs excluding class/style"/>
+      <nestedFeatures xmi:id="_f0055" name="inheritAttrs:false Vue 2 behavior"/>
+    </features>
+    <features xmi:id="_f0056" name="Custom Elements and Directives">
+      <nestedFeatures xmi:id="_f0057" name="Vue.config.ignoredElements runtime custom-element config"/>
+      <nestedFeatures xmi:id="_f0058" name="special is on native/non-component elements"/>
+      <nestedFeatures xmi:id="_f0059" name="Vue 2 custom directive hooks"/>
+      <nestedFeatures xmi:id="_f0060" name="binding.expression"/>
+    </features>
+    <features xmi:id="_f0061" name="Reactivity, Data, Props, Watchers">
+      <nestedFeatures xmi:id="_f0062" name="plain root data object"/>
+      <nestedFeatures xmi:id="_f0063" name="deep data merge from mixins/extends"/>
+      <nestedFeatures xmi:id="_f0064" name="props default factory this access"/>
+      <nestedFeatures xmi:id="_f0065" name="array watcher mutation behavior"/>
+      <nestedFeatures xmi:id="_f0066" name="Vue 2 getter/setter reactivity limitation"/>
+      <nestedFeatures xmi:id="_f0184" name="Options API component authoring"/>
+    </features>
+    <features xmi:id="_f0067" name="Removed APIs and Patterns">
+      <nestedFeatures xmi:id="_f0068" name="instance event emitter $on/$off/$once"/>
+      <nestedFeatures xmi:id="_f0069" name="Vue-instance event bus"/>
+      <nestedFeatures xmi:id="_f0070" name="filters"/>
+      <nestedFeatures xmi:id="_f0071" name="global filters"/>
+      <nestedFeatures xmi:id="_f0072" name="inline-template"/>
+      <nestedFeatures xmi:id="_f0073" name="$children"/>
+      <nestedFeatures xmi:id="_f0074" name="propsData"/>
+      <nestedFeatures xmi:id="_f0075" name="manual $destroy"/>
+    </features>
+    <features xmi:id="_f0076" name="DOM, Transitions, Lifecycle">
+      <nestedFeatures xmi:id="_f0077" name="v-enter / v-leave transition classes"/>
+      <nestedFeatures xmi:id="_f0078" name="transition as reusable component root behavior"/>
+      <nestedFeatures xmi:id="_f0079" name="TransitionGroup implicit span wrapper"/>
+      <nestedFeatures xmi:id="_f0080" name="Vue 2 mount element replacement"/>
+      <nestedFeatures xmi:id="_f0081" name="hook: vnode lifecycle listeners"/>
+      <nestedFeatures xmi:id="_f0082" name="beforeDestroy / destroyed"/>
+    <nestedFeatures xmi:id="_f0192" name="instance hook:x lifecycle events"/></features>
+    <features xmi:id="_f0083" name="Ecosystem Tooling">
+      <nestedFeatures xmi:id="_f0084" name="Vetur"/>
+      <nestedFeatures xmi:id="_f0085" name="VuePress"/>
+      <nestedFeatures xmi:id="_f0086" name="@vue/babel-preset-jsx"/>
+    </features>
+  </source>
+  <target xmi:id="_p0002" name="Vue 3.x application">
+    <features xmi:id="_f0087" name="Migration Baseline and Compatibility">
+      <nestedFeatures xmi:id="_f0088" name="Vue 3 application"/>
+      <nestedFeatures xmi:id="_f0089" name="@vue/compat migration build"/>
+      <nestedFeatures xmi:id="_f0090" name="Vue 2 compatibility mode"/>
+      <nestedFeatures xmi:id="_f0091" name="per-component compatConfig"/>
+      <nestedFeatures xmi:id="_f0092" name="@vue/compiler-sfc"/>
+      <nestedFeatures xmi:id="_f0093" name="Vue Router 4"/>
+      <nestedFeatures xmi:id="_f0094" name="Vuex 4"/>
+      <nestedFeatures xmi:id="_f0095" name="standard Vue 3 build"/>
+      <nestedFeatures xmi:id="_f0096" name="Vue 3 SSR with @vue/server-renderer"/>
+    </features>
+    <features xmi:id="_f0097" name="Application Instance and Global APIs">
+      <nestedFeatures xmi:id="_f0098" name="createApp() application instance"/>
+      <nestedFeatures xmi:id="_f0099" name="app.config"/>
+      <nestedFeatures xmi:id="_f0100" name="app.component"/>
+      <nestedFeatures xmi:id="_f0101" name="app.directive"/>
+      <nestedFeatures xmi:id="_f0102" name="app.mixin"/>
+      <nestedFeatures xmi:id="_f0103" name="app.use"/>
+      <nestedFeatures xmi:id="_f0104" name="app.config.globalProperties"/>
+      <nestedFeatures xmi:id="_f0105" name="application provide/inject"/>
+      <nestedFeatures xmi:id="_f0106" name="plain component options / defineComponent / extends"/>
+      <nestedFeatures xmi:id="_f0107" name="compilerOptions.isCustomElement"/>
+      <nestedFeatures xmi:id="_f0108" name="named Vue exports"/>
+      <nestedFeatures xmi:id="_f0109" name="reactive()"/>
+      <nestedFeatures xmi:id="_f0110" name="Proxy-based reactivity"/>
+      <nestedFeatures xmi:id="_f0185" name="tree-shakable named exports"/>
+      <nestedFeatures xmi:id="_f0189" name="build-time production devtools flag"/>
+    </features>
+    <features xmi:id="_f0111" name="Template Directives and Events">
+      <nestedFeatures xmi:id="_f0112" name="modelValue prop"/>
+      <nestedFeatures xmi:id="_f0113" name="update:modelValue event"/>
+      <nestedFeatures xmi:id="_f0114" name="v-model argument"/>
+      <nestedFeatures xmi:id="_f0115" name="multiple v-model bindings"/>
+      <nestedFeatures xmi:id="_f0116" name="custom v-model modifiers"/>
+      <nestedFeatures xmi:id="_f0117" name="auto-generated conditional keys"/>
+      <nestedFeatures xmi:id="_f0118" name="template v-for key on template"/>
+      <nestedFeatures xmi:id="_f0119" name="v-if precedence"/>
+      <nestedFeatures xmi:id="_f0120" name="order-sensitive v-bind merge"/>
+      <nestedFeatures xmi:id="_f0121" name="event listener fallthrough through $attrs"/>
+      <nestedFeatures xmi:id="_f0122" name="emits option"/>
+      <nestedFeatures xmi:id="_f0123" name="named KeyboardEvent.key modifiers"/>
+      <nestedFeatures xmi:id="_f0124" name="native template element semantics"/>
+      <nestedFeatures xmi:id="_f0186" name="unique/auto conditional branch keys"/>
+    <nestedFeatures xmi:id="_f0194" name="Vue 3 compiler whitespace condense default"/></features>
+    <features xmi:id="_f0125" name="Components">
+      <nestedFeatures xmi:id="_f0126" name="plain function functional component"/>
+      <nestedFeatures xmi:id="_f0127" name="stateful component / fragments"/>
+      <nestedFeatures xmi:id="_f0128" name="defineAsyncComponent"/>
+      <nestedFeatures xmi:id="_f0129" name="loader option"/>
+      <nestedFeatures xmi:id="_f0130" name="Promise-returning async loader"/>
+    </features>
+    <features xmi:id="_f0131" name="Render, Slots, Listeners, Attributes">
+      <nestedFeatures xmi:id="_f0132" name="imported h"/>
+      <nestedFeatures xmi:id="_f0133" name="resolveComponent"/>
+      <nestedFeatures xmi:id="_f0134" name="flat VNode props"/>
+      <nestedFeatures xmi:id="_f0135" name="$slots functions"/>
+      <nestedFeatures xmi:id="_f0136" name="$attrs including listeners"/>
+      <nestedFeatures xmi:id="_f0137" name="$attrs including class/style"/>
+    </features>
+    <features xmi:id="_f0138" name="Custom Elements and Directives">
+      <nestedFeatures xmi:id="_f0139" name="build-time compilerOptions.isCustomElement"/>
+      <nestedFeatures xmi:id="_f0140" name="runtime app.config.compilerOptions.isCustomElement"/>
+      <nestedFeatures xmi:id="_f0141" name="native is semantics / component-only special is"/>
+      <nestedFeatures xmi:id="_f0142" name="vue: prefix"/>
+      <nestedFeatures xmi:id="_f0143" name="Vue 3 directive lifecycle hooks"/>
+      <nestedFeatures xmi:id="_f0144" name="binding.instance"/>
+    </features>
+    <features xmi:id="_f0145" name="Reactivity, Data, Props, Watchers">
+      <nestedFeatures xmi:id="_f0146" name="data() function"/>
+      <nestedFeatures xmi:id="_f0147" name="shallow mixin/extends data merge"/>
+      <nestedFeatures xmi:id="_f0148" name="raw props argument / inject in default factory"/>
+      <nestedFeatures xmi:id="_f0149" name="array watch deep option"/>
+      <nestedFeatures xmi:id="_f0150" name="Vue 3.5 deep:1"/>
+      <nestedFeatures xmi:id="_f0151" name="ordinary reactive property assignment/deletion"/>
+      <nestedFeatures xmi:id="_f0187" name="Options API component authoring"/>
+    </features>
+    <features xmi:id="_f0152" name="Replacement Patterns for Removed APIs">
+      <nestedFeatures xmi:id="_f0153" name="external event emitter library"/>
+      <nestedFeatures xmi:id="_f0154" name="methods/computed formatting"/>
+      <nestedFeatures xmi:id="_f0155" name="app.config.globalProperties formatting helper"/>
+      <nestedFeatures xmi:id="_f0156" name="supported component/template restructuring"/>
+      <nestedFeatures xmi:id="_f0157" name="template refs / explicit parent-child communication"/>
+      <nestedFeatures xmi:id="_f0158" name="createApp root props"/>
+      <nestedFeatures xmi:id="_f0159" name="framework-managed component lifecycle"/>
+    </features>
+    <features xmi:id="_f0160" name="DOM, Transitions, Lifecycle">
+      <nestedFeatures xmi:id="_f0161" name="v-enter-from / v-leave-from"/>
+      <nestedFeatures xmi:id="_f0162" name="conditional inside transition"/>
+      <nestedFeatures xmi:id="_f0163" name="explicit TransitionGroup tag"/>
+      <nestedFeatures xmi:id="_f0164" name="preserved mount container / replaced innerHTML"/>
+      <nestedFeatures xmi:id="_f0165" name="Vue 3 vnode lifecycle listener convention"/>
+      <nestedFeatures xmi:id="_f0166" name="beforeUnmount / unmounted"/>
+    </features>
+    <features xmi:id="_f0167" name="Ecosystem Tooling">
+      <nestedFeatures xmi:id="_f0168" name="Vite"/>
+      <nestedFeatures xmi:id="_f0169" name="Pinia"/>
+      <nestedFeatures xmi:id="_f0170" name="Volar"/>
+      <nestedFeatures xmi:id="_f0171" name="vue-tsc"/>
+      <nestedFeatures xmi:id="_f0172" name="VitePress"/>
+      <nestedFeatures xmi:id="_f0173" name="@vue/babel-plugin-jsx"/>
+      <nestedFeatures xmi:id="_f0174" name="vue-codemod / ESLint migration tooling"/>
+    </features>
+    <features xmi:id="_f0175" name="Optional Vue 3 Capabilities">
+      <nestedFeatures xmi:id="_f0176" name="Composition API"/>
+      <nestedFeatures xmi:id="_f0177" name="script setup"/>
+      <nestedFeatures xmi:id="_f0178" name="Teleport"/>
+      <nestedFeatures xmi:id="_f0179" name="Fragments"/>
+      <nestedFeatures xmi:id="_f0180" name="Suspense"/>
+    </features>
+  </target>
+  <operators xmi:id="_op0001" name="Vue migration developer"/>
+  <mappings xmi:id="_map0001" name="Migration Baseline and Compatibility Build">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0001" name="Vue 2 Application to Vue 3 Compatibility Build" sourceFeature="_f0002" targetFeature="_f0089 _f0090" relation="Run the existing application on Vue 3 through @vue/compat to stage migration while retaining configurable Vue 2 behavior.">
+      <complexity xmi:id="_ad0001" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+      <strategy xmi:id="_st0001">
+        <steps xmi:id="_s0001" description="Upgrade required tooling and Vue/compiler packages." order="1" type="A"/>
+        <steps xmi:id="_s0002" description="Alias vue to @vue/compat and enable Vue 2 compatibility mode." order="2" type="A"/>
+        <steps xmi:id="_s0003" description="Run the application and classify compatibility warnings." order="3" type="M"/>
+        <steps xmi:id="_s0004" description="Resolve warnings incrementally and opt components into Vue 3 behavior where useful." order="4" type="M"/>
+        <steps xmi:id="_s0005" description="Remove @vue/compat after warnings and incompatible dependencies are resolved." order="5" type="M"/>
+      </strategy>
+    <conditions xmi:id="_cond0010" polarity="OPTIONAL" expression="Component-level compatConfig can opt individual components into Vue 3 behavior while the rest stays in Vue 2 compatibility mode." subjectFeatures="_f0002"/><conditions xmi:id="_cond0011" polarity="REQUIRED" expression="Projects that depend on Vue 2 private/undocumented APIs may be ineligible until those dependencies are upgraded or replaced." subjectFeatures="_f0007"/><conditions xmi:id="_cond0012" polarity="REQUIRED" expression="Projects requiring IE11 or earlier cannot migrate to Vue 3 and must remain on Vue 2." subjectFeatures="_f0008"/><conditions xmi:id="_cond0013" polarity="REQUIRED" expression="Compiler-specific compatibility settings belong in build compilerOptions when templates are precompiled." subjectFeatures="_f0002"/></correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Bridge" xmi:id="_c0002" name="@vue/compat Migration Bridge" bridgeFeatures="_f0089 _f0090 _f0091" scope="WHOLE_MIGRATION" rationale="Temporary compatibility layer that lets Vue 2 behaviors coexist with Vue 3 and supports per-component staged opt-in." cleanupRequired="true">
+      <conditions xmi:id="_cond0001" polarity="OPTIONAL" expression="Use only during staged migration; final target is the standard Vue 3 build." subjectFeatures="_f0002"/>
+    <conditions xmi:id="_cond0015" polarity="REQUIRED" expression="Remove the bridge only after compatibility warnings are resolved and dependencies no longer rely on Vue 2 behavior." subjectFeatures="_f0089"/><conditions xmi:id="_cond0035" polarity="OPTIONAL" expression="The migration build may be shipped temporarily to production while migration is incomplete, with small performance/size overhead." subjectFeatures="_f0089"/></correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0003" name="Migration Build Runtime and Size Overhead" kind="RISK_INTRODUCED" affectedSourceFeatures="_f0002" affectedTargetFeatures="_f0089" rationale="Shipping the compatibility build temporarily is supported but has a small performance/size overhead."/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0004" name="vue-template-compiler to @vue/compiler-sfc" sourceFeature="_f0004" targetFeature="_f0092" relation="Replace the Vue 2 template compiler package with the Vue 3 SFC compiler package.">
+      <complexity xmi:id="_ad0002" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0005" name="Vue Router 3 to Vue Router 4" sourceFeature="_f0010" targetFeature="_f0093" relation="Use the Vue 3-compatible router line and update router-specific breaking changes.">
+      <complexity xmi:id="_ad0003" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    <conditions xmi:id="_cond0014" polarity="REQUIRED" expression="Required only when the application uses Vue Router; transition/keep-alive around router-view also requires the new scoped-slot syntax." subjectFeatures="_f0010"/></correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0006" name="Vuex 3 to Vuex 4" sourceFeature="_f0011" targetFeature="_f0094" relation="Upgrade existing Vuex stores to the Vue 3-compatible Vuex 4 line.">
+      <complexity xmi:id="_ad0004" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+  </mappings>
+  <mappings xmi:id="_map0002" name="Application Instance and Global APIs">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0007" name="new Vue root to createApp" sourceFeature="_f0014" targetFeature="_f0098" relation="Create an application instance with createApp rather than constructing a global Vue root.">
+      <complexity xmi:id="_ad0005" xsi:type="smdsl_updated_updated_prefix:FullAutomation" difficulty="EASY"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0008" name="Vue.config to app.config" sourceFeature="_f0015" targetFeature="_f0099" relation="Move mutable global behavior from Vue.config to the application-scoped app.config.">
+      <complexity xmi:id="_ad0006" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0009" name="Vue.component to app.component" sourceFeature="_f0016" targetFeature="_f0100" relation="Move mutable global behavior from Vue.component to the application-scoped app.component.">
+      <complexity xmi:id="_ad0007" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0010" name="Vue.directive to app.directive" sourceFeature="_f0017" targetFeature="_f0101" relation="Move mutable global behavior from Vue.directive to the application-scoped app.directive.">
+      <complexity xmi:id="_ad0008" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0011" name="Vue.mixin to app.mixin" sourceFeature="_f0018" targetFeature="_f0102" relation="Move mutable global behavior from Vue.mixin to the application-scoped app.mixin.">
+      <complexity xmi:id="_ad0009" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0012" name="Vue.use to app.use" sourceFeature="_f0019" targetFeature="_f0103" relation="Move mutable global behavior from Vue.use to the application-scoped app.use.">
+      <complexity xmi:id="_ad0010" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0013" name="Vue.prototype to application-scoped shared facilities" sourceFeature="_f0020" targetFeature="_f0104 _f0105" relation="Replace prototype mutation with app.config.globalProperties or application provide/inject according to the original intent.">
+      <complexity xmi:id="_ad0011" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+      <conditions xmi:id="_cond0002" polarity="REQUIRED" expression="Select the target mechanism according to whether the value is a global instance property or a shared dependency." subjectFeatures="_f0020"/>
+    <conditions xmi:id="_cond0016" polarity="REQUIRED" expression="Use app.config.globalProperties for global instance properties; use provide/inject when the original intent is shared dependency provision." subjectFeatures="_f0020"/></correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0014" name="Vue.extend replacement" sourceFeature="_f0021" targetFeature="_f0106" relation="Vue.extend has multiple target realizations: plain options, defineComponent for typing, or extends for inheritance.">
+      <complexity xmi:id="_ad0012" xsi:type="smdsl_updated_updated_prefix:NoDirectMapping" difficulty="EASY" kind="MIX" operators="_op0001" rationale="There is no single direct replacement because the correct target depends on why Vue.extend was used." possibleApproximation="_f0106"/>
+    <conditions xmi:id="_cond0017" polarity="REQUIRED" expression="Choose plain options, defineComponent, or extends according to the original purpose of Vue.extend." subjectFeatures="_f0021"/></correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0015" name="ignoredElements to compiler isCustomElement" sourceFeature="_f0023" targetFeature="_f0107" relation="Move custom-element identification from runtime global config to compiler configuration.">
+      <complexity xmi:id="_ad0013" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+      <conditions xmi:id="_cond0003" polarity="REQUIRED" expression="With precompiled templates this must be configured in the build compiler options; runtime config only affects runtime compilation." subjectFeatures="_f0023"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0016" name="Vue.observable to reactive" sourceFeature="_f0024" targetFeature="_f0109" relation="Use the Vue 3 reactive() API instead of Vue.observable.">
+      <complexity xmi:id="_ad0014" xsi:type="smdsl_updated_updated_prefix:FullAutomation" difficulty="EASY"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0017" name="Vue.set/delete helpers to ordinary reactive mutation" sourceFeature="_f0025" targetFeature="_f0151 _f0110" relation="Proxy-based reactivity removes the need for special set/delete helpers.">
+      <complexity xmi:id="_ad0015" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0072" name="Non-mutating Global APIs to Named Exports" sourceFeature="_f0181" targetFeature="_f0185" relation="Use named Vue exports for non-mutating global APIs so bundlers can tree-shake unused APIs.">
+      <complexity xmi:id="_ad0058" xsi:type="smdsl_updated_updated_prefix:FullAutomation" difficulty="EASY"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0073" name="productionTip Support Removed" kind="SUPPORT_REMOVED" affectedSourceFeatures="_f0022" rationale="Vue.config.productionTip is removed from Vue 3."/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0079" name="Production Devtools Runtime Config to Build Flag" sourceFeature="_f0188" targetFeature="_f0189" relation="Production devtools enablement moves from runtime Vue.config to build-time configuration.">
+      <complexity xmi:id="_ad0061" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+  <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0080" name="Vue.util Private API Removal" sourceFeature="_f0190" targetFeature="_f0185" relation="Vue.util is private and no longer available; code relying on it must be redesigned using public APIs."><complexity xmi:id="_ad0062" xsi:type="smdsl_updated_updated_prefix:NoDirectMapping" difficulty="EASY" kind="MIX" operators="_op0001" rationale="The migration guide does not provide a public one-to-one replacement for Vue.util." possibleApproximation="_f0185"/></correspondences><correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0081" name="config.silent Removal" sourceFeature="_f0191" targetFeature="_f0099" relation="Vue.config.silent is removed; no equivalent configuration option is documented."><complexity xmi:id="_ad0063" xsi:type="smdsl_updated_updated_prefix:NoDirectMapping" difficulty="EASY" kind="MIX" operators="_op0001" rationale="No direct target equivalent is documented." possibleApproximation="_f0099"/></correspondences></mappings>
+  <mappings xmi:id="_map0003" name="Template Directives and Binding Semantics">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0018" name="v-model value prop to modelValue" sourceFeature="_f0027" targetFeature="_f0112" relation="Rename the default component v-model prop to modelValue.">
+      <complexity xmi:id="_ad0016" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0019" name="v-model input event to update:modelValue" sourceFeature="_f0028" targetFeature="_f0113" relation="Rename the default component v-model event to update:modelValue.">
+      <complexity xmi:id="_ad0017" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0020" name="component model option to v-model argument" sourceFeature="_f0029" targetFeature="_f0114" relation="Replace custom component model option semantics with argument-based v-model.">
+      <complexity xmi:id="_ad0018" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0021" name=".sync to argument-based v-model" sourceFeature="_f0030" targetFeature="_f0114" relation="Replace .sync bindings with v-model arguments.">
+      <complexity xmi:id="_ad0019" xsi:type="smdsl_updated_updated_prefix:FullAutomation" difficulty="EASY"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0022" name="template v-for key placement" sourceFeature="_f0032" targetFeature="_f0118" relation="Move key from children to the template v-for element.">
+      <complexity xmi:id="_ad0020" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0023" name="v-if/v-for precedence migration" sourceFeature="_f0033" targetFeature="_f0119" relation="Vue 3 evaluates v-if before v-for on the same element; restructure ambiguous uses.">
+      <complexity xmi:id="_ad0021" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0024" name="v-if/v-for Precedence Change" kind="BEHAVIOR_CHANGE" affectedSourceFeatures="_f0033" affectedTargetFeatures="_f0119" rationale="Existing templates can change behavior because directive precedence is reversed."/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0025" name="v-bind Object Merge Order Change" kind="BEHAVIOR_CHANGE" affectedSourceFeatures="_f0034" affectedTargetFeatures="_f0120" rationale="Binding declaration order now determines which values win."/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0026" name=".native Removal and Event Contract" sourceFeature="_f0035" targetFeature="_f0121 _f0122" relation="Remove .native and make component event contracts explicit where necessary.">
+      <complexity xmi:id="_ad0022" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0027" name="Undeclared Event Fallthrough Can Duplicate Events" kind="RISK_INTRODUCED" affectedSourceFeatures="_f0036" affectedTargetFeatures="_f0122 _f0121" rationale="Re-emitting a native event without declaring it can cause both emitted and native listeners to fire."/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0028" name="Numeric keyCode Modifiers to Named Keys" sourceFeature="_f0037" targetFeature="_f0123" relation="Replace numeric keyCode event modifiers with named key modifiers or explicit event.key checks.">
+      <complexity xmi:id="_ad0023" xsi:type="smdsl_updated_updated_prefix:FullAutomation" difficulty="EASY"/>
+    <conditions xmi:id="_cond0018" polarity="REQUIRED" expression="For punctuation that cannot be expressed as a modifier, inspect event.key directly in the handler." subjectFeatures="_f0037"/></correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0029" name="config.keyCodes Removal" sourceFeature="_f0038" targetFeature="_f0123" relation="Custom key-code aliases are not supported; migrate listeners to named keys or explicit event.key checks.">
+      <complexity xmi:id="_ad0024" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0074" name="Conditional Branch Key Semantics" sourceFeature="_f0031" targetFeature="_f0186" relation="Conditional branches receive automatic unique keys; if keys are supplied explicitly they must be unique.">
+      <complexity xmi:id="_ad0059" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0075" name="Plain Template Element Semantics" kind="BEHAVIOR_CHANGE" affectedSourceFeatures="_f0182" affectedTargetFeatures="_f0124" rationale="A plain template element becomes a native template element instead of implicitly rendering only its children."/>
+  </mappings>
+  <mappings xmi:id="_map0004" name="Components and Component Events">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0030" name="Functional Component Syntax" sourceFeature="_f0041" targetFeature="_f0126 _f0127" relation="Replace the functional option with a plain function or an ordinary stateful component according to intent.">
+      <complexity xmi:id="_ad0025" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    <conditions xmi:id="_cond0019" polarity="OPTIONAL" expression="Prefer an ordinary stateful component when the Vue 2 functional component was only a performance optimization or multi-root workaround." subjectFeatures="_f0041"/></correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0031" name="Functional SFC Template Attribute" sourceFeature="_f0042" targetFeature="_f0126 _f0127" relation="The functional template attribute is removed; refactor the component representation.">
+      <complexity xmi:id="_ad0026" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0032" name="Async Component Factory to defineAsyncComponent" sourceFeature="_f0043" targetFeature="_f0128" relation="Wrap asynchronous component factories with defineAsyncComponent.">
+      <complexity xmi:id="_ad0027" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    <conditions xmi:id="_cond0020" polarity="ABSENT" expression="Do not use defineAsyncComponent for Vue Router lazy-loaded route components; the router has its own lazy-loading mechanism." subjectFeatures="_f0043"/></correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0033" name="Async component option to loader" sourceFeature="_f0044" targetFeature="_f0129" relation="Rename the async component's component option to loader.">
+      <complexity xmi:id="_ad0028" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0034" name="Async Loader Contract Change" kind="BEHAVIOR_CHANGE" affectedSourceFeatures="_f0045" affectedTargetFeatures="_f0130" rationale="Loader functions must return a Promise instead of relying on resolve/reject parameters."/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0076" name="Implicit Component Event Contract to emits" sourceFeature="_f0046" targetFeature="_f0122" relation="Declare component-emitted events explicitly using the emits option, especially where native-listener fallthrough could change behavior.">
+      <complexity xmi:id="_ad0060" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+  </mappings>
+  <mappings xmi:id="_map0005" name="Render Functions Slots Listeners and Attributes">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0035" name="Contextual h to Imported h" sourceFeature="_f0048" targetFeature="_f0132" relation="Import h from Vue instead of receiving it as the render-function argument.">
+      <complexity xmi:id="_ad0029" xsi:type="smdsl_updated_updated_prefix:FullAutomation" difficulty="EASY"/>
+    <conditions xmi:id="_cond0021" polarity="REQUIRED" expression="Library authors must keep Vue external to the distributed library when importing h from vue." subjectFeatures="_f0048"/></correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0036" name="Render String Component Resolution" sourceFeature="_f0049" targetFeature="_f0133" relation="Resolve registered components explicitly in render functions.">
+      <complexity xmi:id="_ad0030" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0037" name="VNode Data to Flat Props" sourceFeature="_f0050" targetFeature="_f0134" relation="Flatten the VNode data object to the Vue 3 props representation.">
+      <complexity xmi:id="_ad0031" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0038" name="Scoped Slots to Unified Slots" sourceFeature="_f0051" targetFeature="_f0135" relation="Use unified function-valued $slots instead of $scopedSlots.">
+      <complexity xmi:id="_ad0032" xsi:type="smdsl_updated_updated_prefix:FullAutomation" difficulty="EASY"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0039" name="Slot Value to Slot Function Call" sourceFeature="_f0052" targetFeature="_f0135" relation="Call slots as functions when accessing them programmatically.">
+      <complexity xmi:id="_ad0033" xsi:type="smdsl_updated_updated_prefix:FullAutomation" difficulty="EASY"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0040" name="$listeners to $attrs" sourceFeature="_f0053" targetFeature="_f0136" relation="Listeners become part of $attrs; remove $listeners usage.">
+      <complexity xmi:id="_ad0034" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0041" name="$attrs Class/Style Fallthrough Change" kind="BEHAVIOR_CHANGE" affectedSourceFeatures="_f0054 _f0055" affectedTargetFeatures="_f0137" rationale="Components using inheritAttrs:false may apply class/style to a different element after migration and need visual validation."/>
+  </mappings>
+  <mappings xmi:id="_map0006" name="Custom Elements and Directives">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0042" name="Runtime Custom Element Config to Compiler Config" sourceFeature="_f0057" targetFeature="_f0139 _f0140" relation="Move custom-element recognition to the template compiler, choosing build-time or runtime compiler configuration based on template compilation mode.">
+      <complexity xmi:id="_ad0035" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    <conditions xmi:id="_cond0022" polarity="REQUIRED" expression="For precompiled templates configure isCustomElement in the build/compiler configuration; runtime app.config.compilerOptions affects only runtime compilation." subjectFeatures="_f0057"/></correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0043" name="Special is Attribute Migration" sourceFeature="_f0058" targetFeature="_f0141 _f0142" relation="Use component-only special is semantics or the vue: prefix for in-DOM template parsing workarounds.">
+      <complexity xmi:id="_ad0036" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    <conditions xmi:id="_cond0023" polarity="REQUIRED" expression="For in-DOM templates using native tags as component placeholders, use the vue: prefix; SFC templates can use &lt;component is=...&gt;." subjectFeatures="_f0058"/></correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0044" name="Directive Lifecycle Hook Renames" sourceFeature="_f0059" targetFeature="_f0143" relation="Rename directive hooks to the Vue 3 lifecycle-aligned names.">
+      <complexity xmi:id="_ad0037" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    <conditions xmi:id="_cond0024" polarity="REQUIRED" expression="Directive use on multi-root components requires manual validation because application can be ambiguous." subjectFeatures="_f0059"/></correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0045" name="Directive Instance Access" sourceFeature="_f0060" targetFeature="_f0144" relation="binding.expression is removed; binding.instance provides component-instance access when needed, but it is not a semantic replacement for expression text.">
+      <complexity xmi:id="_ad0038" xsi:type="smdsl_updated_updated_prefix:NoDirectMapping" difficulty="EASY" kind="MIX" operators="_op0001" rationale="binding.expression and binding.instance expose different information; code relying on the expression string must be redesigned." possibleApproximation="_f0144"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0077" name="Directive on Multi-root Component Requires Review" kind="VALIDATION_REQUIRED" affectedSourceFeatures="_f0059" affectedTargetFeatures="_f0143" rationale="Custom directives on multi-root components can be ambiguous and require validation."/>
+  </mappings>
+  <mappings xmi:id="_map0007" name="Reactivity Data Props and Watchers">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0046" name="Data Object to data() Function" sourceFeature="_f0062" targetFeature="_f0146" relation="Declare component/root data through a function in Vue 3.">
+      <complexity xmi:id="_ad0039" xsi:type="smdsl_updated_updated_prefix:FullAutomation" difficulty="EASY"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0047" name="Mixin Data Merge Becomes Shallow" kind="BEHAVIOR_CHANGE" affectedSourceFeatures="_f0063" affectedTargetFeatures="_f0147" rationale="Nested data from mixins/extends is no longer recursively merged."/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0048" name="Props Default this Removal" sourceFeature="_f0064" targetFeature="_f0148" relation="Replace this-dependent prop defaults with raw-props access and/or inject according to the dependency.">
+      <complexity xmi:id="_ad0040" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0049" name="Array Watch Mutation Behavior" sourceFeature="_f0065" targetFeature="_f0149 _f0150" relation="Enable deep watching when mutation events rather than only array replacement must trigger the watcher.">
+      <complexity xmi:id="_ad0041" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+      <conditions xmi:id="_cond0004" polarity="REQUIRED" expression="For Vue 3.5+ deep:1 is available; Vue 3.0-3.4 require deep:true, which also traverses nested element changes." subjectFeatures="_f0065"/>
+    <conditions xmi:id="_cond0025" polarity="REQUIRED" expression="Use deep watching only when array mutation, not just replacement, must trigger the watcher." subjectFeatures="_f0065"/><conditions xmi:id="_cond0026" polarity="REQUIRED" expression="Use deep:1 on Vue 3.5+; use deep:true on Vue 3.0-3.4." subjectFeatures="_f0065"/></correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0050" name="Array Watch Default Semantics Change" kind="DEFAULT_VALUE_CHANGED" affectedSourceFeatures="_f0065" affectedTargetFeatures="_f0149" rationale="The default watcher behavior no longer triggers on array mutation."/>
+  </mappings>
+  <mappings xmi:id="_map0008" name="Removed APIs and Replacement Patterns">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0051" name="Vue Instance Event Bus Replacement" sourceFeature="_f0069" targetFeature="_f0153" relation="Replace a Vue-instance event bus with an external event-emitter implementation if the event-bus pattern is retained.">
+      <complexity xmi:id="_ad0042" xsi:type="smdsl_updated_updated_prefix:NoDirectMapping" difficulty="EASY" kind="MIX" operators="_op0001" rationale="Vue 3 removes the instance emitter interface; an external emitter is an approximation rather than a Vue-native direct mapping." possibleApproximation="_f0153"/>
+    <conditions xmi:id="_cond0027" polarity="OPTIONAL" expression="Applies only when the application intentionally retains the event-bus pattern; other component communication mechanisms may be preferable." subjectFeatures="_f0069"/></correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0052" name="Instance Self-listener Events API" sourceFeature="_f0068" targetFeature="_f0153" relation="No Vue 3 component-instance migration path exists for listening to the component's own emitted events; redesign or externalize the event channel.">
+      <complexity xmi:id="_ad0043" xsi:type="smdsl_updated_updated_prefix:NoDirectMapping" difficulty="EASY" kind="MIX" operators="_op0001" rationale="The official guide explicitly states there is no migration path for that use case." possibleApproximation="_f0153"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0053" name="Local Filters to Methods or Computed" sourceFeature="_f0070" targetFeature="_f0154" relation="Replace filter syntax with ordinary JavaScript method calls or computed properties.">
+      <complexity xmi:id="_ad0044" xsi:type="smdsl_updated_updated_prefix:NoDirectMapping" difficulty="EASY" kind="MIX" operators="_op0001" rationale="The removed filter syntax has multiple replacement idioms depending on local formatting intent." possibleApproximation="_f0154"/>
+    <conditions xmi:id="_cond0028" polarity="REQUIRED" expression="Choose methods or computed properties according to whether the replacement is parameterized/imperative or derived reactive state." subjectFeatures="_f0070"/></correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0054" name="Global Filters to Global Helper" sourceFeature="_f0071" targetFeature="_f0155" relation="A global formatting helper can approximate global filters but does not restore filter syntax.">
+      <complexity xmi:id="_ad0045" xsi:type="smdsl_updated_updated_prefix:NoDirectMapping" difficulty="EASY" kind="MIX" operators="_op0001" rationale="Global property methods are only an approximation and have different semantics." possibleApproximation="_f0155"/>
+    <conditions xmi:id="_cond0029" polarity="OPTIONAL" expression="Use a globalProperties helper only when a global formatting helper is actually required; it does not restore filter syntax." subjectFeatures="_f0071"/></correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0055" name="Inline Template Restructuring" sourceFeature="_f0072" targetFeature="_f0156" relation="Restructure inline-template usage using supported component/template organization.">
+      <complexity xmi:id="_ad0046" xsi:type="smdsl_updated_updated_prefix:NoDirectMapping" difficulty="EASY" kind="MIX" operators="_op0001" rationale="There is no single direct target; the replacement depends on how inline-template was being used." possibleApproximation="_f0156"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0056" name="$children Replacement" sourceFeature="_f0073" targetFeature="_f0157" relation="Replace direct child-instance enumeration with template refs or explicit communication according to intent.">
+      <complexity xmi:id="_ad0047" xsi:type="smdsl_updated_updated_prefix:NoDirectMapping" difficulty="EASY" kind="MIX" operators="_op0001" rationale="There is no general one-to-one replacement for arbitrary $children usage." possibleApproximation="_f0157"/>
+    <conditions xmi:id="_cond0030" polarity="REQUIRED" expression="Choose template refs or explicit communication according to why child instances were accessed." subjectFeatures="_f0073"/></correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0057" name="propsData to createApp root props" sourceFeature="_f0074" targetFeature="_f0158" relation="Pass root component props as the second createApp argument instead of propsData.">
+      <complexity xmi:id="_ad0048" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0058" name="Manual $destroy Removal" sourceFeature="_f0075" targetFeature="_f0159" relation="Manual component destruction is removed; component lifecycle should be controlled through the normal render/unmount structure.">
+      <complexity xmi:id="_ad0049" xsi:type="smdsl_updated_updated_prefix:NoDirectMapping" difficulty="EASY" kind="MIX" operators="_op0001" rationale="No direct instance method replacement exists because Vue 3 intentionally removes manual per-component lifecycle management." possibleApproximation="_f0159"/>
+    </correspondences>
+  </mappings>
+  <mappings xmi:id="_map0009" name="DOM Mounting Transitions and Lifecycle">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0059" name="Transition Class Renames" sourceFeature="_f0077" targetFeature="_f0161" relation="Rename transition CSS classes to the Vue 3 *-from convention.">
+      <complexity xmi:id="_ad0050" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0060" name="Transition Root Restructuring" sourceFeature="_f0078" targetFeature="_f0162" relation="Move the condition inside the transition rather than relying on external toggling of a transition-root component.">
+      <complexity xmi:id="_ad0051" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0061" name="TransitionGroup Wrapper Default Removed" kind="DEFAULT_VALUE_CHANGED" affectedSourceFeatures="_f0079" affectedTargetFeatures="_f0163" rationale="TransitionGroup no longer renders a wrapper by default; markup/CSS may change unless an explicit tag is specified."/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0062" name="Mount Container Preservation" kind="BEHAVIOR_CHANGE" affectedSourceFeatures="_f0080" affectedTargetFeatures="_f0164" rationale="Vue 3 preserves the mount container and replaces its contents rather than replacing the container itself."/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0063" name="VNode Lifecycle Listener Prefix" sourceFeature="_f0081" targetFeature="_f0165" relation="Update vnode lifecycle event listener names to the Vue 3 convention.">
+      <complexity xmi:id="_ad0052" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0064" name="Lifecycle Hook Renames" sourceFeature="_f0082" targetFeature="_f0166" relation="Rename beforeDestroy/destroyed to beforeUnmount/unmounted.">
+      <complexity xmi:id="_ad0053" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+  <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0083" name="Instance hook:x Lifecycle Events to Vue 3 Lifecycle Listener Convention" sourceFeature="_f0192" targetFeature="_f0165" relation="Instance hook:x lifecycle events are no longer emitted; migrate lifecycle listeners to the Vue 3 vnode lifecycle event convention."><complexity xmi:id="_ad0064" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/></correspondences></mappings>
+  <mappings xmi:id="_map0010" name="Framework Ecosystem and Tooling">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0065" name="Vue CLI to Vite Recommendation" sourceFeature="_f0012" targetFeature="_f0168" relation="Vite is the recommended Vue 3 build tool, but existing Vue CLI projects can still migrate to Vue 3 without making this a mandatory core step.">
+      <complexity xmi:id="_ad0054" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+      <conditions xmi:id="_cond0005" polarity="OPTIONAL" expression="Optional ecosystem modernization; Vue CLI itself supports Vue 3." subjectFeatures="_f0012"/>
+    <conditions xmi:id="_cond0031" polarity="OPTIONAL" expression="Vite is a recommendation, not a mandatory core migration step; Vue CLI supports Vue 3." subjectFeatures="_f0012"/></correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0066" name="Vetur to Volar" sourceFeature="_f0084" targetFeature="_f0170" relation="Move Vue editor support to the Vue 3-era official extension and disable Vetur to avoid conflict.">
+      <complexity xmi:id="_ad0055" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0067" name="VuePress to VitePress" sourceFeature="_f0085" targetFeature="_f0172" relation="VitePress is recommended as the Vue 3/Vite-oriented successor for applicable static-site projects.">
+      <complexity xmi:id="_ad0056" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+      <conditions xmi:id="_cond0006" polarity="OPTIONAL" expression="Applies only to projects using VuePress and choosing the recommended successor." subjectFeatures="_f0085"/>
+    <conditions xmi:id="_cond0032" polarity="OPTIONAL" expression="Applies only to VuePress-based projects choosing the recommended successor." subjectFeatures="_f0085"/></correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0068" name="JSX Babel Package Migration" sourceFeature="_f0086" targetFeature="_f0173" relation="Use the Vue 3 JSX Babel plugin.">
+      <complexity xmi:id="_ad0057" xsi:type="smdsl_updated_updated_prefix:FullAutomation" difficulty="EASY"/>
+    </correspondences>
+  <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0084" name="Existing Vuex Store to Pinia Modernization" sourceFeature="_f0011" targetFeature="_f0169" relation="Pinia is the recommended modern large-scale state-management solution, while Vuex 4 remains a supported migration path."><complexity xmi:id="_ad0065" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/><conditions xmi:id="_cond0034" polarity="OPTIONAL" expression="Optional modernization; existing Vuex stores can migrate to Vuex 4 instead." subjectFeatures="_f0011"/></correspondences></mappings>
+  <mappings xmi:id="_map0011" name="Behavioral and Semantic Compatibility">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0070" name="Boolean Attribute False Coercion Change" kind="BEHAVIOR_CHANGE" affectedSourceFeatures="_f0002" affectedTargetFeatures="_f0088" rationale="Boolean false on non-boolean attributes is serialized as 'false' rather than removing the attribute; use null/undefined for removal."/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0071" name="Enumerated Attribute Special Coercion Removed" kind="CONFIGURATION_SEMANTICS_CHANGED" affectedSourceFeatures="_f0002" affectedTargetFeatures="_f0088" rationale="Vue 3 no longer special-cases enumerated attributes; they follow ordinary non-boolean attribute coercion."/>
+  <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0082" name="Compiler Whitespace Default Changes to Condense" kind="DEFAULT_VALUE_CHANGED" affectedSourceFeatures="_f0193" affectedTargetFeatures="_f0194" rationale="Vue 3 compiler whitespace handling defaults to condense."/></mappings>
+  <mappings xmi:id="_map0012" name="Preserved and Optional Target Capabilities">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Preservation" xmi:id="_c0078" name="Preserve Options API Authoring Style" preservedFeatures="_f0187" kind="UNCHANGED" reason="Vue 3 continues to support the Options API; migrating to Composition API is not required."><conditions xmi:id="_cond0033" polarity="OPTIONAL" expression="Composition API adoption is optional; the Options API remains supported in Vue 3." subjectFeatures="_f0187"/></correspondences>
+  </mappings>
+  <preMigrationRequirements xmi:id="_pmr0001" note="Update deprecated slot syntax to v-slot before the framework migration." kind="DEPRECATION_CLEANUP" mandatory="true" affectedFeatures="_f0006"/>
+  <preMigrationRequirements xmi:id="_pmr0002" note="Confirm critical dependencies no longer rely on Vue 2 internals or undocumented behavior." kind="DEPENDENCY_UPDATE" mandatory="true" affectedFeatures="_f0007"/>
+  <preMigrationRequirements xmi:id="_pmr0003" note="Confirm that IE11 support is not required before moving to Vue 3." kind="RUNTIME_BASELINE" mandatory="true" affectedFeatures="_f0008"/>
+  <preMigrationRequirements xmi:id="_pmr0004" note="Upgrade build tooling and compiler packages required by the migration-build workflow." kind="DEPENDENCY_UPDATE" mandatory="true" affectedFeatures="_f0003 _f0004"/>
+  </smdsl_updated_updated_prefix:Migration>

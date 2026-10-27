@@ -1,0 +1,446 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<smdsl_updated_updated_prefix:Migration xmlns:smdsl_updated_updated_prefix="smdsl_updated_updated_uri" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmi:version="2.0" xmi:id="_m00001" name="ASPNetFramework-to-ASPNetCore-SMDSL-EvaluationCase">
+  <source xmi:id="_p00002" name="ASP.NET Framework web application">
+    <features xmi:id="_f00004" name="Migration Strategy and Application Baseline">
+      <nestedFeatures xmi:id="_f00005" name="Production ASP.NET Framework application" />
+      <nestedFeatures xmi:id="_f00006" name="Application requiring continuous production operation" />
+      <nestedFeatures xmi:id="_f00007" name="Large or dependency-complex application" />
+      <nestedFeatures xmi:id="_f00008" name="Small application with minimal dependencies" />
+      <nestedFeatures xmi:id="_f00009" name="System.Web-heavy application" />
+    </features>
+    <features xmi:id="_f00010" name="Packages, Build, and Supporting Libraries">
+      <nestedFeatures xmi:id="_f00011" name="packages.config package management" />
+      <nestedFeatures xmi:id="_f00012" name="Legacy non-SDK-style project" />
+      <nestedFeatures xmi:id="_f00013" name="Custom build scripts and CI/CD configuration" />
+      <nestedFeatures xmi:id="_f00014" name="Legacy NuGet dependency graph" />
+      <nestedFeatures xmi:id="_f00015" name=".NET Framework-only supporting libraries" />
+      <nestedFeatures xmi:id="_f00016" name="Supporting libraries depending on System.Web" />
+    </features>
+    <features xmi:id="_f00017" name="Cross-Cutting Infrastructure">
+      <nestedFeatures xmi:id="_f00018" name="Framework session cross-cutting concern" />
+      <nestedFeatures xmi:id="_f00019" name="Framework authentication cross-cutting concern" />
+      <nestedFeatures xmi:id="_f00020" name="Legacy logging infrastructure" />
+      <nestedFeatures xmi:id="_f00021" name="Legacy caching infrastructure" />
+      <nestedFeatures xmi:id="_f00022" name="Legacy error-handling infrastructure" />
+      <nestedFeatures xmi:id="_f00023" name="Legacy application configuration" />
+      <nestedFeatures xmi:id="_f00024" name="Legacy dependency-injection container" />
+      <nestedFeatures xmi:id="_f00025" name="Legacy health/monitoring setup" />
+    </features>
+    <features xmi:id="_f00026" name="Hosting and Request Pipeline">
+      <nestedFeatures xmi:id="_f00027" name="Global.asax application lifecycle" />
+      <nestedFeatures xmi:id="_f00028" name="Web.config handler/module registration" />
+      <nestedFeatures xmi:id="_f00029" name="IHttpModule" />
+      <nestedFeatures xmi:id="_f00030" name="IHttpHandler" />
+      <nestedFeatures xmi:id="_f00031" name="HttpApplication event ordering" />
+      <nestedFeatures xmi:id="_f00032" name="Event-driven Framework request pipeline" />
+    </features>
+    <features xmi:id="_f00033" name="HTTP Context and Current User">
+      <nestedFeatures xmi:id="_f00034" name="System.Web.HttpContext" />
+      <nestedFeatures xmi:id="_f00035" name="HttpRequest.Url and RawUrl" />
+      <nestedFeatures xmi:id="_f00036" name="HttpRequest.InputStream" />
+      <nestedFeatures xmi:id="_f00037" name="Framework response APIs" />
+      <nestedFeatures xmi:id="_f00038" name="ClaimsPrincipal.Current" />
+      <nestedFeatures xmi:id="_f00039" name="Thread.CurrentPrincipal" />
+      <nestedFeatures xmi:id="_f00040" name="Framework request buffering assumptions" />
+      <nestedFeatures xmi:id="_f00041" name="Framework response buffering assumptions" />
+    </features>
+    <features xmi:id="_f00042" name="Authentication, Identity, and Protection">
+      <nestedFeatures xmi:id="_f00043" name="System.Web-integrated authentication" />
+      <nestedFeatures xmi:id="_f00044" name="FormsAuthentication" />
+      <nestedFeatures xmi:id="_f00045" name="OWIN cookie authentication" />
+      <nestedFeatures xmi:id="_f00046" name="JWT bearer authentication through OWIN/custom modules" />
+      <nestedFeatures xmi:id="_f00047" name="Windows authentication through IIS integration" />
+      <nestedFeatures xmi:id="_f00048" name="Custom authentication IHttpModule" />
+      <nestedFeatures xmi:id="_f00049" name="ASP.NET Membership schema" />
+      <nestedFeatures xmi:id="_f00050" name="machineKey protection configuration" />
+    </features>
+    <features xmi:id="_f00051" name="Session State">
+      <nestedFeatures xmi:id="_f00052" name="ASP.NET Framework session state" />
+      <nestedFeatures xmi:id="_f00053" name="Automatic session object serialization" />
+      <nestedFeatures xmi:id="_f00054" name="Session locking / serialized request behavior" />
+      <nestedFeatures xmi:id="_f00055" name="Shared session required during coexistence" />
+    </features>
+    <features xmi:id="_f00056" name="OWIN Compatibility">
+      <nestedFeatures xmi:id="_f00057" name="Existing OWIN middleware" />
+      <nestedFeatures xmi:id="_f00058" name="OWIN authentication middleware" />
+      <nestedFeatures xmi:id="_f00059" name="Framework Identity using OWIN" />
+      <nestedFeatures xmi:id="_f00060" name="OWIN middleware relying on HttpApplication events" />
+    </features>
+    <features xmi:id="_f00061" name="MVC, Web API, Configuration, and Static Content">
+      <nestedFeatures xmi:id="_f00062" name="ASP.NET Web API ApiController" />
+      <nestedFeatures xmi:id="_f00063" name="System.Web.Http API namespace" />
+      <nestedFeatures xmi:id="_f00064" name="IHttpActionResult" />
+      <nestedFeatures xmi:id="_f00065" name="Framework Web API routing" />
+      <nestedFeatures xmi:id="_f00066" name="ASP.NET MVC controllers and ActionResult" />
+      <nestedFeatures xmi:id="_f00067" name="Razor MVC views" />
+      <nestedFeatures xmi:id="_f00068" name="Legacy static-content project layout" />
+      <nestedFeatures xmi:id="_f00069" name="Global.asax startup" />
+      <nestedFeatures xmi:id="_f00070" name="web.config application settings" />
+    </features>
+    <features xmi:id="_f00071" name="Behavioral Runtime Differences">
+      <nestedFeatures xmi:id="_f00072" name="Framework URI decoding behavior" />
+      <nestedFeatures xmi:id="_f00073" name="Framework request culture behavior" />
+      <nestedFeatures xmi:id="_f00074" name="Framework request thread-affinity assumptions" />
+    </features>
+    <features xmi:id="_f00075" name="Migration Tooling">
+      <nestedFeatures xmi:id="_f00076" name="Manual Framework-to-Core modernization work" />
+      <nestedFeatures xmi:id="_f00077" name=".NET Upgrade Assistant workflow" />
+      <nestedFeatures xmi:id="_f00078" name="Legacy project conversion workflow" />
+      <nestedFeatures xmi:id="_f00079" name="Potentially incompatible platform APIs" />
+    </features>
+    <features xmi:id="_f00080" name="Validation and Migration Completion">
+      <nestedFeatures xmi:id="_f00081" name="Migrated package/library/component behavior baseline" />
+      <nestedFeatures xmi:id="_f00082" name="Temporary coexistence mechanisms" />
+      <nestedFeatures xmi:id="_f00083" name="Framework compatibility-layer dependence" />
+    </features>
+  </source>
+  <target xmi:id="_p00003" name="ASP.NET Core on modern .NET">
+    <features xmi:id="_f00084" name="Migration Strategy and Application Baseline">
+      <nestedFeatures xmi:id="_f00085" name="Incremental Strangler Fig migration" />
+      <nestedFeatures xmi:id="_f00086" name="Side-by-side ASP.NET Core application" />
+      <nestedFeatures xmi:id="_f00087" name="YARP fallback proxy" />
+      <nestedFeatures xmi:id="_f00088" name="Incremental route-by-route migration" />
+      <nestedFeatures xmi:id="_f00089" name="In-place migration" />
+    </features>
+    <features xmi:id="_f00090" name="Packages, Build, and Supporting Libraries">
+      <nestedFeatures xmi:id="_f00091" name="PackageReference" />
+      <nestedFeatures xmi:id="_f00092" name="SDK-style project format" />
+      <nestedFeatures xmi:id="_f00093" name="Modernized build and CI/CD configuration" />
+      <nestedFeatures xmi:id="_f00094" name="Modern .NET-compatible dependencies" />
+      <nestedFeatures xmi:id="_f00095" name=".NET Standard 2.0 shared library target" />
+      <nestedFeatures xmi:id="_f00096" name="Multi-targeted Framework and modern .NET library" />
+      <nestedFeatures xmi:id="_f00097" name="System.Web adapters in shared libraries" />
+    </features>
+    <features xmi:id="_f00098" name="Cross-Cutting Infrastructure">
+      <nestedFeatures xmi:id="_f00099" name="ASP.NET Core session infrastructure" />
+      <nestedFeatures xmi:id="_f00100" name="ASP.NET Core authentication infrastructure" />
+      <nestedFeatures xmi:id="_f00101" name="Microsoft.Extensions.Logging" />
+      <nestedFeatures xmi:id="_f00102" name="Cross-application caching strategy" />
+      <nestedFeatures xmi:id="_f00103" name="Cross-application error-handling strategy" />
+      <nestedFeatures xmi:id="_f00104" name="ASP.NET Core configuration providers" />
+      <nestedFeatures xmi:id="_f00105" name="Microsoft.Extensions.DependencyInjection" />
+      <nestedFeatures xmi:id="_f00106" name="Cross-application health monitoring" />
+      <nestedFeatures xmi:id="_f00107" name="Generic Host inside ASP.NET Framework" />
+    </features>
+    <features xmi:id="_f00108" name="Hosting and Request Pipeline">
+      <nestedFeatures xmi:id="_f00109" name="Program.cs / ASP.NET Core WebApplication startup" />
+      <nestedFeatures xmi:id="_f00110" name="ASP.NET Core middleware pipeline" />
+      <nestedFeatures xmi:id="_f00111" name="Code-based middleware registration" />
+      <nestedFeatures xmi:id="_f00112" name="Pipeline branching" />
+      <nestedFeatures xmi:id="_f00113" name="Middleware insertion ordering" />
+    </features>
+    <features xmi:id="_f00114" name="HTTP Context and Current User">
+      <nestedFeatures xmi:id="_f00115" name="Microsoft.AspNetCore.Http.HttpContext" />
+      <nestedFeatures xmi:id="_f00116" name="System.Web adapters compatibility surface" />
+      <nestedFeatures xmi:id="_f00117" name="ASP.NET Core request properties and GetDisplayUrl" />
+      <nestedFeatures xmi:id="_f00118" name="HttpRequest.Body" />
+      <nestedFeatures xmi:id="_f00119" name="ASP.NET Core response APIs" />
+      <nestedFeatures xmi:id="_f00120" name="HttpContext.User" />
+      <nestedFeatures xmi:id="_f00121" name="ControllerBase.User" />
+      <nestedFeatures xmi:id="_f00122" name="IHttpContextAccessor" />
+      <nestedFeatures xmi:id="_f00123" name="Prebuffered request body" />
+      <nestedFeatures xmi:id="_f00124" name="Buffered response" />
+    </features>
+    <features xmi:id="_f00125" name="Authentication, Identity, and Protection">
+      <nestedFeatures xmi:id="_f00126" name="ASP.NET Core authentication middleware and handlers" />
+      <nestedFeatures xmi:id="_f00127" name="ASP.NET Core cookie authentication" />
+      <nestedFeatures xmi:id="_f00128" name="ASP.NET Core JwtBearer authentication" />
+      <nestedFeatures xmi:id="_f00129" name="ASP.NET Core Windows authentication" />
+      <nestedFeatures xmi:id="_f00130" name="ASP.NET Core custom authentication handler" />
+      <nestedFeatures xmi:id="_f00131" name="Remote authentication through System.Web adapters" />
+      <nestedFeatures xmi:id="_f00132" name="Shared-cookie authentication" />
+      <nestedFeatures xmi:id="_f00133" name="ASP.NET Core Identity schema" />
+      <nestedFeatures xmi:id="_f00134" name="ASP.NET Core Data Protection" />
+    </features>
+    <features xmi:id="_f00135" name="Session State">
+      <nestedFeatures xmi:id="_f00136" name="ASP.NET Core built-in session" />
+      <nestedFeatures xmi:id="_f00137" name="Explicit session serialization" />
+      <nestedFeatures xmi:id="_f00138" name="No Framework-style session locking guarantee" />
+      <nestedFeatures xmi:id="_f00139" name="Wrapped ASP.NET Core session through adapters" />
+      <nestedFeatures xmi:id="_f00140" name="Remote shared session through Framework app" />
+    </features>
+    <features xmi:id="_f00141" name="OWIN Compatibility">
+      <nestedFeatures xmi:id="_f00142" name="OWIN middleware hosted in ASP.NET Core" />
+      <nestedFeatures xmi:id="_f00143" name="OWIN authentication hosted as Core authentication handler" />
+      <nestedFeatures xmi:id="_f00144" name="OWIN within emulated HttpApplication events" />
+      <nestedFeatures xmi:id="_f00145" name="Shared data-protection configuration for OWIN identity" />
+    </features>
+    <features xmi:id="_f00146" name="MVC, Web API, Configuration, and Static Content">
+      <nestedFeatures xmi:id="_f00147" name="ASP.NET Core MVC unified programming model" />
+      <nestedFeatures xmi:id="_f00148" name="ControllerBase" />
+      <nestedFeatures xmi:id="_f00149" name="Microsoft.AspNetCore.Mvc APIs" />
+      <nestedFeatures xmi:id="_f00150" name="ActionResult&lt;T&gt; / IActionResult" />
+      <nestedFeatures xmi:id="_f00151" name="ASP.NET Core attribute routing" />
+      <nestedFeatures xmi:id="_f00152" name="ASP.NET Core MVC controllers" />
+      <nestedFeatures xmi:id="_f00153" name="ASP.NET Core Razor views" />
+      <nestedFeatures xmi:id="_f00154" name="wwwroot static content" />
+      <nestedFeatures xmi:id="_f00155" name="Program.cs startup configuration" />
+      <nestedFeatures xmi:id="_f00156" name="ASP.NET Core configuration system" />
+    </features>
+    <features xmi:id="_f00157" name="Behavioral Runtime Differences">
+      <nestedFeatures xmi:id="_f00158" name="ASP.NET Core URI decoding behavior" />
+      <nestedFeatures xmi:id="_f00159" name="ASP.NET Core request localization middleware" />
+      <nestedFeatures xmi:id="_f00160" name="ASP.NET Core threading model" />
+      <nestedFeatures xmi:id="_f00161" name="Single-threaded request adapter option" />
+    </features>
+    <features xmi:id="_f00162" name="Migration Tooling">
+      <nestedFeatures xmi:id="_f00163" name="GitHub Copilot app modernization" />
+      <nestedFeatures xmi:id="_f00164" name="Deprecated .NET Upgrade Assistant" />
+      <nestedFeatures xmi:id="_f00165" name="try-convert project conversion" />
+      <nestedFeatures xmi:id="_f00166" name="Platform compatibility analysis" />
+    </features>
+    <features xmi:id="_f00167" name="Validation and Migration Completion">
+      <nestedFeatures xmi:id="_f00168" name="Validated migrated components" />
+      <nestedFeatures xmi:id="_f00169" name="Removed transitional compatibility mechanisms" />
+      <nestedFeatures xmi:id="_f00170" name="Native ASP.NET Core end state" />
+    </features>
+  </target>
+  <operators xmi:id="_op00171" name="Application Developer" />
+  <operators xmi:id="_op00172" name="Migration Engineer" />
+  <operators xmi:id="_op00173" name="Security / Identity Specialist" />
+  <operators xmi:id="_op00174" name="Platform / DevOps Specialist" />
+  <mappings xmi:id="_map00175" name="Migration Strategy and Application Baseline">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c00192" name="Production application to incremental migration" sourceFeature="_f00005" relation="Incrementally move functionality to a side-by-side Core application when a single cut-over is risky." targetFeature="_f00085 _f00086 _f00088">
+      <complexity xsi:type="smdsl_updated_updated_prefix:OperatorHelp" xmi:id="_comp00193" operators="_op00172" kind="MIX" />
+      <strategy xmi:id="_st00194">
+        <steps xmi:id="_step00195" description="Assess application size, dependency/System.Web complexity, and production-continuity constraints" order="1" type="M" />
+        <steps xmi:id="_step00196" description="Create a side-by-side ASP.NET Core application" order="2" type="M" />
+        <steps xmi:id="_step00197" description="Configure fallback for unmigrated requests" order="3" type="M" />
+        <steps xmi:id="_step00198" description="Move routes incrementally" order="4" type="M" />
+      </strategy>
+      <conditions xmi:id="_cond00199" polarity="REQUIRED" expression="Prefer when the application must remain in production during migration." subjectFeatures="_f00006" />
+      <conditions xmi:id="_cond00200" polarity="REQUIRED" expression="Prefer for large or dependency-complex applications." subjectFeatures="_f00007" />
+      <conditions xmi:id="_cond00201" polarity="REQUIRED" expression="Prefer when System.Web usage or unknown/out-of-date dependencies are substantial." subjectFeatures="_f00009" />
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c00202" name="Small Framework application to in-place migration" sourceFeature="_f00008" relation="Migrate the application as one replacement when its size and dependency profile make this practical." targetFeature="_f00089">
+      <complexity xsi:type="smdsl_updated_updated_prefix:OperatorHelp" xmi:id="_comp00203" operators="_op00172" kind="MIX" />
+      <strategy xmi:id="_st00204">
+        <steps xmi:id="_step00205" description="Assess size and dependency complexity" order="1" type="M" />
+        <steps xmi:id="_step00206" description="Port the application in place" order="2" type="M" />
+        <steps xmi:id="_step00207" description="Run regression validation" order="3" type="M" />
+      </strategy>
+      <conditions xmi:id="_cond00208" polarity="REQUIRED" expression="Applicable when the application is sufficiently small and dependencies are minimal." subjectFeatures="_f00008" />
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Bridge" xmi:id="_b00209" name="YARP fallback proxy during Strangler migration" scope="RUNTIME" rationale="Requests not yet migrated can fall back from the Core front door to the legacy Framework application." bridgeFeatures="_f00087 _f00086 _f00088" cleanupRequired="true" />
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_e00210" name="Proxy coexistence requires performance validation" kind="VALIDATION_REQUIRED" rationale="Proxying adds a coexistence path whose performance impact should be monitored." affectedSourceFeatures="_f00005" affectedTargetFeatures="_f00087" />
+  </mappings>
+  <mappings xmi:id="_map00176" name="Packages, Build, and Supporting Libraries">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c00211" name="packages.config to PackageReference" sourceFeature="_f00011" relation="Modernize package declaration where appropriate before/deep into migration." targetFeature="_f00091">
+      <complexity xsi:type="smdsl_updated_updated_prefix:FullAutomation" xmi:id="_comp00212" difficulty="EASY" />
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c00213" name="Legacy project to SDK-style project" sourceFeature="_f00012" relation="Convert project representation to SDK-style to align with modern .NET tooling." targetFeature="_f00092">
+      <complexity xsi:type="smdsl_updated_updated_prefix:OperatorHelp" xmi:id="_comp00214" operators="_op00172" kind="MIX" />
+      <strategy xmi:id="_st00215">
+        <steps xmi:id="_step00216" description="Analyze custom MSBuild/build behavior" order="1" type="A" />
+        <steps xmi:id="_step00217" description="Convert project representation" order="2" type="A" />
+        <steps xmi:id="_step00218" description="Review custom targets manually" order="3" type="M" />
+        <steps xmi:id="_step00219" description="Build and test" order="4" type="A" />
+      </strategy>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c00220" name="Framework-only shared library to .NET Standard 2.0" sourceFeature="_f00015" relation="Use .NET Standard 2.0 when the shared API surface permits both Framework and modern .NET consumers." targetFeature="_f00095">
+      <complexity xsi:type="smdsl_updated_updated_prefix:OperatorHelp" xmi:id="_comp00221" operators="_op00172" kind="MIX" />
+      <conditions xmi:id="_cond00222" polarity="REQUIRED" expression="Use when the library must be shared and its API surface fits .NET Standard 2.0." subjectFeatures="_f00015" />
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c00223" name="Framework-only library to multi-targeted library" sourceFeature="_f00015" relation="When .NET Standard is insufficient, retain Framework while adding a modern .NET target." targetFeature="_f00096">
+      <complexity xsi:type="smdsl_updated_updated_prefix:OperatorHelp" xmi:id="_comp00224" operators="_op00172" kind="MIX" />
+      <conditions xmi:id="_cond00225" polarity="REQUIRED" expression="Use when .NET Standard 2.0 cannot represent the required API surface." subjectFeatures="_f00015" />
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c00226" name="Legacy dependency graph to compatible dependency graph" sourceFeature="_f00014" relation="Update dependencies in controlled increments and address package breaking changes." targetFeature="_f00094">
+      <complexity xsi:type="smdsl_updated_updated_prefix:OperatorHelp" xmi:id="_comp00227" operators="_op00172" kind="MIX" />
+      <strategy xmi:id="_st00228">
+        <steps xmi:id="_step00229" description="Audit dependencies" order="1" type="M" />
+        <steps xmi:id="_step00230" description="Update one package at a time" order="2" type="M" />
+        <steps xmi:id="_step00231" description="Test after each update" order="3" type="M" />
+        <steps xmi:id="_step00232" description="Resolve breaking changes before continuing" order="4" type="M" />
+      </strategy>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Bridge" xmi:id="_b00233" name="System.Web adapters for shared libraries" scope="FEATURE" rationale="Shared libraries can temporarily retain selected System.Web-oriented access patterns while targeting both old and new environments." bridgeFeatures="_f00097" cleanupRequired="true" />
+  </mappings>
+  <mappings xmi:id="_map00177" name="Cross-Cutting Infrastructure and Generic Host">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Bridge" xmi:id="_b00234" name="Generic Host introduced in ASP.NET Framework" scope="WHOLE_MIGRATION" rationale="Adopt modern host-level DI, logging, and configuration inside the Framework application before the final Core host transition." bridgeFeatures="_f00107 _f00105 _f00101 _f00104" cleanupRequired="false" />
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c00235" name="Legacy DI to Microsoft.Extensions.DependencyInjection" sourceFeature="_f00024" relation="Move service registrations/lifetimes toward the Microsoft.Extensions DI abstractions." targetFeature="_f00105">
+      <complexity xsi:type="smdsl_updated_updated_prefix:OperatorHelp" xmi:id="_comp00236" operators="_op00172" kind="MIX" />
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c00237" name="Legacy logging to Microsoft.Extensions.Logging" sourceFeature="_f00020" relation="Adopt Microsoft.Extensions.Logging so logging can remain consistent across migration phases." targetFeature="_f00101">
+      <complexity xsi:type="smdsl_updated_updated_prefix:OperatorHelp" xmi:id="_comp00238" operators="_op00172" kind="MIX" />
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c00239" name="Legacy configuration to modern configuration providers" sourceFeature="_f00023" relation="Move shared application configuration toward the Microsoft.Extensions configuration abstractions." targetFeature="_f00104">
+      <complexity xsi:type="smdsl_updated_updated_prefix:OperatorHelp" xmi:id="_comp00240" operators="_op00172" kind="MIX" />
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Preservation" xmi:id="_pr00241" name="Preserve logging behavior across coexistence" preservedFeatures="_f00101" kind="SEMANTICALLY_PRESERVED" reason="Application diagnostic intent should remain available while infrastructure changes." />
+  </mappings>
+  <mappings xmi:id="_map00178" name="Hosting, Modules, Handlers, and Middleware">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c00242" name="Global.asax startup to Program.cs / WebApplication" sourceFeature="_f00027" relation="Re-express application startup and request-lifecycle responsibilities in Core startup/pipeline constructs." targetFeature="_f00109 _f00110">
+      <complexity xsi:type="smdsl_updated_updated_prefix:OperatorHelp" xmi:id="_comp00243" operators="_op00172" kind="MIX" />
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c00244" name="IHttpModule to middleware" sourceFeature="_f00029" relation="Re-express module request/response behavior as middleware registered in code." targetFeature="_f00110 _f00111">
+      <complexity xsi:type="smdsl_updated_updated_prefix:OperatorHelp" xmi:id="_comp00245" operators="_op00172" kind="MIX" />
+      <strategy xmi:id="_st00246">
+        <steps xmi:id="_step00247" description="Inventory module event subscriptions" order="1" type="M" />
+        <steps xmi:id="_step00248" description="Translate request/response logic around the next delegate" order="2" type="M" />
+        <steps xmi:id="_step00249" description="Register middleware in the required order" order="3" type="M" />
+        <steps xmi:id="_step00250" description="Validate short-circuit and response behavior" order="4" type="M" />
+      </strategy>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c00251" name="IHttpHandler to terminal or branched middleware" sourceFeature="_f00030" relation="Re-express endpoint-specific handler behavior using terminal/branched middleware or endpoints." targetFeature="_f00110 _f00112">
+      <complexity xsi:type="smdsl_updated_updated_prefix:OperatorHelp" xmi:id="_comp00252" operators="_op00172" kind="MIX" />
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c00253" name="Web.config pipeline registration to code" sourceFeature="_f00028" relation="Move application-level handler/module registration from configuration into the Core pipeline." targetFeature="_f00111">
+      <complexity xsi:type="smdsl_updated_updated_prefix:OperatorHelp" xmi:id="_comp00254" operators="_op00172" kind="MIX" />
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_e00255" name="Request/response pipeline ordering semantics change" kind="BEHAVIOR_CHANGE" rationale="Middleware request order follows insertion order and response unwinding occurs in reverse order, unlike HttpApplication-event-driven module ordering." affectedSourceFeatures="_f00031 _f00032" affectedTargetFeatures="_f00113 _f00110" />
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_e00256" name="Middleware order requires validation" kind="VALIDATION_REQUIRED" rationale="Middleware order affects security, performance, and functionality and must be validated explicitly." affectedSourceFeatures="_f00032" affectedTargetFeatures="_f00110" />
+  </mappings>
+  <mappings xmi:id="_map00179" name="HttpContext and Current User">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c00257" name="System.Web HttpContext to native ASP.NET Core HttpContext" sourceFeature="_f00034" relation="Rewrite HttpContext-dependent code against the native Core request/response abstractions." targetFeature="_f00115">
+      <complexity xsi:type="smdsl_updated_updated_prefix:OperatorHelp" xmi:id="_comp00258" operators="_op00172" kind="MIX" />
+      <strategy xmi:id="_st00259">
+        <steps xmi:id="_step00260" description="Inventory used HttpContext members" order="1" type="A" />
+        <steps xmi:id="_step00261" description="Map available members to Core APIs" order="2" type="M" />
+        <steps xmi:id="_step00262" description="Redesign unavailable System.Web-specific behavior" order="3" type="M" />
+        <steps xmi:id="_step00263" description="Test request/response semantics" order="4" type="A" />
+      </strategy>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Bridge" xmi:id="_b00264" name="System.Web adapters compatibility surface" scope="WHOLE_MIGRATION" rationale="Adapters temporarily preserve selected familiar System.Web API shapes for incremental migration and shared libraries." bridgeFeatures="_f00116" cleanupRequired="true">
+      <conditions xmi:id="_cond00265" polarity="REQUIRED" expression="Use when incremental migration or extensive shared-library System.Web dependencies make a native rewrite impractical initially." subjectFeatures="_f00034" />
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c00266" name="Framework URL APIs to Core request URL composition" sourceFeature="_f00035" relation="Replace the single Framework URL surface with the corresponding Core request properties or display-URL helper." targetFeature="_f00117">
+      <complexity xsi:type="smdsl_updated_updated_prefix:OperatorHelp" xmi:id="_comp00267" operators="_op00172" kind="MIX" />
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c00268" name="InputStream to HttpRequest.Body" sourceFeature="_f00036" relation="Use the Core request body stream and opt into buffering when repeated reads are required." targetFeature="_f00118 _f00123">
+      <complexity xsi:type="smdsl_updated_updated_prefix:OperatorHelp" xmi:id="_comp00269" operators="_op00172" kind="MIX" />
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c00270" name="Framework response APIs to ASP.NET Core response APIs" sourceFeature="_f00037" relation="Rewrite response access and opt into buffering only where compatibility requires it." targetFeature="_f00119 _f00124">
+      <complexity xsi:type="smdsl_updated_updated_prefix:OperatorHelp" xmi:id="_comp00271" operators="_op00172" kind="MIX" />
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c00272" name="Static current-principal access to request-scoped user access" sourceFeature="_f00038" relation="Replace global/static principal access with request-scoped user access selected by call context." targetFeature="_f00120 _f00121 _f00122">
+      <complexity xsi:type="smdsl_updated_updated_prefix:NoDirectMapping" xmi:id="_comp00273" rationale="There is no single one-to-one target API: native HttpContext/Controller user access is preferred, while IHttpContextAccessor is a context-dependent fallback." operators="_op00172" difficulty="COMPLEX" kind="MIX" />
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c00274" name="Thread.CurrentPrincipal to request-scoped user access" sourceFeature="_f00039" relation="Replace thread-static identity access with request-scoped user access." targetFeature="_f00120 _f00121 _f00122">
+      <complexity xsi:type="smdsl_updated_updated_prefix:NoDirectMapping" xmi:id="_comp00275" rationale="No single target preserves the static/thread-local access model." operators="_op00172" difficulty="COMPLEX" kind="MIX" />
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Bridge" xmi:id="_b00276" name="Static principal compatibility through System.Web adapters" scope="FEATURE" rationale="Adapters can temporarily populate legacy static principal access under configured endpoint metadata." bridgeFeatures="_f00116" cleanupRequired="true" />
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_e00277" name="Request buffering semantics differ" kind="BEHAVIOR_CHANGE" rationale="Core request bodies are not automatically seekable/full-buffered; compatibility requires explicit buffering." affectedSourceFeatures="_f00040" affectedTargetFeatures="_f00123" />
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_e00278" name="Response buffering semantics differ" kind="BEHAVIOR_CHANGE" rationale="Some legacy response behaviors require explicit buffering in Core." affectedSourceFeatures="_f00041" affectedTargetFeatures="_f00124" />
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_e00279" name="Static-principal adapter has threading/performance caveats" kind="RISK_INTRODUCED" rationale="Compatibility access is transitional and introduces overhead/threading caveats." affectedSourceFeatures="_f00038 _f00039" affectedTargetFeatures="_f00116" />
+  </mappings>
+  <mappings xmi:id="_map00180" name="Authentication, Identity, and Data Protection">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_e00280" name="Authentication architecture changes" kind="BEHAVIOR_CHANGE" rationale="Authentication moves from System.Web-integrated modules toward explicit Core middleware/handlers, configuration, and DI." affectedSourceFeatures="_f00043" affectedTargetFeatures="_f00126" />
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c00281" name="OWIN cookie authentication to Core cookie authentication" sourceFeature="_f00045" relation="Migrate cookie authentication while accounting for protection format/key/configuration differences." targetFeature="_f00127">
+      <complexity xsi:type="smdsl_updated_updated_prefix:OperatorHelp" xmi:id="_comp00282" operators="_op00173" kind="MIX" />
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c00283" name="JWT authentication to Core JwtBearer" sourceFeature="_f00046" relation="Move JWT validation and registration to the native Core authentication handler." targetFeature="_f00128">
+      <complexity xsi:type="smdsl_updated_updated_prefix:OperatorHelp" xmi:id="_comp00284" operators="_op00173" kind="MIX" />
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c00285" name="Windows authentication to explicit Core configuration" sourceFeature="_f00047" relation="Reconfigure Windows authentication for the Core hosting/application model." targetFeature="_f00129">
+      <complexity xsi:type="smdsl_updated_updated_prefix:OperatorHelp" xmi:id="_comp00286" operators="_op00173" kind="MIX" />
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c00287" name="FormsAuthentication to Core cookie authentication" sourceFeature="_f00044" relation="Redesign FormsAuthentication-based flows using Core cookie authentication." targetFeature="_f00127">
+      <complexity xsi:type="smdsl_updated_updated_prefix:NoDirectMapping" xmi:id="_comp00288" rationale="Microsoft documents no direct FormsAuthentication equivalent in ASP.NET Core; the application must migrate to the different cookie-authentication architecture." operators="_op00173" difficulty="COMPLEX" kind="MIX" />
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c00289" name="Custom authentication IHttpModule to Core handler/middleware" sourceFeature="_f00048" relation="Re-architect module-based authentication as a Core authentication handler and/or middleware." targetFeature="_f00130 _f00126">
+      <complexity xsi:type="smdsl_updated_updated_prefix:NoDirectMapping" xmi:id="_comp00290" rationale="A custom IHttpModule has no one-to-one target construct; the intent must be split across Core authentication handlers/middleware." operators="_op00173" difficulty="COMPLEX" kind="MIX" />
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Bridge" xmi:id="_b00291" name="Remote authentication through legacy Framework app" scope="RUNTIME" rationale="The Core application delegates authentication to the Framework application during coexistence." bridgeFeatures="_f00131" cleanupRequired="true">
+      <conditions xmi:id="_cond00292" polarity="REQUIRED" expression="Use when authentication cannot yet be migrated natively and both applications can communicate securely." subjectFeatures="_f00043" />
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_e00293" name="Remote authentication adds runtime coupling" kind="RISK_INTRODUCED" rationale="Remote authentication adds an HTTP round trip, network dependency, debugging complexity, and requires the Framework app to remain available." affectedSourceFeatures="_f00043" affectedTargetFeatures="_f00131" />
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_e00294" name="Fallback routing must avoid redundant remote authentication" kind="VALIDATION_REQUIRED" rationale="YARP fallback requests should not recursively or unnecessarily trigger remote authentication again." affectedSourceFeatures="_f00043" affectedTargetFeatures="_f00131" />
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Bridge" xmi:id="_b00295" name="Shared authentication cookie" scope="RUNTIME" rationale="OWIN-cookie Framework and Core applications can share authentication state when cookie and data-protection configuration are compatible." bridgeFeatures="_f00132 _f00134" cleanupRequired="true">
+      <conditions xmi:id="_cond00296" polarity="REQUIRED" expression="Applicable only when the Framework app already uses Microsoft.Owin cookie authentication and both apps can share compatible data-protection settings." subjectFeatures="_f00045" />
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Preservation" xmi:id="_pr00297" name="Preserve authenticated identity across coexistence" preservedFeatures="_f00132" kind="SEMANTICALLY_PRESERVED" reason="The user's authenticated identity is intended to remain valid across the two applications during staged migration." />
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Bridge" xmi:id="_b00298" name="Legacy protection to Core Data Protection bridge" scope="RUNTIME" rationale="Compatibility configuration can bridge Framework machineKey-era protected state and Core Data Protection during coexistence." bridgeFeatures="_f00134" cleanupRequired="true" />
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c00299" name="ASP.NET Membership to ASP.NET Core Identity" sourceFeature="_f00049" relation="Migrate identity schema and account-management semantics to ASP.NET Core Identity." targetFeature="_f00133">
+      <complexity xsi:type="smdsl_updated_updated_prefix:OperatorHelp" xmi:id="_comp00300" operators="_op00173" kind="MIX" />
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_e00301" name="Membership lockout semantics require explicit review" kind="BEHAVIOR_CHANGE" rationale="Some apparently similar fields do not preserve the same lockout semantics and require explicit target behavior decisions." affectedSourceFeatures="_f00049" affectedTargetFeatures="_f00133" />
+  </mappings>
+  <mappings xmi:id="_map00181" name="Session State">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c00302" name="Framework session to native ASP.NET Core session" sourceFeature="_f00052" relation="Rewrite session access for Core's explicit serialization model and concurrency semantics." targetFeature="_f00136 _f00137 _f00138">
+      <complexity xsi:type="smdsl_updated_updated_prefix:OperatorHelp" xmi:id="_comp00303" operators="_op00172" kind="MIX" />
+      <strategy xmi:id="_st00304">
+        <steps xmi:id="_step00305" description="Inventory session keys, types, and concurrency assumptions" order="1" type="A" />
+        <steps xmi:id="_step00306" description="Configure Core session backing store" order="2" type="M" />
+        <steps xmi:id="_step00307" description="Implement explicit serialization" order="3" type="M" />
+        <steps xmi:id="_step00308" description="Review code relying on locking" order="4" type="M" />
+        <steps xmi:id="_step00309" description="Test concurrent requests" order="5" type="M" />
+      </strategy>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_e00310" name="Session serialization and locking semantics change" kind="BEHAVIOR_CHANGE" rationale="Core requires explicit value serialization and does not preserve Framework's locking guarantee." affectedSourceFeatures="_f00053 _f00054" affectedTargetFeatures="_f00137 _f00138" />
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Bridge" xmi:id="_b00311" name="Wrapped ASP.NET Core session through adapters" scope="RUNTIME" rationale="Adapters can preserve familiar session access while using the Core session store when state need not be shared with Framework." bridgeFeatures="_f00139" cleanupRequired="true">
+      <conditions xmi:id="_cond00312" polarity="REQUIRED" expression="Use when incremental migration needs familiar access patterns but shared session state with the Framework app is not required." subjectFeatures="_f00052" />
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Bridge" xmi:id="_b00313" name="Remote shared session through Framework app" scope="RUNTIME" rationale="The Core application can access legacy session state remotely while routes exist in both applications." bridgeFeatures="_f00140" cleanupRequired="true">
+      <conditions xmi:id="_cond00314" polarity="REQUIRED" expression="Use when both Framework and Core applications must access the same session state." subjectFeatures="_f00055" />
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_e00315" name="Session type registration and concurrency require validation" kind="VALIDATION_REQUIRED" rationale="Adapter serialization requires known key/type registration and Core concurrency behavior must be validated." affectedSourceFeatures="_f00053 _f00054" affectedTargetFeatures="_f00137 _f00140" />
+  </mappings>
+  <mappings xmi:id="_map00182" name="OWIN Compatibility and Transitional Hosting">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Bridge" xmi:id="_b00316" name="OWIN middleware compatibility in ASP.NET Core" scope="RUNTIME" rationale="Existing OWIN middleware can run temporarily in the Core application to support gradual migration." bridgeFeatures="_f00142" cleanupRequired="true">
+      <conditions xmi:id="_cond00317" polarity="REQUIRED" expression="Use as a migration aid when existing OWIN middleware remains necessary and can run compatibly on modern .NET." subjectFeatures="_f00057" />
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Preservation" xmi:id="_pr00318" name="Temporarily retain OWIN middleware behavior" preservedFeatures="_f00142" kind="TEMPORARILY_RETAINED" reason="Existing OWIN middleware behavior may be retained while surrounding application components move to Core." />
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Bridge" xmi:id="_b00319" name="OWIN authentication hosted as Core authentication handler" scope="FEATURE" rationale="Existing OWIN authentication middleware can be hosted through a Core authentication handler during migration." bridgeFeatures="_f00143" cleanupRequired="true" />
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Bridge" xmi:id="_b00320" name="OWIN Identity data-protection interoperability" scope="RUNTIME" rationale="Compatible application name/key storage/ticket formatting can allow Framework OWIN Identity cookies to interoperate with Core data protection." bridgeFeatures="_f00145" cleanupRequired="true" />
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Bridge" xmi:id="_b00321" name="OWIN in emulated HttpApplication events" scope="RUNTIME" rationale="For middleware depending on HttpApplication events, adapters can emulate event integration during migration." bridgeFeatures="_f00144" cleanupRequired="true" />
+  </mappings>
+  <mappings xmi:id="_map00183" name="MVC, Web API, Configuration, and Static Content">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c00322" name="Framework Web API to unified ASP.NET Core MVC" sourceFeature="_f00062" relation="Move Web API controllers into the unified Core MVC programming model." targetFeature="_f00147 _f00148">
+      <complexity xsi:type="smdsl_updated_updated_prefix:OperatorHelp" xmi:id="_comp00323" operators="_op00172" kind="MIX" />
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c00324" name="ApiController to ControllerBase" sourceFeature="_f00062" relation="Replace the Framework API-controller base with ControllerBase." targetFeature="_f00148">
+      <complexity xsi:type="smdsl_updated_updated_prefix:FullAutomation" xmi:id="_comp00325" difficulty="EASY" />
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c00326" name="System.Web.Http APIs to Microsoft.AspNetCore.Mvc APIs" sourceFeature="_f00063" relation="Replace Framework Web API namespace/API usage with Core MVC APIs." targetFeature="_f00149">
+      <complexity xsi:type="smdsl_updated_updated_prefix:FullAutomation" xmi:id="_comp00327" difficulty="EASY" />
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c00328" name="IHttpActionResult to Core action result types" sourceFeature="_f00064" relation="Move Web API return types to Core MVC action-result types." targetFeature="_f00150">
+      <complexity xsi:type="smdsl_updated_updated_prefix:OperatorHelp" xmi:id="_comp00329" operators="_op00172" kind="MIX" />
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c00330" name="Framework API routing to Core attribute routing" sourceFeature="_f00065" relation="Re-express API routes using Core MVC routing attributes and endpoint conventions." targetFeature="_f00151">
+      <complexity xsi:type="smdsl_updated_updated_prefix:OperatorHelp" xmi:id="_comp00331" operators="_op00172" kind="MIX" />
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c00332" name="Global.asax startup to Program.cs" sourceFeature="_f00069" relation="Move application startup registration to Program.cs/Core host setup." targetFeature="_f00155">
+      <complexity xsi:type="smdsl_updated_updated_prefix:OperatorHelp" xmi:id="_comp00333" operators="_op00172" kind="MIX" />
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c00334" name="web.config application settings to Core configuration" sourceFeature="_f00070" relation="Move application settings to Core configuration providers/access patterns." targetFeature="_f00156">
+      <complexity xsi:type="smdsl_updated_updated_prefix:OperatorHelp" xmi:id="_comp00335" operators="_op00172" kind="MIX" />
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c00336" name="Legacy static content layout to wwwroot" sourceFeature="_f00068" relation="Move static content into Core web-root conventions and configure static files." targetFeature="_f00154">
+      <complexity xsi:type="smdsl_updated_updated_prefix:FullAutomation" xmi:id="_comp00337" difficulty="EASY" />
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Preservation" xmi:id="_pr00338" name="Preserve MVC controller/view behavior" preservedFeatures="_f00152 _f00153" kind="SEMANTICALLY_PRESERVED" reason="Basic controller actions and Razor views can often be carried over while surrounding infrastructure changes." />
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Preservation" xmi:id="_pr00339" name="Temporarily preserve ActionResult-returning controller code" preservedFeatures="_f00152" kind="SYNTACTICALLY_PRESERVED" reason="Existing ActionResult-returning MVC actions can often remain while the target also supports IActionResult." />
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_e00340" name="Default error-response behavior differs" kind="BEHAVIOR_CHANGE" rationale="Core does not expose detailed 500-error information by default in the same way development-era Framework behavior might." affectedSourceFeatures="_f00066" affectedTargetFeatures="_f00152" />
+  </mappings>
+  <mappings xmi:id="_map00184" name="Behavioral Runtime Differences">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_e00341" name="URI decoding behavior differs" kind="BEHAVIOR_CHANGE" rationale="Encoded slash/backslash handling differs and can affect request-path semantics." affectedSourceFeatures="_f00072" affectedTargetFeatures="_f00158" />
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_e00342" name="Request culture setup differs" kind="CONFIGURATION_SEMANTICS_CHANGED" rationale="Equivalent culture behavior requires explicit localization middleware/configuration." affectedSourceFeatures="_f00073" affectedTargetFeatures="_f00159" />
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_e00343" name="Request thread-affinity assumptions change" kind="BEHAVIOR_CHANGE" rationale="Core does not guarantee Framework-style request thread affinity; dependent code needs synchronization or transitional single-threaded handling." affectedSourceFeatures="_f00074" affectedTargetFeatures="_f00160 _f00161" />
+  </mappings>
+  <mappings xmi:id="_map00185" name="Migration Tooling and Automation">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c00344" name="Manual modernization workflow to GitHub Copilot app modernization" sourceFeature="_f00076" relation="Use the current Microsoft modernization agent to analyze, plan, and assist with Framework-to-Core upgrades." targetFeature="_f00163">
+      <complexity xsi:type="smdsl_updated_updated_prefix:OperatorHelp" xmi:id="_comp00345" operators="_op00172" kind="MIX" />
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_e00346" name=".NET Upgrade Assistant is deprecated" kind="SUPPORT_DEPRECATED" rationale="Upgrade Assistant is historical tooling evidence but Microsoft now directs users to GitHub Copilot app modernization." affectedSourceFeatures="_f00077" affectedTargetFeatures="_f00164 _f00163" />
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c00347" name="Legacy project conversion with try-convert" sourceFeature="_f00078" relation="Use try-convert only for suitable projects; complex custom-build projects require more manual handling." targetFeature="_f00165">
+      <complexity xsi:type="smdsl_updated_updated_prefix:OperatorHelp" xmi:id="_comp00348" operators="_op00172" kind="MIX" />
+      <conditions xmi:id="_cond00349" polarity="REQUIRED" expression="Not recommended for complicated custom build processes." subjectFeatures="_f00078" />
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c00350" name="Potentially incompatible API usage to compatibility-analysis findings" sourceFeature="_f00079" relation="Use compatibility analysis to identify APIs unsupported on modern .NET." targetFeature="_f00166">
+      <complexity xsi:type="smdsl_updated_updated_prefix:FullAutomation" xmi:id="_comp00351" difficulty="EASY" />
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_e00352" name="Automation does not eliminate manual migration work" kind="VALIDATION_REQUIRED" rationale="Porting tools can automate or assist only part of a complex migration; human review and testing remain necessary." affectedSourceFeatures="_f00076" affectedTargetFeatures="_f00163" />
+  </mappings>
+  <mappings xmi:id="_map00186" name="Validation, Cleanup, and Native End State">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Preservation" xmi:id="_pr00353" name="Preserve externally relevant behavior across migrated components" preservedFeatures="_f00168" kind="SEMANTICALLY_PRESERVED" reason="Packages, libraries, routes, authentication/session state, and components should be validated against expected behavior while implementation changes." />
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_e00354" name="State-sharing strategy requires validation" kind="VALIDATION_REQUIRED" rationale="Authentication and session choices must be validated against sharing, performance, and coexistence constraints." affectedSourceFeatures="_f00081" affectedTargetFeatures="_f00168" />
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Preservation" xmi:id="_pr00355" name="Native ASP.NET Core as migration end state" preservedFeatures="_f00170" kind="SEMANTICALLY_PRESERVED" reason="The long-term goal is to preserve application intent while removing transitional dependence on Framework compatibility mechanisms." />
+  </mappings>
+  <preMigrationRequirements xmi:id="_pmr00187" affectedFeatures="_f00005" mandatory="true" note="Start from a working/testable Framework application and supported current toolchain." kind="TEST_BASELINE" />
+  <preMigrationRequirements xmi:id="_pmr00188" affectedFeatures="_f00014" mandatory="true" note="Audit dependencies, update compatible packages incrementally, and address breaking changes." kind="DEPENDENCY_UPDATE" />
+  <preMigrationRequirements xmi:id="_pmr00189" affectedFeatures="_f00011 _f00012" mandatory="true" note="Consider PackageReference, SDK-style projects, and required build/CI updates." kind="DEPENDENCY_UPDATE" />
+  <preMigrationRequirements xmi:id="_pmr00190" affectedFeatures="_f00013" mandatory="false" note="Address warnings, dead code, deprecated APIs, and obsolete build assumptions." kind="DEPRECATION_CLEANUP" />
+  <preMigrationRequirements xmi:id="_pmr00191" affectedFeatures="_f00018 _f00019 _f00020 _f00021 _f00022 _f00023 _f00024 _f00025" mandatory="true" note="Plan state, security, logging, caching, errors, configuration, DI, and monitoring across coexistence." kind="CONFIGURATION_REVIEW" />
+</smdsl_updated_updated_prefix:Migration>

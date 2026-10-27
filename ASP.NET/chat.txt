@@ -1,0 +1,218 @@
+Yes. I treated ASP.NET Framework → ASP.NET Core as a fresh case, using the attached SMDSL metamodel and JUnit/Spring models only for the language definition and modeling style. I will avoid using or mentioning earlier Vue/ASP.NET material from prior chats. I cannot erase account-level memory from inside this chat; complete removal requires updating the Memory summary in Settings → Personalization and deleting the original chats/files containing that material.
+The new ASP.NET work follows the frozen procedure from Report 11:
+freeze corpus → ESL/MKI extraction → Migration Concerns → Core RASs + ASP.NET-specific EBQs → SMDSL modeling → Modeling Decisions/activity → RA/SE/KC/AQ/MO coding.
+The official Microsoft documentation is the reference corpus. Microsoft characterizes the migration as non-trivial for most production applications, with System.Web dependencies, different request processing, middleware, dependencies, and architectural differences among the main challenges; the current guidance favors incremental migration for many production applications and explicitly presents incremental/Strangler and in-place migration as alternative paths. Microsoft Learn
+Generated artifacts
+The main artifact is the new Evidence Record:
+The new concrete SMDSL model:
+ASPNetFrameworkToASPNetCore_EvaluationCase.model
+And the complete reproducibility package:
+ASPNetFrameworkToASPNetCore_SMDSL_Evaluation_Package_v2.zip
+The component records are:
+ASPNetFrameworkToASPNetCore_SourceRegister.csv · ASPNetFrameworkToASPNetCore_MKIRecord.csv · ASPNetFrameworkToASPNetCore_MigrationConcernRecord.csv · ASPNetFrameworkToASPNetCore_BenchmarkQueryRecord.csv · ASPNetFrameworkToASPNetCore_ModelingDecisionRecord.csv · ASPNetFrameworkToASPNetCore_ModelingActivityRecord.csv · ASPNetFrameworkToASPNetCore_PractitionerSupplement.csv · ASPNetFrameworkToASPNetCore_ModelValidation_v2.txt · ASPNetFrameworkToASPNetCore_README_v2.md
+The concrete model passes the structural/metamodel-aware validation with 0 unresolved references or structural issues. As before, I am deliberately not calling this full EMF-runtime validation.
+What the fresh extraction produced
+I extracted 141 individually identified MKIs, supported by 51 Evidence Source Locations, and organized them into 12 source/domain-driven Migration Concerns:
+1. Migration Strategy and Application Baseline
+2. Packages, Build, and Supporting Libraries
+3. Cross-Cutting Infrastructure and Generic Host
+4. Hosting, Modules, Handlers, and Middleware
+5. HttpContext and Current User
+6. Authentication, Identity, and Data Protection
+7. Session State
+8. OWIN Compatibility and Transitional Hosting
+9. MVC, Web API, Configuration, and Static Content
+10. Behavioral Runtime Differences
+11. Migration Tooling and Automation
+12. Validation, Cleanup, and Native End State
+This organization was determined from the migration problem and documentation, not from convenient SMDSL Mapping boundaries.
+The official deep-dive corpus itself supports treating these as substantially different migration concerns: Microsoft separately documents Authentication, ClaimsPrincipal.Current, HttpApplicationHost, HttpContext, handlers, modules, machine keys, Membership, miscellaneous behavioral differences, OWIN, session state, and Web API. Microsoft Learn
+Concrete model
+The resulting model contains:
+Model construct	Count
+Source/target Features, including grouping features	167
+Top-level Mappings	12
+Transformations	38
+Bridges	14
+Preservations	7
+SemanticEffects	19
+PreMigrationRequirements	5
+ApplicabilityConditions	13
+FullAutomation	5
+OperatorHelp	29
+NoDirectMapping	4
+Strategies	7
+Ordered Steps	28
+
+
+I was intentionally strict with the correspondence classifications. A Microsoft page saying that one technology is replaced by another was not automatically enough for a direct transformation if the target mechanism has materially different semantics.
+Migration strategy itself is migration knowledge
+Microsoft's current decision guide distinguishes incremental and in-place migration based on risk tolerance, production continuity, application size, dependencies, and System.Web usage. Incremental migration implements a Strangler Fig approach. For a large migration, the incremental guide creates a new ASP.NET Core application next to the Framework app and proxies unmigrated requests back to the original application using YARP. Microsoft Learn
+This produces:
+- conditional Transformation → incremental migration;
+- conditional Transformation → in-place migration;
+- Bridge → YARP fallback.
+But it also exposes an SMDSL limitation:
+SMDSL can represent the alternatives individually, but it has no first-class representation saying these alternatives constitute one migration-strategy decision set.
+
+That is recorded as RA-P/SE-1 rather than hidden.
+Dependency migration is more structured than “update libraries”
+The incremental guide prescribes technical-debt remediation before supporting-library migration: dependency auditing, incremental package updates, testing after each update, handling package breaking changes, considering PackageReference, moving to SDK-style projects, updating build scripts, and cleaning warnings/deprecated APIs. It explicitly calls SDK-style conversion essential for modern-.NET compatibility. Microsoft Learn
+More interestingly, supporting libraries should be moved according to their dependency relationships rather than arbitrarily.
+SMDSL can encode the ordered procedure using Strategy/Step, but not the dependency graph from which that order follows. That is a useful partial-representation result rather than something I forced into another concept.
+HttpContext is a strategy problem, not an API rename
+Microsoft states that Framework's System.Web.HttpContext and Core's Microsoft.AspNetCore.Http.HttpContext are fundamentally different. It gives two primary strategies:
+- rewrite to native ASP.NET Core HttpContext;
+- use System.Web adapters during incremental migration.
+Native Core is preferred for performance/maintainability; adapters are useful when extensive shared-library HttpContext dependencies make immediate rewriting impractical. Microsoft Learn
+I therefore model:
+- native rewrite → Transformation;
+- System.Web adapters → Bridge;
+- applicability conditions → when the adapter path makes sense;
+- buffering/threading differences → SemanticEffects.
+That is much closer to the actual migration semantics than:
+System.Web.HttpContext → Microsoft.AspNetCore.Http.HttpContext.
+Modules and handlers both move toward middleware—but not identically
+Framework HTTP modules implement IHttpModule, participate broadly in request processing, can short-circuit, and are configured through Framework pipeline mechanisms. Microsoft's migration guidance moves these concerns toward ASP.NET Core middleware. Microsoft Learn
+The important part is that ordering semantics change. This became a separate SemanticEffect, rather than being hidden in the module→middleware relation.
+Handlers are also represented separately because endpoint/path-specific handler intent is closer to terminal/branched middleware or endpoints than to a generic request module.
+This case therefore strongly validates the need to distinguish:
+structural correspondence from behavioral consequence.
+Authentication produced some of the richest evidence
+Microsoft describes three major migration strategies:
+1. native ASP.NET Core authentication;
+2. remote authentication through System.Web adapters;
+3. shared cookies for compatible OWIN scenarios.
+The choice depends on authentication type, migration timeline, coexistence, and the amount of rewriting possible. Microsoft Learn
+I deliberately did not treat all authentication technologies alike.
+OWIN cookie → Core CookieAuthentication is a transformation with operator assistance.
+JWT → Core JwtBearer is another transformation.
+But FormsAuthentication has no direct Core equivalent. Its migration to Core cookie authentication changes the architecture sufficiently that I classified it as:
+Transformation whose AutomationDegree is NoDirectMapping
+
+rather than pretending the two mechanisms are equivalent.
+Likewise, a custom authentication IHttpModule requires redesign as a Core authentication handler/middleware, so that is also NoDirectMapping.
+Remote authentication is a particularly clean Bridge: Core delegates identity resolution back to the legacy Framework app during coexistence. Shared cookies are another bridge, but only under appropriate OWIN/data-protection conditions. Microsoft Learn
+Session state is one of the strongest SemanticEffect examples
+Microsoft explicitly states that Framework session automatically handles object serialization and provides session locking, whereas Core requires explicit/manual serialization and gives no equivalent session-locking guarantee. Microsoft Learn
+Therefore I did not represent:
+Framework Session → Core Session
+as if it were enough.
+The model includes:
+- native session Transformation;
+- serialization/locking SemanticEffect;
+- wrapped-session Bridge;
+- remote shared-session Bridge;
+- applicability conditions determining whether state must be shared;
+- validation effects for serialization and concurrent access.
+The same guide says that if both applications require the same session data, remote app session is the relevant incremental option; if not, wrapped Core session can preserve familiar access while keeping separate state. Microsoft Learn
+This is exactly the sort of decision structure that produces valuable evidence about both SMDSL's strengths and its current condition-language limitations.
+OWIN gave us another family of genuine bridges
+Microsoft explicitly presents OWIN integration as a migration aid rather than a desirable permanent state. It supports three integration patterns: OWIN as main-pipeline middleware, as a Core authentication handler, or inside emulated HttpApplication events. It is intended to preserve existing middleware/authentication while migration proceeds gradually. Microsoft Learn
+This produced separate bridge representations rather than one vague “OWIN→Core” transformation.
+Membership → Identity illustrates why similar-looking fields are dangerous
+The official Membership migration material describes schema migration to ASP.NET Core Identity but explicitly notes that mappings are not universally one-to-one. In particular, Framework IsLockedOut does not have the same semantics as Identity LockoutEnabled. Microsoft Learn
+So the model uses:
+- Transformation for Membership→Identity;
+- SemanticEffect for the lockout semantic mismatch.
+That is another good argument for representing migration effects separately from structural mappings.
+Tool automation is time-sensitive
+One particularly valuable result concerns automation metadata.
+Current Microsoft guidance recommends GitHub Copilot app modernization for Framework MVC/Web API/Web Forms migration. It analyzes solutions/dependencies, generates plans, and assists code rewriting. Microsoft Learn
+At the same time, .NET Upgrade Assistant is now officially deprecated in favor of the Copilot modernization tooling. Microsoft Learn
+This supports an important SMDSL design assumption:
+automation degree is not an eternal property of a migration correspondence.
+
+The migration semantics can remain stable while tooling evolves. Automation classification therefore needs evidence/version context.
+Evaluation profile from this case
+Applying our new framework strictly gives the following preliminary profile.
+RA — Representational Adequacy
+- RA-F: 29 / 141 = 20.6%
+- RA-P: 112 / 141 = 79.4%
+- RA-T: 0
+- RA-U: 0
+At first glance the proportion of partials looks harsh. That is intentional.
+A migration item receives RA-P whenever an essential semantic detail is not first-class even if SMDSL captures most of it. ASP.NET produces many such cases because its documentation contains:
+- alternative strategies;
+- decision trees;
+- conditional coexistence;
+- dependency ordering;
+- detailed behavioral differences;
+- migration phases/end states;
+- textual prerequisites.
+So this case is already showing that “can store the migration information” and “can structurally express all of its semantics” are very different claims.
+SE — Structural Explicitness
+Across 392 applicable semantic-facet occurrences:
+- SE-2: 247 = 63.0%
+- SE-1: 145 = 37.0%
+- SE-0: 0
+The strong areas are:
+- source/target feature relations;
+- Bridge;
+- cleanup obligation;
+- Preservation;
+- AutomationDegree;
+- effect category.
+The weaker areas are mainly:
+- condition meaning;
+- decision logic;
+- detailed prerequisites;
+- procedure semantics;
+- detailed effect rationale;
+- dependency order.
+KC — Knowledge Consolidation
+There are 12 Migration Concerns.
+- 11 are multi-source concerns.
+- all 11 multi-source concerns have MR = 1.
+- preliminary CCR = 100%.
+The authentication and HttpContext concerns are especially dispersed in prose but localized in the corresponding model regions.
+As agreed in our framework, this is structural locality evidence only. It does not prove better human comprehension.
+AQ — frozen Core Benchmark Queries
+The eight frozen Core Queries yield:
+- AQ-D: 4
+- AQ-P: 4
+- AQ-N: 0
+The direct ones are the queries whose answers rely on strongly typed information such as NoDirectMapping, automation degree, Bridges/cleanup, or Preservation.
+The partial ones concern applicability, prerequisites, semantic effects, and procedures because SMDSL types the existence/category of these concepts but their detailed semantics frequently remain strings.
+The median Core Query Synthesis Burden is 12 ESLs, which is interesting for this case because questions such as conditions, semantic effects, and procedures draw on many separately documented locations.
+ASP.NET-specific Extended Benchmark Queries
+I derived seven EBQs from the Evidence Record and Migration Concerns before treating analyzer support as relevant:
+ID	Extended Benchmark Query
+ASP-EBQ-01	Which migration-strategy choices depend on application size, production-continuity requirements, System.Web usage, or dependency complexity?
+ASP-EBQ-02	Which coexistence mechanisms require the legacy ASP.NET Framework application to remain operational at runtime?
+ASP-EBQ-03	Which System.Web-dependent behaviors can be temporarily retained through System.Web adapters, and what limitations or cleanup obligations accompany them?
+ASP-EBQ-04	Which cross-application state concerns require shared or remote bridging, and what prerequisites select each mechanism?
+ASP-EBQ-05	Which request-pipeline semantics change when HttpApplication modules/handlers are re-expressed as ASP.NET Core middleware?
+ASP-EBQ-06	Which migration tasks are constrained by supporting-library dependency order, and what ordering does the official guidance prescribe?
+ASP-EBQ-07	Which official migration-tool recommendations are current, historical, or deprecated, and what replacement tooling is recommended?
+
+
+I particularly like EBQ-02, 04, 05, and 07 because they expose aspects of this migration that are not generic repetitions of the SMDSL metamodel.
+For example, EBQ-04 forces us to connect authentication, session, protected state, bridges, and applicability requirements. EBQ-07 tests something that is unusually important in this case: the migration knowledge may stay stable while the recommended automation technology changes.
+The exact RAS, ESL membership, QSB, and AQ classification for every CBQ and EBQ are in the ASPNetFrameworkToASPNetCore_BenchmarkQueryRecord.csv.
+Modeling Overhead record
+I recorded 17 non-trivial Modeling Decisions, giving:
+MDD = 17 / 141 = 0.121 decisions/MKI.
+The most revealing decisions concern:
+- incremental vs in-place strategy representation;
+- YARP as Bridge vs Transformation;
+- dependency ordering;
+- .NET Standard vs multi-targeting;
+- Global.asax's distributed target realization;
+- native HttpContext vs adapters;
+- one-to-many current-principal alternatives;
+- FormsAuthentication as NoDirectMapping;
+- native/remote/shared-cookie authentication strategies;
+- Bridge vs Preservation for shared authentication;
+- native/wrapped/remote session;
+- OWIN as transitional Bridge;
+- MVC/Web API unification;
+- time-sensitive automation tooling;
+- cleanup/end-state knowledge.
+Using your timing convention, the record contains a T1 lower-bound protocol estimate of 41.13 minutes and a T2 tree-construction estimate of 67.47 minutes. T1 is explicitly labeled a lower bound because the extracted MKIs cannot tell us how many non-MKI sentences had to be read and rejected. Per your instruction, I did not estimate T3, so I do not report a complete AMT value.
+The strongest empirical observations so far
+The ASP.NET case stresses SMDSL much harder architecturally than a straightforward API migration.
+The most significant observations recorded in the ER are that alternative migration strategies are not first-class; dependency DAG/order semantics are only partially structured; migration phase is indirect; Bridge is very strongly supported by real guidance; semantic effects are central; many System.Web concerns involve decision trees rather than one-to-one replacements; MVC/Web API unification exposes a broader many-to-one relationship that the current metamodel does not explicitly encode; and tooling evidence is time-sensitive.
+Those are exactly the kind of observations we wanted to collect during modeling rather than inventing an evaluation narrative afterward.
+The complete reasoning for every one of the 141 MKIs—including source ESL, evidence summary, interpretation, model element IDs, RA class, SE facet coding, relevant benchmark queries, and modeling decisions—is in the ASPNetFrameworkToASPNetCore_EvidenceRecord_v2.md. That should be the authoritative research artifact to keep beside the concrete model.
+I can next create a reusable blank Evidence Record package with the frozen schema and eight CBQs so AngularJS→Angular, Java EE→Jakarta EE, AndroidX, and React can all start from exactly the same protocol.

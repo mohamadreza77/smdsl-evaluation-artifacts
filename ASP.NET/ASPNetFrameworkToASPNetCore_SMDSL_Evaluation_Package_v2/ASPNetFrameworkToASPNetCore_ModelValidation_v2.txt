@@ -1,0 +1,22 @@
+ASP.NET Framework -> ASP.NET Core SMDSL model validation
+================================================================
+Model: ASPNetFrameworkToASPNetCore_EvaluationCase.model
+Validation scope: XML well-formedness, unique xmi:id values, internal IDREF resolution, and basic cardinality/required-field checks derived from the supplied SMDSL Ecore metamodel.
+This is structural/metamodel-aware validation and is not presented as full EMF runtime validation.
+
+Features (source + target, including group features): 167
+Mappings: 12
+Transformations: 38
+Bridges: 14
+Preservations: 7
+SemanticEffects: 19
+PreMigrationRequirements: 5
+ApplicabilityConditions: 13
+FullAutomation: 5
+OperatorHelp: 29
+NoDirectMapping: 4
+Strategies: 7
+Steps: 28
+Evidence MKIs: 141
+
+RESULT: PASS — 0 structural/reference issues found.

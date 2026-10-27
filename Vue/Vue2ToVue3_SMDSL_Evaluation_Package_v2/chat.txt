@@ -1,0 +1,102 @@
+Yes. I treated this as a fresh Vue 2 → Vue 3 case and rebuilt it from the attached SMDSL metamodel/JUnit/Spring examples plus the migration sources you specified and fresh web research. I will avoid relying on or referring to the previous Vue/ASP.NET work from earlier chats. For full account-level memory removal, I cannot delete memory from inside this chat; that requires updating the Memory summary in Settings → Personalization and deleting the original chats/files that contain it.
+The new case now follows the finalized protocol in Report 11: corpus → ESLs/MKIs → Migration Concerns → frozen CBQ RASs + Vue-specific EBQs → SMDSL model → Modeling Decisions/Activity → RA/SE/KC/AQ coding.
+Deliverables
+The most useful artifact is the new Evidence Record:
+The concrete model is here:
+Vue2ToVue3_EvaluationCase.model
+And this package contains the model, Evidence Record, all component CSV records, and validation:
+Vue2ToVue3_SMDSL_Evaluation_Package_v2.zip
+The individual records are also available:
+Vue2ToVue3_SourceRegister.csv · Vue2ToVue3_MKIRecord.csv · Vue2ToVue3_MigrationConcernRecord.csv · Vue2ToVue3_BenchmarkQueryRecord.csv · Vue2ToVue3_ModelingDecisionRecord.csv · Vue2ToVue3_ModelingActivityRecord.csv · Vue2ToVue3_PractitionerSupplement.csv · Vue2ToVue3_ModelValidation_v2.txt
+The model passes the structural/metamodel-aware validation with 0 unresolved references or structural issues. I deliberately do not call this full EMF-runtime validation because an EMF runtime was not used.
+What was captured
+The fresh Evidence Record contains 104 non-duplicate MKIs, grouped into 12 source/domain-driven Migration Concerns. The concrete SMDSL model contains:
+- 65 Transformations
+- 16 SemanticEffects
+- 11 NoDirectMapping classifications
+- 10 FullAutomation classifications
+- 44 OperatorHelp classifications
+- 1 Bridge
+- 1 Preservation
+- 32 ApplicabilityConditions
+- 4 PreMigrationRequirements
+- 12 top-level Mappings
+I was intentionally conservative with FullAutomation. The official vue-codemod repository itself is marked experimental, says automated migration can still expose subtle runtime differences, and distinguishes implemented/fixable transformations from manual or unfinished ones. For example, .sync, numeric key modifiers, data declarations, new Vue()→createApp(), contextual h, and some Vuex/Router changes have explicit tooling evidence, whereas transition-root behavior, attribute coercion, $listeners/.native, and several other changes require manual review. GitHub
+That prevented straightforward-looking changes from being labeled automatic merely because I personally thought a script could rewrite them.
+The reference corpus
+The official migration documentation was treated as authoritative. Its Breaking Changes index covers global APIs, directives, components, rendering, custom elements, lifecycle/data/reactivity changes, transitions, watchers, mounting, and removed APIs. Vue 3 Migration Guide
+The Migration Build was particularly important because @vue/compat is explicitly defined as a Vue 3 build with configurable Vue 2 behavior, operates in Vue 2 compatibility mode by default, emits warnings for changed/deprecated features, and allows compatibility configuration per component. The guide also identifies hard or substantial constraints involving undocumented/private-API dependencies, IE11, and custom SSR setups, and explicitly directs users to remove the migration build after the migration is finished. Vue 3 Migration Guide
+The migration-build feature table also supplied migration knowledge that is not as prominent in the normal sidebar—for example config.silent removal, Vue.util removal, compiler whitespace defaulting to condense, and the fact that transition CSS class changes are compatibility-only with no warning. Vue 3 Migration Guide
+One place where I deliberately did not invent an MKI was COMPILER_V_FOR_REF. The feature table labels it only as "ref in v-for (compiler support)" without giving enough migration semantics on that page to construct a precise independent assertion. It is noted in the corpus coverage section instead of being converted into knowledge that the source did not actually state. Vue 3 Migration Guide
+The framework-level recommendations were also kept separate from mandatory core migration knowledge. For example, Vue CLI supports Vue 3 but Vite is recommended; Vuex 4 is a viable migration path for existing stores while Pinia is the recommended modern state-management solution. Vue 3 Migration Guide
+Similarly, I did not model:
+Options API → Composition API
+
+as a mandatory migration. Current Vue documentation still supports Options API; Composition API is an alternative API style, even though it is recommended in some contexts such as TypeScript-heavy development. Vue.js
+Some of the strongest migration knowledge
+The @vue/compat mechanism maps particularly cleanly to SMDSL's Bridge. It is temporary, preserves selected Vue 2 behavior during migration, supports staged adoption, and has an explicit cleanup point. Vue 3 Migration Guide
+The global API migration is not merely new Vue()→createApp(). Vue 3 moves globally mutable behavior toward application instances; APIs such as configuration, plugins, components, directives, and mixins become application-scoped. Vue.prototype is especially interesting because its appropriate realization may be app.config.globalProperties or application-level provide/inject depending on the original intent. Vue 3 Migration Guide
+Component v-model decomposes into several independent MKIs: value→modelValue, input→update:modelValue, .sync removal in favor of argument-based v-model, removal of the component model option, and newly available multiple bindings/custom modifiers. Vue 3 Migration Guide
+The last two exposed a useful limitation: new target-only capabilities can be represented as target Features, but the supplied SMDSL metamodel has no first-class Addition-like correspondence. I therefore did not force them into a Transformation; they receive partial RA coding.
+Several migrations strongly justify SemanticEffect. For example, v-if now has precedence over v-for on the same element, which can alter behavior even when the template remains syntactically plausible. Vue 3 Migration Guide Array watchers now trigger on replacement by default and require deep watching for mutation; moreover, the official guide distinguishes Vue 3.5+ deep: 1 from the older Vue 3.0–3.4 deep: true guidance. This exposes a version-range limitation in the current SMDSL condition model: the condition exists structurally, but its version semantics remain free text. Vue 3 Migration Guide
+Attribute coercion is another strong effect: non-boolean attributes bound to false are no longer removed but serialized as "false", and the special enumerated-attribute category is gone. Vue 3 Migration Guide
+$listeners removal and the expanded $attrs semantics also form a cohesive concern. Listeners now appear in $attrs, and class/style are included as well; existing inheritAttrs:false components therefore may apply styling or attributes to different DOM elements after migration. Vue 3 Migration Guide
+Removed concepts were treated particularly strictly. The Events API ($on/$off/$once) has no migration path for the old “listen to your own emitted event” use case; an external emitter is an alternative for event-bus usage, not a direct equivalent. Vue 3 Migration Guide Filters likewise have no Vue 3 filter construct: the official recommendation is methods or computed properties. Vue 3 Migration Guide Those are therefore NoDirectMapping, not artificially direct Transformations.
+Preliminary RA / SE / KC / AQ profile
+The Evidence Record already contains the evaluation coding required by the new framework.
+For Representational Adequacy, the strict coding currently gives:
+- 31 RA-F
+- 73 RA-P
+- 0 RA-T
+- 0 RA-U
+The large partial category is not a weakness in the extraction—it is a consequence of applying your definition strictly. An ApplicabilityCondition, for example, makes the existence of a condition structural, but its precise version/decision semantics remain in expression. Likewise, SemanticEffect.kind is typed while the detailed consequence is generally carried in rationale.
+For Structural Explicitness, across 353 applicable semantic-facet occurrences:
+- 253 SE-2 — first-class structured
+- 96 SE-1 — structurally identified but detailed semantics textual
+- 4 SE-0 — unstructured
+Those SE-0 cases are the target-only/new-capability relation facet: the target Feature exists, but SMDSL cannot state first-class that it is an addition/new target capability.
+For Knowledge Consolidation, all 12 concerns are multi-source concerns and currently have MR=1, because each source/domain concern was consolidated into one top-level Mapping after concern identification. This gives a preliminary CCR of 100%. I would interpret that narrowly: it shows that the language/model organization can localize these dispersed concerns; it is not evidence that the model is automatically easier for humans to understand.
+Frozen Core Queries
+All eight frozen CBQs now have Vue-specific RASs in the Benchmark Query Record.
+The preliminary structural classification is:
+- 5 AQ-D
+- 3 AQ-P
+- 0 AQ-N
+The partial ones are informative:
+- CBQ-03 prerequisites: the requirement object and mandatory flag are structural, but the requirement's actual content is textual.
+- CBQ-07 semantic effects: effect categories are typed, but detailed consequence semantics remain in rationale.
+- CBQ-08 procedures: step order is structured, while step descriptions remain textual.
+That is exactly the kind of nuanced result the framework was intended to expose.
+Vue-specific Extended Benchmark Queries
+I derived seven EBQs from the Evidence Record and Migration Concerns, before treating analyzer implementation as relevant:
+1. VUE-EBQ-01: Which Vue 2 globally scoped APIs or configuration mechanisms become application-scoped in Vue 3?
+2. VUE-EBQ-02: Which parts of the migration-build configuration can be staged per component, and which compatibility settings depend on compiler/build configuration?
+3. VUE-EBQ-03: Which documented migration change is explicitly not surfaced by migration-build runtime warnings and therefore requires proactive project-wide inspection?
+4. VUE-EBQ-04: Which Vue 2 runtime configuration concerns move to compiler-time or build-time configuration in Vue 3?
+5. VUE-EBQ-05: Which migration guidance is sensitive to the specific Vue 3 target version?
+6. VUE-EBQ-06: Which documented conditions can block or materially constrain use of the Vue 3 migration build?
+7. VUE-EBQ-07: Which official framework-level recommendations are optional ecosystem modernizations rather than mandatory Vue-core migration steps?
+I especially like EBQ-03, EBQ-05, and EBQ-07. They test properties that are genuinely characteristic of this case rather than simply asking for another list of SMDSL classes. The official migration-build guide explicitly says the transition-class change is the one feature in its workflow without a runtime warning, making EBQ-03 directly evidence-driven. Vue 3 Migration Guide
+Modeling decisions are now first-class research data
+The Evidence Record contains 14 explicit Modeling Decisions. Some of the more useful ones are:
+- @vue/compat: Bridge vs Transformation vs Preservation.
+- Vue.prototype: one direct target vs multiple intent-dependent targets.
+- Vue.extend: direct mapping vs NoDirectMapping.
+- multiple v-model/other new target capabilities: do not fabricate a Transformation merely because SMDSL lacks Addition.
+- .native: distinguish structural migration from duplicate-event semantic risk.
+- binding.expression: do not pretend binding.instance is a semantic replacement.
+- removed event API, filters, inline-template, and $children: NoDirectMapping with possible alternatives.
+- transition CSS rename: classify as OperatorHelp rather than FullAutomation under strict evidence.
+- Composition API: do not model as mandatory migration.
+This is one of the strongest parts of the new record because it captures where the modeler had to make a genuine judgment rather than hiding those judgments in the finished model.
+Modeling Overhead
+Using your supplied timing convention, the record contains a conservative protocol estimate of approximately:
+- T1 lower bound: 30.33 minutes for the 104 accepted MKI-bearing statement units.
+- T2 estimate: 51.1 minutes for the modeled elements/type decisions under your average tree-editor timings.
+I explicitly labeled T1 a lower bound because counting only accepted MKI-bearing statements does not capture all prose that must be read and rejected as non-MKI material.
+For T3, I retained the actual revision categories—automation reclassification, missing feature-reference items, duplicate-MKI cleanup, removal of an unsupported prerequisite, model/reference validation, and evaluation-code reconciliation—but did not invent a duration. Your instruction here was to be accurate, and there was no defensible human-equivalent stopwatch measurement available for that part.
+Supplementary practitioner material
+The Medium and DEV articles were used only for triangulation. The Medium account describes a dependency-heavy Vue 2/Vuetify/TypeScript project where the straightforward compat approach did not simply work and where the author first modernized tooling/dependencies and deliberately avoided wholesale Options→Composition conversion. Medium
+The DEV account independently illustrates dependency-readiness problems, an incremental preparation process, use of codemods/ESLint/TypeScript/automation, and post-migration bugs related in part to changed boolean-attribute behavior. DEV Community
+I did not promote those project-specific experiences into universal Vue migration facts.
+The next ASP.NET pass can now use exactly this same Evidence Record schema and frozen CBQC, which should make the two cases directly comparable rather than merely two separately written case studies.
