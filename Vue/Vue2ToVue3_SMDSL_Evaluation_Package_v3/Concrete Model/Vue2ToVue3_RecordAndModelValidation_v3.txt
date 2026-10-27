@@ -1,0 +1,35 @@
+Vue 2 -> Vue 3 Evidence Record + SMDSL Model Validation (v3)
+====================================================================
+Model: Vue2ToVue3_EvaluationCase_v3.model
+Evidence record: Vue2ToVue3_EvidenceRecord_v3.md
+
+Schema changes:
+- MKI SourceRole removed (role resolved through ESL -> Source Register).
+- MKI ModelStatus removed (redundant with ModelElementIDs + RA/SE).
+- Benchmark AnalyzerImplemented removed (tool layer kept separate).
+- Benchmark queries now list ContributingESL_IDs and per-ESL MKI contributions.
+- Evidence Record Markdown is generated as a lossless rendering of every revised CSV record.
+
+Source Register rows: 47
+MKI rows: 103
+Migration Concern rows: 12
+Benchmark Query rows: 15
+Modeling Decision rows: 15
+Modeling Activity rows: 2
+
+Features (top-level + nested): 195
+Top-level mappings: 12
+Transformations: 66
+Bridges: 1
+Preservations: 2
+SemanticEffects: 16
+FullAutomation: 10
+OperatorHelp: 45
+NoDirectMapping: 11
+ApplicabilityConditions: 32
+PreMigrationRequirements: 4
+
+KC consolidated concerns: 10/12 (83.3%)
+Model-region counts >1: VUE-MC-01, VUE-MC-10
+
+RESULT: PASS - 0 structural/reference/record-consistency issues found.
