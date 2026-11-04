@@ -1275,9 +1275,9 @@ Purpose: Tests recommendation modality and prevents Vite/Pinia/VitePress/vue-tsc
 - **Rationale:** Current Vue documentation continues to support Options API; the migration overview lists Composition API as a notable feature rather than a mandatory replacement.
 - **Evidence:** VUE-ESL-001;VUE-ESL-042
 
-## 6. Modeling Activity Record
-- **VUE-ACT-01 / Evidence Extraction Time (T1)** — Time spent: 31 minutes.
-- **VUE-ACT-02 / SMDSL Construction Time (T2)** — Time spent: 52 minutes.
+## Modeling Activity Record
+- **Evidence Extraction Time (T1)**: 31 minutes.
+- **SMDSL Construction Time (T2)**: 52 minutes.
 
 
 ## Preliminary evaluation profile
