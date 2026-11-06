@@ -37,6 +37,6 @@ Evaluation profile:
 - ModelRegionCount >1: VUE-MC-01=3, VUE-MC-10=2
 - Core AQ: D=4, P=4, N=0, median QSB=10.5
 - Extended AQ: D=1, P=6, N=0
-- MO: T1=32 min, T2=58 min, CT=0.48 min/MKI, MDD=0.148
+- MO: MDD=0.148
 
 RESULT: PASS - 0 structural/reference/record-consistency issues found.
