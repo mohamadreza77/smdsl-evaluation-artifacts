@@ -1,4 +1,0 @@
-﻿ActivityID,ActivityType,Scope,Basis,Count,SecondsPerUnit,EstimatedSeconds,EstimatedMinutes,Note
-ASP-ACT-001,T1,Evidence extraction lower-bound estimate,141 accepted MKI-bearing statement units × 17.5s using the supplied average convention,141,17.5,2467.5,41.12,"Lower bound only: the corpus also contains sentences read and rejected as non-MKIs, which cannot be reconstructed reliably from the extracted MKI set."
-ASP-ACT-002,T2,SMDSL construction protocol estimate,352 created tree-model elements × 11.5s using supplied type-decision + tree-editor creation averages,352,11.5,4048.0,67.47,"Protocol estimate; excludes typing long textual attribute values and does not include T3, per instruction."
-ASP-ACT-003,T3,Validation/revision time,Not measured for this exercise per instruction,,,,,No T3 estimate is reported.

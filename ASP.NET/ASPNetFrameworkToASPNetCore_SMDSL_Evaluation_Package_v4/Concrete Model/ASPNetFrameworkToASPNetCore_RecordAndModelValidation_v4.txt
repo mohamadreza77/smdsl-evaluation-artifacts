@@ -1,0 +1,36 @@
+ASP.NET Framework -> ASP.NET Core Evidence Record + SMDSL Model Validation (v3)
+==============================================================================
+
+Canonical records:
+- Source Register: 64 ESLs
+- MKI Record: 180 atomic MKIs
+- Migration Concern Record: 12 concerns
+- Benchmark Query Record: 16 queries (8 core + 8 extended)
+- Modeling Decision Record: 24 non-trivial decisions
+- No timing/Modeling Activity record by design
+
+Concrete model:
+- Features (top-level + nested): 120
+- Top-level mappings: 12
+- Transformations: 42
+- Bridges: 16
+- Preservations: 7
+- SemanticEffects: 21
+- FullAutomation: 0
+- OperatorHelp: 39
+- NoDirectMapping: 3
+- ApplicabilityConditions: 25
+- PreMigrationRequirements: 10
+- Strategies: 9
+- Ordered Steps: 32
+
+Evaluation profile:
+- RA: F=38, P=139, T=0, U=3
+- SE: SE-2=272, SE-1=112, SE-0=92, total facet occurrences=476
+- KC: 10/12 multi-source concerns consolidated (83.3%)
+- ModelRegionCount >1: ASP-MC-01=2, ASP-MC-12=6
+- Core AQ: D=2, P=6, N=0, median QSB=15.5
+- Extended AQ: D=0, P=8, N=0
+- MJ: MD=24, MDD=0.133
+
+RESULT: PASS - 0 structural/reference/record-consistency issues found.

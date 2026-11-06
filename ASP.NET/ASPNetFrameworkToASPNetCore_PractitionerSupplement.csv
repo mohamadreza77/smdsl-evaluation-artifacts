@@ -1,7 +1,0 @@
-﻿ObservationID,SourceESL,Observation,Use,PromotedToReferenceMKI
-ASP-PRAC-001,ASP-ESL-051,The practitioner account frames Framework→Core as an architectural migration rather than a simple package/version update.,Triangulation only,NO
-ASP-PRAC-002,ASP-ESL-051,The practitioner account recommends assessing codebase/dependencies before migration.,Triangulates official dependency-preparation guidance,NO
-ASP-PRAC-003,ASP-ESL-051,The practitioner account presents incremental/Strangler-style migration as an alternative to big-bang replacement.,Triangulates official strategy guidance,NO
-ASP-PRAC-004,ASP-ESL-051,"The practitioner account illustrates movement from System.Web-oriented startup/configuration toward middleware, DI, and modern configuration.",Illustrative corroboration; official Microsoft semantics take precedence,NO
-ASP-PRAC-005,ASP-ESL-051,The practitioner account recommends migrating/testing API/controller behavior incrementally and emphasizes regression testing.,Triangulates official staged-validation guidance,NO
-ASP-PRAC-006,ASP-ESL-051,The practitioner account identifies unsupported dependencies and insufficient migration resources as practical reasons to defer migration.,Contextual practitioner evidence only,NO

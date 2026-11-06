@@ -60,55 +60,55 @@ Semantic facets are not mutually exclusive: one MKI can contain several applicab
 
 ## 1. Source Register
 
-| ESL_ID | Role | Document | URL | Section | RetrievalDate |
+| ESL_ID | Role | Document | URL | Section |
 |---|---|---|---|---|---|
-| VUE-ESL-001 | Official migration reference | Vue 3 Migration Guide | https://v3-migration.vuejs.org/ | Overview / Notable New Features / navigation | 2026-09-24 |
-| VUE-ESL-002 | Official migration reference | Migration Build | https://v3-migration.vuejs.org/migration-build.html | Overview / Intended Use Cases / Known Limitations / Expectations | 2026-09-24 |
-| VUE-ESL-003 | Official migration reference | Migration Build | https://v3-migration.vuejs.org/migration-build.html | Upgrade Workflow / Preparations / Installation / warnings / completion | 2026-09-24 |
-| VUE-ESL-004 | Official migration reference | Migration Build | https://v3-migration.vuejs.org/migration-build.html | Compatibility Configuration / Compiler-specific Config / Feature Reference | 2026-09-24 |
-| VUE-ESL-005 | Official migration reference | Breaking Changes | https://v3-migration.vuejs.org/breaking-changes/ | Breaking Changes index | 2026-09-24 |
-| VUE-ESL-006 | Official migration reference | Global API Application Instance | https://v3-migration.vuejs.org/breaking-changes/global-api | Application instance / config / global registrations / prototype / extend / plugins | 2026-09-24 |
-| VUE-ESL-007 | Official migration reference | Global API Treeshaking | https://v3-migration.vuejs.org/breaking-changes/global-api-treeshaking | Named exports / tree-shaking | 2026-09-24 |
-| VUE-ESL-008 | Official migration reference | v-model | https://v3-migration.vuejs.org/breaking-changes/v-model | Overview / Migration Strategy | 2026-09-24 |
-| VUE-ESL-009 | Official migration reference | key Attribute | https://v3-migration.vuejs.org/breaking-changes/key-attribute | Overview / Migration Strategy | 2026-09-24 |
-| VUE-ESL-010 | Official migration reference | v-if vs. v-for Precedence | https://v3-migration.vuejs.org/breaking-changes/v-if-v-for | Overview / Migration Strategy | 2026-09-24 |
-| VUE-ESL-011 | Official migration reference | v-bind Merge Behavior | https://v3-migration.vuejs.org/breaking-changes/v-bind | Overview / Migration Strategy | 2026-09-24 |
-| VUE-ESL-012 | Official migration reference | .native Modifier Removed | https://v3-migration.vuejs.org/breaking-changes/v-on-native-modifier-removed | Overview / Migration Strategy | 2026-09-24 |
-| VUE-ESL-013 | Official migration reference | Functional Components | https://v3-migration.vuejs.org/breaking-changes/functional-components | Overview / Migration Strategy | 2026-09-24 |
-| VUE-ESL-014 | Official migration reference | Async Components | https://v3-migration.vuejs.org/breaking-changes/async-components | Overview / 3.x Syntax | 2026-09-24 |
-| VUE-ESL-015 | Official migration reference | emits Option | https://v3-migration.vuejs.org/breaking-changes/emits-option | Migration Strategy / native event interaction | 2026-09-24 |
-| VUE-ESL-016 | Official migration reference | Render Function API | https://v3-migration.vuejs.org/breaking-changes/render-function-api | Overview / Migration Strategy / library authors | 2026-09-24 |
-| VUE-ESL-017 | Official migration reference | Slots Unification | https://v3-migration.vuejs.org/breaking-changes/slots-unification.html | Overview / Migration Strategy | 2026-09-24 |
-| VUE-ESL-018 | Official migration reference | $listeners Removed | https://v3-migration.vuejs.org/breaking-changes/listeners-removed | Overview / Migration Strategy | 2026-09-24 |
-| VUE-ESL-019 | Official migration reference | $attrs includes class & style | https://v3-migration.vuejs.org/breaking-changes/attrs-includes-class-style | Overview / Migration Strategy | 2026-09-24 |
-| VUE-ESL-020 | Official migration reference | Custom Elements Interop | https://v3-migration.vuejs.org/breaking-changes/custom-elements-interop | Compiler config / is semantics / vue: prefix / Migration Strategy | 2026-09-24 |
-| VUE-ESL-021 | Official migration reference | KeyCode Modifiers | https://v3-migration.vuejs.org/breaking-changes/keycode-modifiers | Overview / Migration Strategy | 2026-09-24 |
-| VUE-ESL-022 | Official migration reference | Events API | https://v3-migration.vuejs.org/breaking-changes/events-api | Overview / Migration Strategy | 2026-09-24 |
-| VUE-ESL-023 | Official migration reference | Filters | https://v3-migration.vuejs.org/breaking-changes/filters | Overview / Migration Strategy | 2026-09-24 |
-| VUE-ESL-024 | Official migration reference | Inline Template Attribute | https://v3-migration.vuejs.org/breaking-changes/inline-template-attribute | Overview / Migration Strategy | 2026-09-24 |
-| VUE-ESL-025 | Official migration reference | $children | https://v3-migration.vuejs.org/breaking-changes/children | Overview / Migration Strategy | 2026-09-24 |
-| VUE-ESL-026 | Official migration reference | propsData | https://v3-migration.vuejs.org/breaking-changes/props-data | Overview / Migration Strategy | 2026-09-24 |
-| VUE-ESL-027 | Official migration reference | Custom Directives | https://v3-migration.vuejs.org/breaking-changes/custom-directives | Overview / Migration Strategy | 2026-09-24 |
-| VUE-ESL-028 | Official migration reference | Data Option | https://v3-migration.vuejs.org/breaking-changes/data-option | Overview / Migration Strategy | 2026-09-24 |
-| VUE-ESL-029 | Official migration reference | Attribute Coercion Behavior | https://v3-migration.vuejs.org/breaking-changes/attribute-coercion | Overview / Migration Strategy | 2026-09-24 |
-| VUE-ESL-030 | Official migration reference | Transition Classes | https://v3-migration.vuejs.org/breaking-changes/transition | Overview / Migration Strategy | 2026-09-24 |
-| VUE-ESL-031 | Official migration reference | Transition as Root | https://v3-migration.vuejs.org/breaking-changes/transition-as-root | Overview / Migration Strategy | 2026-09-24 |
-| VUE-ESL-032 | Official migration reference | Transition Group Root | https://v3-migration.vuejs.org/breaking-changes/transition-group | Overview / Migration Strategy | 2026-09-24 |
-| VUE-ESL-033 | Official migration reference | Watch on Arrays | https://v3-migration.vuejs.org/breaking-changes/watch | Overview / Migration Strategy | 2026-09-24 |
-| VUE-ESL-034 | Official migration reference | Props Default Function this Access | https://v3-migration.vuejs.org/breaking-changes/props-default-this | Overview / Migration Strategy | 2026-09-24 |
-| VUE-ESL-035 | Official migration reference | Mount API Changes | https://v3-migration.vuejs.org/breaking-changes/mount-changes | Overview / Migration Strategy | 2026-09-24 |
-| VUE-ESL-036 | Official migration reference | VNode Lifecycle Events | https://v3-migration.vuejs.org/breaking-changes/vnode-lifecycle-events | Overview / Migration Strategy | 2026-09-24 |
-| VUE-ESL-037 | Official migration reference | New Framework-level Recommendations | https://v3-migration.vuejs.org/recommendations | Build tool / Router / State / IDE / TS / SSG / JSX | 2026-09-24 |
-| VUE-ESL-038 | Official source-platform documentation | Vue 2 Guide | https://v2.vuejs.org/v2/guide/ | Guide index / source semantics | 2026-09-24 |
-| VUE-ESL-039 | Official source-platform documentation | Vue 2 API | https://v2.vuejs.org/v2/api/ | data / filters / children / global API and instance semantics | 2026-09-24 |
-| VUE-ESL-040 | Official source-platform documentation | Vue 2 Render Functions & JSX | https://v2.vuejs.org/v2/guide/render-function | Render function source semantics | 2026-09-24 |
-| VUE-ESL-041 | Official source-platform documentation | Vue 2 Custom Directives | https://v2.vuejs.org/v2/guide/custom-directive | Directive hook source semantics | 2026-09-24 |
-| VUE-ESL-042 | Official target-platform documentation | Vue 3 Guide | https://vuejs.org/guide/introduction.html | Introduction / Options API and Composition API | 2026-09-24 |
-| VUE-ESL-043 | Official target-platform documentation | Vue 3 Application API | https://vuejs.org/api/application.html | createApp / app-scoped APIs | 2026-09-24 |
-| VUE-ESL-044 | Official target-platform documentation | Vue 3 Reactivity in Depth | https://vuejs.org/guide/extras/reactivity-in-depth.html | Proxy-based reactivity / Options built on Composition | 2026-09-24 |
-| VUE-ESL-045 | Official automation/tooling | vuejs/vue-codemod | https://github.com/vuejs/vue-codemod | README / migration path / codemods / cautions | 2026-09-24 |
-| VUE-ESL-046 | Practitioner supplementary | Vue 2 to Vue 3 — a nearly painless approach | https://kilian-h.medium.com/vue-2-to-vue-3-a-nearly-painless-approach-d46c13cca63a | Practitioner experience | 2026-09-24 |
-| VUE-ESL-047 | Practitioner supplementary | From Vue 2 to 3: a long journey | https://dev.to/nikhilverma/from-vue-2-to-3-a-long-journey-58ff | Practitioner experience | 2026-09-24 |
+| VUE-ESL-001 | Official migration reference | Vue 3 Migration Guide | https://v3-migration.vuejs.org/ | Overview / Notable New Features / navigation |  
+| VUE-ESL-002 | Official migration reference | Migration Build | https://v3-migration.vuejs.org/migration-build.html | Overview / Intended Use Cases / Known Limitations / Expectations |  
+| VUE-ESL-003 | Official migration reference | Migration Build | https://v3-migration.vuejs.org/migration-build.html | Upgrade Workflow / Preparations / Installation / warnings / completion |  
+| VUE-ESL-004 | Official migration reference | Migration Build | https://v3-migration.vuejs.org/migration-build.html | Compatibility Configuration / Compiler-specific Config / Feature Reference |  
+| VUE-ESL-005 | Official migration reference | Breaking Changes | https://v3-migration.vuejs.org/breaking-changes/ | Breaking Changes index |  
+| VUE-ESL-006 | Official migration reference | Global API Application Instance | https://v3-migration.vuejs.org/breaking-changes/global-api | Application instance / config / global registrations / prototype / extend / plugins |  
+| VUE-ESL-007 | Official migration reference | Global API Treeshaking | https://v3-migration.vuejs.org/breaking-changes/global-api-treeshaking | Named exports / tree-shaking |  
+| VUE-ESL-008 | Official migration reference | v-model | https://v3-migration.vuejs.org/breaking-changes/v-model | Overview / Migration Strategy |  
+| VUE-ESL-009 | Official migration reference | key Attribute | https://v3-migration.vuejs.org/breaking-changes/key-attribute | Overview / Migration Strategy |  
+| VUE-ESL-010 | Official migration reference | v-if vs. v-for Precedence | https://v3-migration.vuejs.org/breaking-changes/v-if-v-for | Overview / Migration Strategy |  
+| VUE-ESL-011 | Official migration reference | v-bind Merge Behavior | https://v3-migration.vuejs.org/breaking-changes/v-bind | Overview / Migration Strategy |  
+| VUE-ESL-012 | Official migration reference | .native Modifier Removed | https://v3-migration.vuejs.org/breaking-changes/v-on-native-modifier-removed | Overview / Migration Strategy |  
+| VUE-ESL-013 | Official migration reference | Functional Components | https://v3-migration.vuejs.org/breaking-changes/functional-components | Overview / Migration Strategy |  
+| VUE-ESL-014 | Official migration reference | Async Components | https://v3-migration.vuejs.org/breaking-changes/async-components | Overview / 3.x Syntax |  
+| VUE-ESL-015 | Official migration reference | emits Option | https://v3-migration.vuejs.org/breaking-changes/emits-option | Migration Strategy / native event interaction |  
+| VUE-ESL-016 | Official migration reference | Render Function API | https://v3-migration.vuejs.org/breaking-changes/render-function-api | Overview / Migration Strategy / library authors |  
+| VUE-ESL-017 | Official migration reference | Slots Unification | https://v3-migration.vuejs.org/breaking-changes/slots-unification.html | Overview / Migration Strategy |  
+| VUE-ESL-018 | Official migration reference | $listeners Removed | https://v3-migration.vuejs.org/breaking-changes/listeners-removed | Overview / Migration Strategy |  
+| VUE-ESL-019 | Official migration reference | $attrs includes class & style | https://v3-migration.vuejs.org/breaking-changes/attrs-includes-class-style | Overview / Migration Strategy |  
+| VUE-ESL-020 | Official migration reference | Custom Elements Interop | https://v3-migration.vuejs.org/breaking-changes/custom-elements-interop | Compiler config / is semantics / vue: prefix / Migration Strategy |  
+| VUE-ESL-021 | Official migration reference | KeyCode Modifiers | https://v3-migration.vuejs.org/breaking-changes/keycode-modifiers | Overview / Migration Strategy |  
+| VUE-ESL-022 | Official migration reference | Events API | https://v3-migration.vuejs.org/breaking-changes/events-api | Overview / Migration Strategy |  
+| VUE-ESL-023 | Official migration reference | Filters | https://v3-migration.vuejs.org/breaking-changes/filters | Overview / Migration Strategy |  
+| VUE-ESL-024 | Official migration reference | Inline Template Attribute | https://v3-migration.vuejs.org/breaking-changes/inline-template-attribute | Overview / Migration Strategy |  
+| VUE-ESL-025 | Official migration reference | $children | https://v3-migration.vuejs.org/breaking-changes/children | Overview / Migration Strategy |  
+| VUE-ESL-026 | Official migration reference | propsData | https://v3-migration.vuejs.org/breaking-changes/props-data | Overview / Migration Strategy |  
+| VUE-ESL-027 | Official migration reference | Custom Directives | https://v3-migration.vuejs.org/breaking-changes/custom-directives | Overview / Migration Strategy |  
+| VUE-ESL-028 | Official migration reference | Data Option | https://v3-migration.vuejs.org/breaking-changes/data-option | Overview / Migration Strategy |  
+| VUE-ESL-029 | Official migration reference | Attribute Coercion Behavior | https://v3-migration.vuejs.org/breaking-changes/attribute-coercion | Overview / Migration Strategy |  
+| VUE-ESL-030 | Official migration reference | Transition Classes | https://v3-migration.vuejs.org/breaking-changes/transition | Overview / Migration Strategy |  
+| VUE-ESL-031 | Official migration reference | Transition as Root | https://v3-migration.vuejs.org/breaking-changes/transition-as-root | Overview / Migration Strategy |  
+| VUE-ESL-032 | Official migration reference | Transition Group Root | https://v3-migration.vuejs.org/breaking-changes/transition-group | Overview / Migration Strategy |  
+| VUE-ESL-033 | Official migration reference | Watch on Arrays | https://v3-migration.vuejs.org/breaking-changes/watch | Overview / Migration Strategy |  
+| VUE-ESL-034 | Official migration reference | Props Default Function this Access | https://v3-migration.vuejs.org/breaking-changes/props-default-this | Overview / Migration Strategy |  
+| VUE-ESL-035 | Official migration reference | Mount API Changes | https://v3-migration.vuejs.org/breaking-changes/mount-changes | Overview / Migration Strategy |  
+| VUE-ESL-036 | Official migration reference | VNode Lifecycle Events | https://v3-migration.vuejs.org/breaking-changes/vnode-lifecycle-events | Overview / Migration Strategy |  
+| VUE-ESL-037 | Official migration reference | New Framework-level Recommendations | https://v3-migration.vuejs.org/recommendations | Build tool / Router / State / IDE / TS / SSG / JSX |  
+| VUE-ESL-038 | Official source-platform documentation | Vue 2 Guide | https://v2.vuejs.org/v2/guide/ | Guide index / source semantics |  
+| VUE-ESL-039 | Official source-platform documentation | Vue 2 API | https://v2.vuejs.org/v2/api/ | data / filters / children / global API and instance semantics |  
+| VUE-ESL-040 | Official source-platform documentation | Vue 2 Render Functions & JSX | https://v2.vuejs.org/v2/guide/render-function | Render function source semantics |  
+| VUE-ESL-041 | Official source-platform documentation | Vue 2 Custom Directives | https://v2.vuejs.org/v2/guide/custom-directive | Directive hook source semantics |  
+| VUE-ESL-042 | Official target-platform documentation | Vue 3 Guide | https://vuejs.org/guide/introduction.html | Introduction / Options API and Composition API |  
+| VUE-ESL-043 | Official target-platform documentation | Vue 3 Application API | https://vuejs.org/api/application.html | createApp / app-scoped APIs |  
+| VUE-ESL-044 | Official target-platform documentation | Vue 3 Reactivity in Depth | https://vuejs.org/guide/extras/reactivity-in-depth.html | Proxy-based reactivity / Options built on Composition |  
+| VUE-ESL-045 | Official automation/tooling | vuejs/vue-codemod | https://github.com/vuejs/vue-codemod | README / migration path / codemods / cautions |  
+| VUE-ESL-046 | Practitioner supplementary | Vue 2 to Vue 3 — a nearly painless approach | https://kilian-h.medium.com/vue-2-to-vue-3-a-nearly-painless-approach-d46c13cca63a | Practitioner experience |  
+| VUE-ESL-047 | Practitioner supplementary | From Vue 2 to 3: a long journey | https://dev.to/nikhilverma/from-vue-2-to-3-a-long-journey-58ff | Practitioner experience |  
 
 **Corpus observation:** the Migration Build feature table lists `COMPILER_V_FOR_REF` only as `ref in v-for (compiler support)` without enough migration semantics on that page to form a precise independent MKI; it is therefore not promoted into an assertion requiring inference.
 
