@@ -32,5 +32,3 @@ Evaluation profile:
 - Core AQ: D=2, P=6, N=0, median QSB=15.5
 - Extended AQ: D=0, P=8, N=0
 - MJ: MD=24, MDD=0.133
-
-RESULT: PASS - 0 structural/reference/record-consistency issues found.

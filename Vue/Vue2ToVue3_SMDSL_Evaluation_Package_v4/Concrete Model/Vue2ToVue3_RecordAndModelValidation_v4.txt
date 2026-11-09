@@ -1,7 +1,7 @@
 Vue 2 -> Vue 3 Evidence Record + SMDSL Model Validation (v4)
 ======================================================================
 
-Canonical structured records:
+Canonical records:
 - Source Register CSV: 47 rows
 - MKI Record CSV: 122 rows
 - Migration Concern CSV: 12 rows
@@ -9,15 +9,7 @@ Canonical structured records:
 - Modeling Decision CSV: 18 rows
 - Modeling Activity: Markdown-only (no CSV by design)
 
-MKI granularity audit:
-- Original v3 MKIs audited: 103
-- KEEP: 82
-- SPLIT: 14
-- REFINE: 6
-- RETIRE: 1
-- Final v4 MKIs: 122
-
-Model counts:
+Concrete model:
 - Features (top-level + nested): 204
 - Top-level mappings: 12
 - Transformations: 73
@@ -38,5 +30,3 @@ Evaluation profile:
 - Core AQ: D=4, P=4, N=0, median QSB=10.5
 - Extended AQ: D=1, P=6, N=0
 - MO: MDD=0.148
-
-RESULT: PASS - 0 structural/reference/record-consistency issues found.

@@ -40,15 +40,13 @@ Stable identifiers are never reused. `VUE-MKI-011`, `VUE-MKI-071`, and `VUE-MKI-
 | TGT | Target realization | The target-platform realization or target-only capability relevant to the item. |
 | REL | Migration relation | The relation between source and target, including replacement, removal/no-direct-target, or another migration relation. |
 | COND | Applicability condition | A condition, scope restriction, version constraint, or context that determines when the migration knowledge applies. |
-| PRE | Pre-migration requirement | A prerequisite or preparation that should be satisfied before the migration or a migration step proceeds. |
+| PRE | Pre-migration requirement | A prerequisite or preparation that must be satisfied before the migration or a migration step proceeds. |
 | AUTO | Automation/support expectation | Evidence about automation, operator assistance, or tooling support for the migration item. |
-| STEP | Migration procedure/step | Procedural migration knowledge, including an ordered or otherwise explicit action to perform. |
+| STEP | Migration procedure/step | Procedural migration knowledge, including an (explicit) ordered action to perform. |
 | BRIDGE | Temporary bridge | A temporary compatibility or coexistence mechanism used during migration. |
 | PRES | Preservation intent | A capability, behavior, or property intended to remain unchanged or temporarily retained during migration. |
 | EFFECT | Semantic effect | A behavioral, support, configuration, default-value, validation, or risk consequence introduced by the migration. |
 | CLEANUP | Post-migration cleanup obligation | An explicit requirement to remove or retire a temporary migration mechanism after it is no longer needed. |
-
-Semantic facets are not mutually exclusive: one MKI can contain several applicable facets.
 
 ### Structural Explicitness coding
 
