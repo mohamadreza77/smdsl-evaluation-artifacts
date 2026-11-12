@@ -1,0 +1,44 @@
+Vue 2 -> Vue 3 Evidence Record + SMDSL Model Validation (v7 Claude third audit round)
+=======================================================================================
+
+Frozen evaluation metadata:
+- Evaluation protocol: SMDSL_Evaluation_Full.pdf, updated 2026-11-09
+- Frozen metamodel: SMDSL.ecore, package smdsl_updated_updated_package
+- Vue corpus retrieval/last-visit date: 2026-11-03
+
+Canonical records:
+- Source Register CSV: 47 rows
+- MKI Record CSV: 131 rows
+- Migration Concern CSV: 12 rows
+- Benchmark Query CSV: 15 rows
+- Modeling Decision CSV: 23 rows
+- Modeling Activity: Markdown-only
+
+Concrete model:
+- Features (top-level + nested): 210
+- Top-level mappings: 12
+- Transformations: 80
+- Bridges: 1
+- Preservations: 7
+- SemanticEffects: 32
+- FullAutomation: 8
+- OperatorHelp: 58
+- NoDirectMapping: 14
+- AutomationDegree total: 80
+- ApplicabilityConditions: 39
+- PreMigrationRequirements: 9
+- Strategies: 15
+- Steps: 31
+
+Evaluation profile:
+- RA: F=53 (40.5%), P=78 (59.5%), T=0, U=0
+- SE: SE-2=317 (74.9%), SE-1=101 (23.9%), SE-0=5 (1.2%), total=423
+- KC: 9/12 multi-source concerns consolidated (75.0%)
+- ModelRegionCount >1: VUE-MC-01=2, VUE-MC-03=2, VUE-MC-10=2
+- Median / max SD: 6 / 10
+- Core AQ: D=3, P=5, N=0, median QSB=14
+- Core QSB (CBQ-01..08): 12, 25, 3, 22, 2, 7, 26, 16
+- CBQ-04: 26 RAS items, QSB=22
+- Extended AQ (exploratory): D=0, P=7, N=0
+- MJ: 23 Modeling Decisions; MDD=0.176
+
