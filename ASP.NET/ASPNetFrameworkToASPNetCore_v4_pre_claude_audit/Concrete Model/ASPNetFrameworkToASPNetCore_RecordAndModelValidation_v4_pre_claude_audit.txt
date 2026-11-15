@@ -1,0 +1,43 @@
+ASP.NET Framework -> ASP.NET Core Evidence Record + SMDSL Model Validation (v5_pre_claude_hardening)
+================================================================================
+
+Frozen source/evaluation configuration
+- Corpus last visit date: 2026-11-06
+- Frozen metamodel package: smdsl_updated_updated_package
+- Frozen metamodel SHA-256: 373a9bd337ee8d1c6648434da6845f90a52d7691b35da52c8d9cd0628aa06797
+- EBQs: exploratory (original pre-model freeze timing not independently recorded)
+
+Canonical records
+- Source Register: 64 ESLs
+- MKI Record: 182 MKIs
+- Migration Concern Record: 12 concerns
+- Benchmark Query Record: 16 queries (8 core + 8 extended)
+- Modeling Decision Record: 26 non-trivial decisions
+
+Concrete model
+- Features (top-level + nested): 123
+- Top-level mappings: 12
+- Transformations: 48
+- Bridges: 16
+- Preservations: 9
+- SemanticEffects: 27
+- FullAutomation: 0
+- OperatorHelp: 45 (MANUAL=43, MIX=2)
+- NoDirectMapping: 3 (all with targetFeature omitted)
+- ApplicabilityConditions: 29
+- PreMigrationRequirements: 13
+- Strategies: 14
+- Ordered Steps: 39
+
+Evaluation profile
+- N_MKI: 182
+- RA: F=45 (24.7%), P=136 (74.7%), T=0 (0.0%), U=1 (0.5%)
+- SE: SE-2=290 (62.1%), SE-1=134 (28.7%), SE-0=43 (9.2%), total=467
+- SE-0 by facet: {'SRC': 9, 'TGT': 12, 'REL': 3, 'STEP': 12, 'COND': 7}
+- KC: 10/12 multi-source concerns consolidated (CCR=83.3%); median SD=6; max SD=10
+- ModelRegionCount >1: ASP-MC-01=2, ASP-MC-12=6
+- Core AQ: D=4, P=4, N=0
+- Core QSB (CBQ-01..08): 3, 30, 15, 2, 20, 10, 28, 20; median=17.5
+- Extended AQ (exploratory): D=0, P=8, N=0
+- MJ: MD=26, MDD=0.143
+
