@@ -1,0 +1,61 @@
+ESL_ID,Role,Document,URL,Section
+JAK-ESL-001,Official Jakarta reference,Jakarta EE Platform 9 Specification,https://jakarta.ee/specifications/platform/9/jakarta-platform-spec-9.html,2.20-2.21 Changes in Jakarta EE 8/9
+JAK-ESL-002,Official Jakarta reference,Jakarta EE Platform 9 Specification,https://jakarta.ee/specifications/platform/9/jakarta-platform-spec-9.html,12.1.1 Backwards Compatibility for Jakarta EE 9
+JAK-ESL-003,Official Jakarta reference,Jakarta EE Platform 9 Specification,https://jakarta.ee/specifications/platform/9/jakarta-platform-spec-9.html,12.1.1.1 javax to jakarta Namespace
+JAK-ESL-004,Official Jakarta reference,Jakarta EE Platform 9 Specification,https://jakarta.ee/specifications/platform/9/jakarta-platform-spec-9.html,12.1.1.1 Properties
+JAK-ESL-005,Official Jakarta reference,Jakarta EE Platform 9 Specification,https://jakarta.ee/specifications/platform/9/jakarta-platform-spec-9.html,12.1.1.1 Schemas
+JAK-ESL-006,Official Jakarta reference,Jakarta EE Platform 9 Specification,https://jakarta.ee/specifications/platform/9/jakarta-platform-spec-9.html,Appendix A Previous Version Deployment Descriptors
+JAK-ESL-007,Official Jakarta reference,Jakarta EE Platform 9 Specification,https://jakarta.ee/specifications/platform/9/jakarta-platform-spec-9.html,12.1.1.2 Removed Technologies
+JAK-ESL-008,Official Jakarta reference,Jakarta EE Platform 9 Specification,https://jakarta.ee/specifications/platform/9/jakarta-platform-spec-9.html,6.1.3 Optional Jakarta Technologies / 6.1.4 Removed Jakarta Technologies
+JAK-ESL-009,Official Jakarta reference,Jakarta EE Platform 9 Specification,https://jakarta.ee/specifications/platform/9/jakarta-platform-spec-9.html,12.1.1.3 Migration Tools
+JAK-ESL-010,Official Jakarta reference,Jakarta EE Platform 9 Specification,https://jakarta.ee/specifications/platform/9/jakarta-platform-spec-9.html,12.2 Migration
+JAK-ESL-011,Official Jakarta reference,Jakarta EE Platform 9 Specification,https://jakarta.ee/specifications/platform/9/jakarta-platform-spec-9.html,12.2.1 Jakarta Persistence
+JAK-ESL-012,Official Jakarta reference,Jakarta EE Platform 9 Specification,https://jakarta.ee/specifications/platform/9/jakarta-platform-spec-9.html,12.2.2 Jakarta XML Web Services
+JAK-ESL-013,Official Jakarta reference,Jakarta EE Platform 9 Specification,https://jakarta.ee/specifications/platform/9/jakarta-platform-spec-9.html,6.1.2 Required Jakarta Technologies / Table 2
+JAK-ESL-014,Official Jakarta reference,Jakarta EE Platform 9 Specification,https://jakarta.ee/specifications/platform/9/jakarta-platform-spec-9.html,6.1.3 Optional Jakarta Technologies
+JAK-ESL-015,Official Jakarta reference,Jakarta EE Platform 9 Specification,https://jakarta.ee/specifications/platform/9/jakarta-platform-spec-9.html,6.1.1.1 Java Module Names
+JAK-ESL-016,Official Jakarta component reference,Jakarta Enterprise Beans 4.0,https://jakarta.ee/specifications/enterprise-beans/4.0/,New features / removals / optional EJB 2.x API Group
+JAK-ESL-017,Official Jakarta component reference,"Jakarta Enterprise Beans, Core Features 4.0",https://jakarta.ee/specifications/enterprise-beans/4.0/jakarta-enterprise-beans-spec-core-4.0.html,1.2 What is New in This Release
+JAK-ESL-018,Official Jakarta component reference,Jakarta Persistence 3.0,https://jakarta.ee/specifications/persistence/3.0/jakarta-persistence-spec-3.0.html,Introduction - package and property renaming
+JAK-ESL-019,Official Jakarta component reference,Jakarta Bean Validation 3.0,https://jakarta.ee/specifications/bean-validation/3.0/jakarta-bean-validation-spec-3.0.html,2.1 What is new in 3.0
+JAK-ESL-020,Official Jakarta component reference,Jakarta Contexts and Dependency Injection 3.0,https://jakarta.ee/specifications/cdi/3.0/jakarta-cdi-spec-3.0.html,Major changes
+JAK-ESL-021,Official Jakarta component reference,Jakarta RESTful Web Services 3.0,https://jakarta.ee/specifications/restful-ws/3.0/jakarta-restful-ws-spec-3.0.html,Appendix D.1 Changes Since 2.1 Release
+JAK-ESL-022,Official Jakarta component reference,Jakarta RESTful Web Services 3.0,https://jakarta.ee/specifications/restful-ws/3.0/jakarta-restful-ws-spec-3.0.html,12.1 RuntimeDelegate Configuration
+JAK-ESL-023,Official Jakarta component reference,Jakarta Servlet 5.0,https://jakarta.ee/specifications/servlet/5.0/jakarta-servlet-spec-5.0.pdf,Appendix A Compatibility / namespace-only change
+JAK-ESL-024,Official Jakarta component reference,Jakarta Transactions 2.0,https://jakarta.ee/specifications/transactions/2.0/,Moved to jakarta namespace; no removals
+JAK-ESL-025,Official Jakarta component reference,Jakarta Dependency Injection 2.0,https://jakarta.ee/specifications/dependency-injection/,Jakarta Dependency Injection 2.0 release for Jakarta EE 9
+JAK-ESL-026,Official Jakarta component reference,Jakarta Messaging 3.0,https://jakarta.ee/specifications/messaging/3.0/,Jakarta Messaging 3.0 release for Jakarta EE 9
+JAK-ESL-027,Official Jakarta component reference,Jakarta Annotations 2.0,https://jakarta.ee/specifications/annotations/2.0/,Jakarta Annotations 2.0 release for Jakarta EE 9
+JAK-ESL-028,Official Jakarta component reference,Jakarta WebSocket 2.0,https://jakarta.ee/specifications/websocket/2.0/,Jakarta WebSocket 2.0 release for Jakarta EE 9
+JAK-ESL-029,Official Jakarta component reference,Jakarta Server Faces 3.0,https://jakarta.ee/specifications/faces/3.0/,Jakarta Server Faces 3.0 release for Jakarta EE 9
+JAK-ESL-030,Official Jakarta component reference,Jakarta Expression Language 4.0,https://jakarta.ee/specifications/expression-language/4.0/,Jakarta Expression Language 4.0 release for Jakarta EE 9
+JAK-ESL-031,Official Jakarta component reference,Jakarta Activation 2.0,https://jakarta.ee/specifications/activation/2.0/,Jakarta Activation 2.0 release for Jakarta EE 9
+JAK-ESL-032,Official Jakarta component reference,Jakarta Mail 2.0,https://jakarta.ee/specifications/mail/,Jakarta Mail 2.0 release for Jakarta EE 9
+JAK-ESL-033,Official Jakarta component reference,Jakarta JSON Processing 2.0,https://jakarta.ee/specifications/jsonp/2.0/,Jakarta JSON Processing 2.0 release for Jakarta EE 9
+JAK-ESL-034,Official Jakarta component reference,Jakarta JSON Binding 2.0,https://jakarta.ee/specifications/jsonb/2.0/,Jakarta JSON Binding 2.0 release for Jakarta EE 9
+JAK-ESL-035,Official Jakarta component reference,Jakarta Security 2.0,https://jakarta.ee/specifications/security/2.0/,Jakarta Security 2.0 release for Jakarta EE 9
+JAK-ESL-036,Official Jakarta component reference,Jakarta Authentication 2.0,https://jakarta.ee/specifications/authentication/2.0/,Jakarta Authentication 2.0 release for Jakarta EE 9
+JAK-ESL-037,Official Jakarta runtime reference,Jakarta EE 9 Compatible Products,https://jakarta.ee/compatibility/certification/9/,Jakarta EE 9 Platform/Web Profile Compatible Products
+JAK-ESL-038,Official automation/tooling,Eclipse Transformer README,https://github.com/eclipse-transformer/transformer,Summary / Scope / APIs / Use Cases / Updates
+JAK-ESL-039,Official runtime migration guide,Apache Tomcat 10 Migration Guide,https://tomcat.apache.org/migration-10.html,Migrating from 9.0.x to 10.0.x - Specification APIs
+JAK-ESL-040,Official automation/tooling,Apache Tomcat Migration Tool for Jakarta EE,https://github.com/apache/tomcat-jakartaee-migration,Overview / Migrate / Differences / Legal
+JAK-ESL-041,Official vendor migration guide,IBM ApplinX - Migrating from Java EE to Jakarta EE,https://www.ibm.com/docs/en/applinx/12.1.0?topic=installing-migrating-from-java-ee-jakarta-ee,Package changes / dependency updates
+JAK-ESL-042,Official vendor migration guide,IBM ApplinX - Migrating from Java EE to Jakarta EE,https://www.ibm.com/docs/en/applinx/12.1.0?topic=installing-migrating-from-java-ee-jakarta-ee,web.xml updates
+JAK-ESL-043,Official vendor migration guide,IBM ApplinX - Migrating from Java EE to Jakarta EE,https://www.ibm.com/docs/en/applinx/12.1.0?topic=installing-migrating-from-java-ee-jakarta-ee,Post-migration validation
+JAK-ESL-044,Official vendor migration guide,IBM ApplinX - Migrating from Java EE to Jakarta EE,https://www.ibm.com/docs/en/applinx/12.1.0?topic=installing-migrating-from-java-ee-jakarta-ee,ApplinX-specific web module / Java 21 / Tomcat 10.1 settings
+JAK-ESL-045,Supplementary practitioner,Baeldung - Migrate From Java EE to Jakarta EE,https://www.baeldung.com/java-jakarta-enterprise-edition-migration,4.1 Application Code / selective javax migration / tools
+JAK-ESL-046,Supplementary practitioner,Baeldung - Migrate From Java EE to Jakarta EE,https://www.baeldung.com/java-jakarta-enterprise-edition-migration,4.2 External Libraries
+JAK-ESL-047,Supplementary practitioner,Baeldung - Migrate From Java EE to Jakarta EE,https://www.baeldung.com/java-jakarta-enterprise-edition-migration,4.3 Adequate Server
+JAK-ESL-048,Supplementary automation,OpenRewrite - Migrate to Jakarta EE 10.0,https://docs.openrewrite.org/running-recipes/popular-recipe-guides/migrate-to-jakarta-ee-10,Automated migration configuration and execution (EE10 target; background only)
+JAK-ESL-049,Supplementary practitioner,Medium - How to Migrate a Java EE Application to Tomcat 10 and Jakarta EE 9+,https://medium.com/@sumanthmuttu524/how-to-migrate-a-java-ee-application-to-tomcat-10-and-jakarta-ee-9-915430d88c51,Binary migration vs source-code migration
+JAK-ESL-050,Supplementary practitioner,Medium - How to Migrate a Java EE Application to Tomcat 10 and Jakarta EE 9+,https://medium.com/@sumanthmuttu524/how-to-migrate-a-java-ee-application-to-tomcat-10-and-jakarta-ee-9-915430d88c51,Binary-migration limitations / long-term migration / testing
+JAK-ESL-051,Supplementary book,"Java EE to Jakarta EE 10 Recipes, 3rd ed.",https://doi.org/10.1007/978-1-4842-8079-9,"Introduction - Java EE 8 transfer, Jakarta EE 8 parity, Jakarta EE 9 namespace milestone"
+JAK-ESL-052,Supplementary book,"Java EE to Jakarta EE 10 Recipes, 3rd ed.",https://doi.org/10.1007/978-1-4842-8079-9,Chapter 1 Jakarta Servlets - Servlet 5.0 namespace change / functional identity
+JAK-ESL-053,Supplementary book,"Java EE to Jakarta EE 10 Recipes, 3rd ed.",https://doi.org/10.1007/978-1-4842-8079-9,Chapter 10 Jakarta Bean Validation - Bean Validation 3.0 namespace-only change
+JAK-ESL-054,Official Jakarta component reference,Jakarta Connectors 2.0,https://jakarta.ee/specifications/connectors/2.0/,Jakarta EE 9 release / jakarta.resource API line
+JAK-ESL-055,Official Jakarta component reference,Jakarta Concurrency 2.0,https://jakarta.ee/specifications/concurrency/2.0/,Jakarta EE 9 release / jakarta.enterprise.concurrent API line
+JAK-ESL-056,Official Jakarta component reference,Jakarta Batch 2.0,https://jakarta.ee/specifications/batch/2.0/,Jakarta EE 9 release / jakarta.batch API and XML
+JAK-ESL-057,Official Jakarta component reference,Jakarta Authorization 2.0,https://jakarta.ee/specifications/authorization/2.0/,Jakarta EE 9 release / jakarta.security.jacc API
+JAK-ESL-058,Official Jakarta component reference,Jakarta Interceptors 2.0,https://jakarta.ee/specifications/interceptors/2.0/,Jakarta EE 9 release / jakarta.interceptor API
+JAK-ESL-059,Official Jakarta component reference,Jakarta Standard Tag Library 2.0,https://jakarta.ee/specifications/tags/2.0/jakarta-tags-spec-2.0.html,Appendix A Compatibility & Migration - javax.servlet.jsp.jstl to jakarta.servlet.jsp.jstl
+JAK-ESL-060,Official Jakarta component reference,Jakarta Persistence 3.0,https://jakarta.ee/specifications/persistence/3.0/jakarta-persistence-spec-3.0.html,Appendix A.2 - persistence.xml and orm.xml schema namespace changes

@@ -1,0 +1,44 @@
+Java EE 8 -> Jakarta EE 9 Evidence Record + SMDSL Model Validation (v2_pre_claude_hardening)
+================================================================================
+
+Frozen source/evaluation configuration
+- Corpus freeze / last visit date: 2026-11-14
+- Case boundary: Java EE 8 -> Jakarta EE 9
+- Frozen metamodel package: smdsl_updated_updated_package
+
+Canonical records
+- Source Register: 60 ESLs
+- MKI Record: 115 scored MKIs
+- Retired internal extraction IDs: JAK-MKI-005, JAK-MKI-092, JAK-MKI-095, JAK-MKI-098
+- Migration Concern Record: 12 concerns
+- Benchmark Query Record: 16 queries (8 core + 8 extended)
+- Modeling Decision Record: 25 non-trivial decisions
+
+Concrete model inventory
+- Unique xmi:ids: 322
+- Features: 131
+- Top-level mappings: 11
+- Transformations: 65
+- Bridges: 0
+- Preservations: 6
+- SemanticEffects: 12
+- FullAutomation: 4
+- OperatorHelp: 53 (MANUAL=21, MIX=32)
+- NoDirectMapping: 8
+- ApplicabilityConditions: 16
+- PreMigrationRequirements: 3
+- Strategies: 2
+- Steps (including nested): 7
+
+Evaluation profile
+- N_MKI: 115
+- RA: F=69 (60.0%), P=45 (39.1%), T=1 (0.9%), U=0
+- SE: SE-2=321 (88.4%), SE-1=28 (7.7%), SE-0=14 (3.9%), total=363
+- SE-0 by facet: {'PRES': 1, 'EFFECT': 13}
+- KC: 4/12 consolidated (CCR=33.3%); median SD=6.0; max SD=30
+- ModelRegionCount >1: JAK-MC-01=2, JAK-MC-04=2, JAK-MC-07=2, JAK-MC-08=3, JAK-MC-09=2, JAK-MC-10=2, JAK-MC-11=2, JAK-MC-12=3
+- Core AQ: D=2, P=6, N=0
+- Core QSB (CBQ-01..08): 4, 22, 7, 8, 0, 12, 16, 5; median=7.5
+- Extended AQ: D=0, P=8, N=0 (exploratory)
+- Extended QSB (EBQ-01..08): 30, 10, 9, 9, 5, 4, 13, 7
+- MJ: MD=25, MDD=0.217
