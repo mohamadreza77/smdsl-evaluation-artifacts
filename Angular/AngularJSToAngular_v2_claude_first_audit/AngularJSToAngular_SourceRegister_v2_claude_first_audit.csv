@@ -1,0 +1,62 @@
+ESL_ID,Role,Document,URL,Section
+ANG-ESL-001,Official migration reference,Angular v17 — Upgrading from AngularJS to Angular,https://v17.angular.io/guide/upgrade,Introduction / incremental migration framing
+ANG-ESL-002,Official migration reference,Angular v17 — Upgrading from AngularJS to Angular,https://v17.angular.io/guide/upgrade,Preparation — Follow the AngularJS Style Guide
+ANG-ESL-003,Official migration reference,Angular v17 — Upgrading from AngularJS to Angular,https://v17.angular.io/guide/upgrade,Preparation — Using a Module Loader
+ANG-ESL-004,Official migration reference,Angular v17 — Upgrading from AngularJS to Angular,https://v17.angular.io/guide/upgrade,Preparation — Migrating to TypeScript
+ANG-ESL-005,Official migration reference,Angular v17 — Upgrading from AngularJS to Angular,https://v17.angular.io/guide/upgrade,Preparation — Using Component Directives
+ANG-ESL-006,Official migration reference,Angular v17 — Upgrading from AngularJS to Angular,https://v17.angular.io/guide/upgrade,Upgrading with ngUpgrade — overview
+ANG-ESL-007,Official migration reference,Angular v17 — Upgrading from AngularJS to Angular,https://v17.angular.io/guide/upgrade,How ngUpgrade Works — dependency injection interoperability
+ANG-ESL-008,Official migration reference,Angular v17 — Upgrading from AngularJS to Angular,https://v17.angular.io/guide/upgrade,How ngUpgrade Works — components and DOM ownership
+ANG-ESL-009,Official migration reference,Angular v17 — Upgrading from AngularJS to Angular,https://v17.angular.io/guide/upgrade,How ngUpgrade Works — change detection
+ANG-ESL-010,Official migration reference,Angular v17 — Upgrading from AngularJS to Angular,https://v17.angular.io/guide/upgrade,Using UpgradeModule with Angular NgModules
+ANG-ESL-011,Official migration reference,Angular v17 — Upgrading from AngularJS to Angular,https://v17.angular.io/guide/upgrade,Bootstrapping hybrid applications
+ANG-ESL-012,Official migration reference,Angular v17 — Upgrading from AngularJS to Angular,https://v17.angular.io/guide/upgrade,Using Angular Components from AngularJS Code
+ANG-ESL-013,Official migration reference,Angular v17 — Upgrading from AngularJS to Angular,https://v17.angular.io/guide/upgrade,Using AngularJS Component Directives from Angular Code
+ANG-ESL-014,Official migration reference,Angular v17 — Upgrading from AngularJS to Angular,https://v17.angular.io/guide/upgrade,Projecting AngularJS Content into Angular Components
+ANG-ESL-015,Official migration reference,Angular v17 — Upgrading from AngularJS to Angular,https://v17.angular.io/guide/upgrade,Transcluding Angular Content into AngularJS Component Directives
+ANG-ESL-016,Official migration reference,Angular v17 — Upgrading from AngularJS to Angular,https://v17.angular.io/guide/upgrade,Making AngularJS Dependencies Injectable to Angular
+ANG-ESL-017,Official migration reference,Angular v17 — Upgrading from AngularJS to Angular,https://v17.angular.io/guide/upgrade,Making Angular Dependencies Injectable to AngularJS
+ANG-ESL-018,Official migration reference,Angular v17 — Upgrading from AngularJS to Angular,https://v17.angular.io/guide/upgrade,Lazy Loading AngularJS — motivation / bundle and performance
+ANG-ESL-019,Official migration reference,Angular v17 — Upgrading from AngularJS to Angular,https://v17.angular.io/guide/upgrade,Lazy Loading AngularJS — create service to load/bootstrap AngularJS
+ANG-ESL-020,Official migration reference,Angular v17 — Upgrading from AngularJS to Angular,https://v17.angular.io/guide/upgrade,Lazy Loading AngularJS — component for AngularJS content / teardown
+ANG-ESL-021,Official migration reference,Angular v17 — Upgrading from AngularJS to Angular,https://v17.angular.io/guide/upgrade,Lazy Loading AngularJS — custom route matcher / legacy routes
+ANG-ESL-022,Official migration reference,Angular v17 — Upgrading from AngularJS to Angular,https://v17.angular.io/guide/upgrade,Using the Unified Angular Location Service
+ANG-ESL-023,Official migration reference,Angular v17 — Upgrading from AngularJS to Angular,https://v17.angular.io/guide/upgrade,PhoneCat — Switching to TypeScript
+ANG-ESL-024,Official migration reference,Angular v17 — Upgrading from AngularJS to Angular,https://v17.angular.io/guide/upgrade,PhoneCat — Installing Angular
+ANG-ESL-025,Official migration reference,Angular v17 — Upgrading from AngularJS to Angular,https://v17.angular.io/guide/upgrade,PhoneCat — Creating the AppModule
+ANG-ESL-026,Official migration reference,Angular v17 — Upgrading from AngularJS to Angular,https://v17.angular.io/guide/upgrade,PhoneCat — Bootstrapping a hybrid PhoneCat
+ANG-ESL-027,Official migration reference,Angular v17 — Upgrading from AngularJS to Angular,https://v17.angular.io/guide/upgrade,PhoneCat — Upgrading the Phone service
+ANG-ESL-028,Official migration reference,Angular v17 — Upgrading from AngularJS to Angular,https://v17.angular.io/guide/upgrade,PhoneCat — Upgrading Components / PhoneList
+ANG-ESL-029,Official migration reference,Angular v17 — Upgrading from AngularJS to Angular,https://v17.angular.io/guide/upgrade,PhoneCat — Upgrading Components / PhoneDetail and $routeParams
+ANG-ESL-030,Official migration reference,Angular v17 — Upgrading from AngularJS to Angular,https://v17.angular.io/guide/upgrade,PhoneCat — template syntax changes
+ANG-ESL-031,Official migration reference,Angular v17 — Upgrading from AngularJS to Angular,https://v17.angular.io/guide/upgrade,PhoneCat — filters to Angular pipes / checkmark
+ANG-ESL-032,Official migration reference,Angular v17 — Upgrading from AngularJS to Angular,https://v17.angular.io/guide/upgrade,PhoneCat — AOT compile the hybrid app
+ANG-ESL-033,Official migration reference,Angular v17 — Upgrading from AngularJS to Angular,https://v17.angular.io/guide/upgrade,PhoneCat — Adding the Angular Router and Bootstrap
+ANG-ESL-034,Official migration reference,Angular v17 — Upgrading from AngularJS to Angular,https://v17.angular.io/guide/upgrade,PhoneCat — Say Goodbye to AngularJS
+ANG-ESL-035,Official migration reference,Angular v17 — Upgrading from AngularJS to Angular,https://v17.angular.io/guide/upgrade,Appendix — Upgrading PhoneCat E2E Tests
+ANG-ESL-036,Official migration reference,Angular v17 — Upgrading from AngularJS to Angular,https://v17.angular.io/guide/upgrade,Appendix — Upgrading PhoneCat Unit Tests
+ANG-ESL-037,Official target-framework migration reference,Angular v17 — AngularJS to Angular concepts: Quick reference,https://v17.angular.io/guide/ajs-quick-reference,Template basics and binding/interpolation
+ANG-ESL-038,Official target-framework migration reference,Angular v17 — AngularJS to Angular concepts: Quick reference,https://v17.angular.io/guide/ajs-quick-reference,Template directives: ng-app/ng-class/ng-click/ng-controller/ng-if/ng-model/ng-repeat/ng-show/ng-src/ng-style/ng-switch/ng-href
+ANG-ESL-039,Official target-framework migration reference,Angular v17 — AngularJS to Angular concepts: Quick reference,https://v17.angular.io/guide/ajs-quick-reference,Filters → pipes (including filter/orderBy with no direct built-in pipe)
+ANG-ESL-040,Official target-framework migration reference,Angular v17 — AngularJS to Angular concepts: Quick reference,https://v17.angular.io/guide/ajs-quick-reference,Controllers and Components / dependency injection
+ANG-ESL-041,Official target-framework migration reference,Angular v17 — AngularJS to Angular concepts: Quick reference,https://v17.angular.io/guide/ajs-quick-reference,Style sheets / global styles and component styleUrls
+ANG-ESL-042,Official source-framework documentation,AngularJS Developer Guide — Components,https://docs.angularjs.org/guide/component,"Component architecture, bindings, lifecycle hooks, directive differences"
+ANG-ESL-043,Official target-framework API corroboration,Angular — UpgradeModule API,https://angular.dev/api/upgrade/static/UpgradeModule,"Hybrid bootstrap, bridge helpers, mental model"
+ANG-ESL-044,Official target-framework API corroboration,Angular — downgradeComponent API,https://angular.dev/api/upgrade/static/downgradeComponent,Expose Angular component to AngularJS; propagateDigest
+ANG-ESL-045,Official target-framework API corroboration,Angular — UpgradeComponent API,https://angular.dev/api/upgrade/static/UpgradeComponent,Wrap AngularJS component for Angular
+ANG-ESL-046,Official target-framework API corroboration,Angular — downgradeInjectable API,https://angular.dev/api/upgrade/static/downgradeInjectable,Expose Angular service to AngularJS
+ANG-ESL-047,Official target-framework API corroboration,Angular — LocationUpgradeModule API,https://angular.dev/api/common/upgrade/LocationUpgradeModule,Unified location service
+ANG-ESL-048,Official target-framework API corroboration,Angular — downgradeModule API,https://angular.dev/api/upgrade/static/downgradeModule,On-demand/lazy Angular bootstrap and change-detection implications
+ANG-ESL-049,Supplementary practitioner,House of Angular — AngularJS to Angular Migration: A Practical 2026 Roadmap,https://houseofangular.io/blog/angularjs-to-angular-migration-a-practical-2026-roadmap/,"Key takeaways / migration is architectural, not a version bump"
+ANG-ESL-050,Supplementary practitioner,House of Angular — AngularJS to Angular Migration: A Practical 2026 Roadmap,https://houseofangular.io/blog/angularjs-to-angular-migration-a-practical-2026-roadmap/,"Preparing for migration — inventory, dependencies, risky patterns, critical flows"
+ANG-ESL-051,Supplementary practitioner,House of Angular — AngularJS to Angular Migration: A Practical 2026 Roadmap,https://houseofangular.io/blog/angularjs-to-angular-migration-a-practical-2026-roadmap/,"Choosing a migration strategy — ngUpgrade, Angular Elements, complete rewrite"
+ANG-ESL-052,Supplementary practitioner,House of Angular — AngularJS to Angular Migration: A Practical 2026 Roadmap,https://houseofangular.io/blog/angularjs-to-angular-migration-a-practical-2026-roadmap/,Cleaning and structuring AngularJS code before migration
+ANG-ESL-053,Supplementary practitioner,House of Angular — AngularJS to Angular Migration: A Practical 2026 Roadmap,https://houseofangular.io/blog/angularjs-to-angular-migration-a-practical-2026-roadmap/,Hybrid AngularJS + Angular environment
+ANG-ESL-054,Supplementary practitioner,House of Angular — AngularJS to Angular Migration: A Practical 2026 Roadmap,https://houseofangular.io/blog/angularjs-to-angular-migration-a-practical-2026-roadmap/,Controllers to components / lifecycle / bindings
+ANG-ESL-055,Supplementary practitioner,House of Angular — AngularJS to Angular Migration: A Practical 2026 Roadmap,https://houseofangular.io/blog/angularjs-to-angular-migration-a-practical-2026-roadmap/,"Services, data layer, and dependency injection"
+ANG-ESL-056,Supplementary practitioner,House of Angular — AngularJS to Angular Migration: A Practical 2026 Roadmap,https://houseofangular.io/blog/angularjs-to-angular-migration-a-practical-2026-roadmap/,"Routing, state management, and data-binding pitfalls"
+ANG-ESL-057,Supplementary practitioner,House of Angular — AngularJS to Angular Migration: A Practical 2026 Roadmap,https://houseofangular.io/blog/angularjs-to-angular-migration-a-practical-2026-roadmap/,"Testing, performance tuning, and runtime-error monitoring"
+ANG-ESL-058,Supplementary practitioner,House of Angular — AngularJS to Angular Migration: A Practical 2026 Roadmap,https://houseofangular.io/blog/angularjs-to-angular-migration-a-practical-2026-roadmap/,Using new Angular features after migration / cleanup
+ANG-ESL-059,Supplementary practitioner,House of Angular — AngularJS to Angular Migration: A Practical 2026 Roadmap,https://houseofangular.io/blog/angularjs-to-angular-migration-a-practical-2026-roadmap/,"FAQ — direct migration, ngUpgrade optional, stability and team skills"
+ANG-ESL-060,Supplementary official historical tooling,Angular Blog — 2 New Tools to help with AngularJS to Angular Migrations,https://blog.angular.dev/migrating-to-angular-fc9618d6fb04,"ngMigration Assistant — analysis, complexity/pattern statistics, recommended migration path"
+ANG-ESL-061,Supplementary industrial case,Capital One — Using Angular Elements to Upgrade from AngularJS to Angular,https://www.capitalone.com/tech/software-engineering/how-capital-one-is-using-angular-elements-to-upgrade-from-angularjs-to-angular/,Angular Elements alternative migration strategy and phased route conversion

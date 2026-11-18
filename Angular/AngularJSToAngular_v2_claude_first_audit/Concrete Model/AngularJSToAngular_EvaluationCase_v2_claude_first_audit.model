@@ -1,0 +1,550 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<smdsl_updated_updated_prefix:Migration xmlns:smdsl_updated_updated_prefix="smdsl_updated_updated_uri" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmi:version="2.0" xmi:id="_m0001" name="AngularJS 1.x-to-Angular v17 Evaluation Case">
+  <source xmi:id="_p0001" name="AngularJS 1.x application">
+    <features xmi:id="_f0001" name="AngularJS 1.x application">
+      <nestedFeatures xmi:id="_f0002" name="PhoneCat AngularJS application"/>
+      <nestedFeatures xmi:id="_f0003" name="AngularJS runtime"/>
+      <nestedFeatures xmi:id="_f0004" name="ng-app declarative bootstrap"/>
+      <nestedFeatures xmi:id="_f0005" name="AngularJS root/module configuration"/>
+      <nestedFeatures xmi:id="_f0006" name="JavaScript/ES5 application code"/>
+      <nestedFeatures xmi:id="_f0007" name="Ordered script-tag loading"/>
+      <nestedFeatures xmi:id="_f0008" name="Legacy Grunt/Gulp/manual build pipeline"/>
+      <nestedFeatures xmi:id="_f0009" name="AngularJS external TypeScript typings"/>
+      <nestedFeatures xmi:id="_f0010" name="jQuery runtime dependency"/>
+    </features>
+    <features xmi:id="_f0011" name="AngularJS UI architecture">
+      <nestedFeatures xmi:id="_f0012" name="Controller + template view"/>
+      <nestedFeatures xmi:id="_f0013" name="$scope-based component/controller state"/>
+      <nestedFeatures xmi:id="_f0014" name="Lower-level AngularJS directive"/>
+      <nestedFeatures xmi:id="_f0015" name="AngularJS component directive"/>
+      <nestedFeatures xmi:id="_f0016" name="directive compile function"/>
+      <nestedFeatures xmi:id="_f0017" name="directive replace:true"/>
+      <nestedFeatures xmi:id="_f0018" name="directive priority"/>
+      <nestedFeatures xmi:id="_f0019" name="directive terminal"/>
+      <nestedFeatures xmi:id="_f0020" name="bindToController component bindings"/>
+      <nestedFeatures xmi:id="_f0021" name="AngularJS transclusion"/>
+      <nestedFeatures xmi:id="_f0022" name="directive require parent-controller coupling"/>
+      <nestedFeatures xmi:id="_f0023" name="AngularJS component lifecycle hooks"/>
+      <nestedFeatures xmi:id="_f0024" name="$postLink lifecycle hook"/>
+      <nestedFeatures xmi:id="_f0025" name="Direct DOM-manipulating directive"/>
+    </features>
+    <features xmi:id="_f0026" name="AngularJS hybrid-facing runtime">
+      <nestedFeatures xmi:id="_f0027" name="AngularJS-owned root template"/>
+      <nestedFeatures xmi:id="_f0028" name="AngularJS-owned DOM/content"/>
+      <nestedFeatures xmi:id="_f0029" name="AngularJS component used across framework boundary"/>
+      <nestedFeatures xmi:id="_f0030" name="AngularJS service/factory/provider"/>
+      <nestedFeatures xmi:id="_f0031" name="AngularJS string-token global injector"/>
+      <nestedFeatures xmi:id="_f0032" name="Explicit scope.$apply() calls"/>
+      <nestedFeatures xmi:id="_f0033" name="AngularJS digest/change-detection cycle"/>
+    </features>
+    <features xmi:id="_f0034" name="AngularJS services and data">
+      <nestedFeatures xmi:id="_f0035" name="ngResource-based Phone service"/>
+      <nestedFeatures xmi:id="_f0036" name="ngResource API"/>
+      <nestedFeatures xmi:id="_f0037" name="$http/$q promise-based data APIs"/>
+      <nestedFeatures xmi:id="_f0038" name="$rootScope $broadcast/$emit communication"/>
+    </features>
+    <features xmi:id="_f0039" name="AngularJS routing/location">
+      <nestedFeatures xmi:id="_f0040" name="AngularJS $location"/>
+      <nestedFeatures xmi:id="_f0041" name="ngRoute / AngularJS route configuration"/>
+      <nestedFeatures xmi:id="_f0042" name="$routeParams"/>
+      <nestedFeatures xmi:id="_f0043" name="ng-href / href-based route navigation"/>
+      <nestedFeatures xmi:id="_f0044" name="ng-view / legacy route outlet"/>
+    </features>
+    <features xmi:id="_f0045" name="AngularJS template syntax">
+      <nestedFeatures xmi:id="_f0046" name="$ctrl/controller-alias template references"/>
+      <nestedFeatures xmi:id="_f0047" name="ng-src"/>
+      <nestedFeatures xmi:id="_f0048" name="ng-class"/>
+      <nestedFeatures xmi:id="_f0049" name="ng-repeat"/>
+      <nestedFeatures xmi:id="_f0050" name="ng-click"/>
+      <nestedFeatures xmi:id="_f0051" name="ng-model"/>
+      <nestedFeatures xmi:id="_f0052" name="ng-if"/>
+      <nestedFeatures xmi:id="_f0053" name="ng-show / ng-hide"/>
+      <nestedFeatures xmi:id="_f0054" name="ng-style"/>
+      <nestedFeatures xmi:id="_f0055" name="ng-switch"/>
+      <nestedFeatures xmi:id="_f0056" name="AngularJS interpolation"/>
+      <nestedFeatures xmi:id="_f0057" name="AngularJS filter pipe"/>
+      <nestedFeatures xmi:id="_f0058" name="Built-in AngularJS filters"/>
+      <nestedFeatures xmi:id="_f0059" name="limitTo filter"/>
+      <nestedFeatures xmi:id="_f0060" name="filter filter"/>
+      <nestedFeatures xmi:id="_f0061" name="orderBy filter"/>
+      <nestedFeatures xmi:id="_f0062" name="Custom AngularJS filter"/>
+      <nestedFeatures xmi:id="_f0063" name="IIFE namespace wrapper"/>
+      <nestedFeatures xmi:id="_f0064" name="Global stylesheet link"/>
+    </features>
+    <features xmi:id="_f0065" name="AngularJS/hybrid test assets">
+      <nestedFeatures xmi:id="_f0066" name="Protractor AngularJS/hybrid configuration"/>
+      <nestedFeatures xmi:id="_f0067" name="Protractor by.repeater locator"/>
+      <nestedFeatures xmi:id="_f0068" name="Protractor by.model locator"/>
+      <nestedFeatures xmi:id="_f0069" name="Protractor by.binding locator"/>
+      <nestedFeatures xmi:id="_f0070" name="ngResource/$httpBackend unit test"/>
+    </features>
+  </source>
+  <target xmi:id="_p0002" name="Angular v17 target application">
+    <features xmi:id="_f0071" name="Angular application">
+      <nestedFeatures xmi:id="_f0072" name="Pure Angular end state"/>
+      <nestedFeatures xmi:id="_f0073" name="Migrated Angular PhoneCat application"/>
+      <nestedFeatures xmi:id="_f0074" name="Angular runtime"/>
+    </features>
+    <features xmi:id="_f0075" name="Angular/TypeScript build and module system">
+      <nestedFeatures xmi:id="_f0076" name="Module loader/bundler with ES modules"/>
+      <nestedFeatures xmi:id="_f0077" name="ES2015/TypeScript import/export modules"/>
+      <nestedFeatures xmi:id="_f0078" name="TypeScript source"/>
+      <nestedFeatures xmi:id="_f0079" name="TypeScript classes"/>
+      <nestedFeatures xmi:id="_f0080" name="Angular CLI/current build environment"/>
+      <nestedFeatures xmi:id="_f0081" name="Angular AppModule / NgModule"/>
+    </features>
+    <features xmi:id="_f0082" name="Angular component architecture">
+      <nestedFeatures xmi:id="_f0083" name="Angular component"/>
+      <nestedFeatures xmi:id="_f0084" name="Angular input/output component bindings"/>
+      <nestedFeatures xmi:id="_f0085" name="Angular lifecycle hooks"/>
+      <nestedFeatures xmi:id="_f0086" name="ngAfterViewInit"/>
+      <nestedFeatures xmi:id="_f0147" name="ngAfterContentInit"/>
+      <nestedFeatures xmi:id="_f0087" name="Angular attribute directive"/>
+      <nestedFeatures xmi:id="_f0088" name="Angular content projection"/>
+    </features>
+    <features xmi:id="_f0089" name="AngularJS + Angular hybrid migration runtime">
+      <nestedFeatures xmi:id="_f0090" name="@angular/upgrade/static"/>
+      <nestedFeatures xmi:id="_f0091" name="UpgradeModule"/>
+      <nestedFeatures xmi:id="_f0092" name="ngUpgrade/UpgradeModule coexistence layer"/>
+      <nestedFeatures xmi:id="_f0093" name="downgradeComponent adapter"/>
+      <nestedFeatures xmi:id="_f0094" name="UpgradeComponent adapter"/>
+      <nestedFeatures xmi:id="_f0095" name="Angular provider exposing AngularJS service"/>
+      <nestedFeatures xmi:id="_f0096" name="downgradeInjectable adapter"/>
+      <nestedFeatures xmi:id="_f0097" name="LocationUpgradeModule / unified location bridge"/>
+      <nestedFeatures xmi:id="_f0098" name="Lazy-loaded AngularJS legacy bundle"/>
+      <nestedFeatures xmi:id="_f0099" name="Angular route host for AngularJS content"/>
+    </features>
+    <features xmi:id="_f0100" name="Angular dependency injection">
+      <nestedFeatures xmi:id="_f0101" name="Angular root injector"/>
+      <nestedFeatures xmi:id="_f0102" name="Hierarchical typed Angular DI"/>
+      <nestedFeatures xmi:id="_f0103" name="@Injectable Angular service"/>
+    </features>
+    <features xmi:id="_f0104" name="Angular data/service APIs">
+      <nestedFeatures xmi:id="_f0105" name="HttpClient"/>
+      <nestedFeatures xmi:id="_f0106" name="RxJS Observable"/>
+      <nestedFeatures xmi:id="_f0107" name="Angular service class"/>
+      <nestedFeatures xmi:id="_f0146" name="Typed TypeScript API/model interfaces"/>
+    </features>
+    <features xmi:id="_f0108" name="Angular change detection">
+      <nestedFeatures xmi:id="_f0109" name="Angular zone-based change detection"/>
+      <nestedFeatures xmi:id="_f0110" name="Hybrid digest/change-detection synchronization"/>
+    </features>
+    <features xmi:id="_f0111" name="Angular routing/location">
+      <nestedFeatures xmi:id="_f0112" name="Angular Location"/>
+      <nestedFeatures xmi:id="_f0113" name="Angular Router"/>
+      <nestedFeatures xmi:id="_f0114" name="router-outlet"/>
+      <nestedFeatures xmi:id="_f0115" name="ActivatedRoute"/>
+      <nestedFeatures xmi:id="_f0116" name="routerLink"/>
+      <nestedFeatures xmi:id="_f0117" name="Hash-based Angular routing compatibility"/>
+    </features>
+    <features xmi:id="_f0118" name="Angular template syntax">
+      <nestedFeatures xmi:id="_f0119" name="[src] property binding"/>
+      <nestedFeatures xmi:id="_f0120" name="[ngClass] / class binding"/>
+      <nestedFeatures xmi:id="_f0121" name="*ngFor (v17 reference)"/>
+      <nestedFeatures xmi:id="_f0122" name="(click) event binding"/>
+      <nestedFeatures xmi:id="_f0123" name="[(ngModel)]"/>
+      <nestedFeatures xmi:id="_f0124" name="*ngIf (v17 reference)"/>
+      <nestedFeatures xmi:id="_f0125" name="[hidden] property binding"/>
+      <nestedFeatures xmi:id="_f0126" name="[ngStyle] / style binding"/>
+      <nestedFeatures xmi:id="_f0127" name="ngSwitch (v17 reference)"/>
+      <nestedFeatures xmi:id="_f0128" name="Angular interpolation"/>
+      <nestedFeatures xmi:id="_f0129" name="Angular Pipe"/>
+      <nestedFeatures xmi:id="_f0130" name="Angular built-in pipes"/>
+      <nestedFeatures xmi:id="_f0131" name="slice pipe"/>
+      <nestedFeatures xmi:id="_f0132" name="Component/custom-pipe filtering logic"/>
+      <nestedFeatures xmi:id="_f0133" name="Component/custom-pipe sorting logic"/>
+      <nestedFeatures xmi:id="_f0134" name="Component styleUrls"/>
+    </features>
+    <features xmi:id="_f0135" name="Angular test/build verification">
+      <nestedFeatures xmi:id="_f0136" name="Framework-neutral CSS E2E locators"/>
+      <nestedFeatures xmi:id="_f0137" name="HttpClient testing APIs"/>
+      <nestedFeatures xmi:id="_f0138" name="AOT-compatible hybrid build"/>
+      <nestedFeatures xmi:id="_f0139" name="Cross-framework integration/E2E validation"/>
+    </features>
+    <features xmi:id="_f0140" name="Supplementary alternative migration capabilities">
+      <nestedFeatures xmi:id="_f0141" name="Angular Elements custom-element migration path"/>
+      <nestedFeatures xmi:id="_f0142" name="Angular custom element"/>
+      <nestedFeatures xmi:id="_f0143" name="Greenfield/full-rewrite Angular application"/>
+      <nestedFeatures xmi:id="_f0144" name="downgradeModule on-demand Angular hybrid"/>
+      <nestedFeatures xmi:id="_f0145" name="Current Angular standalone/signals/zoneless features"/>
+    </features>
+  </target>
+  <operators xmi:id="_op0001" name="AngularJS-to-Angular migration developer"/>
+  <mappings xmi:id="_map0001" name="Migration baseline, assessment, and strategy">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0001" name="AngularJS application to Angular through staged hybrid migration" sourceFeature="_f0001" relation="Migrate the application incrementally, using temporary coexistence while moving features/services/routes to Angular and ending in a pure Angular application." targetFeature="_f0072">
+      <complexity xmi:id="_ad0001" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+      <strategy xmi:id="_st0001">
+        <steps xmi:id="_step0001" description="Prepare and modularize the AngularJS application so units can be migrated independently." order="1" type="M"/>
+        <steps xmi:id="_step0002" description="Install/configure Angular and establish the temporary hybrid runtime when using ngUpgrade." order="2" type="M"/>
+        <steps xmi:id="_step0003" description="Migrate services and components incrementally while preserving application behavior." order="3" type="M"/>
+        <steps xmi:id="_step0004" description="Transfer routing/location according to the selected migration strategy; routing can move earlier in lazy/partitioned paths or at final cutover in PhoneCat." order="4" type="M"/>
+        <steps xmi:id="_step0005" description="Remove AngularJS, @angular/upgrade adapters, and legacy bootstrap after the last legacy dependency is gone." order="5" type="M"/>
+      </strategy>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Bridge" xmi:id="_c0002" name="ngUpgrade / UpgradeModule temporary coexistence bridge" bridgeFeatures="_f0092 _f0091 _f0093 _f0094 _f0095 _f0096" scope="WHOLE_MIGRATION" rationale="Official temporary coexistence mechanism that allows AngularJS and Angular to run together while pieces are migrated incrementally." cleanupRequired="true">
+      <conditions xmi:id="_cond0001" polarity="OPTIONAL" expression="Use this bridge only for an incremental hybrid migration; a full rewrite or Angular Elements path is a different strategy." subjectFeatures="_f0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Preservation" xmi:id="_c0003" name="Temporarily preserve working AngularJS behavior during staged migration" preservedFeatures="_f0001" kind="TEMPORARILY_RETAINED" reason="Existing AngularJS code continues to run under the hybrid application while Angular code is introduced."/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0004" name="Dual-framework bundle/performance overhead" kind="RISK_INTRODUCED" rationale="Loading and running both frameworks can increase bundle size and reduce performance." affectedSourceFeatures="_f0001" affectedTargetFeatures="_f0089"/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0005" name="Legacy-pattern migration risk" kind="RISK_INTRODUCED" rationale="Scope inheritance, rootScope events, nested directives and direct DOM manipulation are migration-risk patterns requiring assessment." affectedSourceFeatures="_f0001"/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0006" name="Application migration strategy selection" sourceFeature="_f0001" relation="Choose among staged ngUpgrade, Angular Elements or full rewrite based on project constraints; SMDSL does not encode the choice relation as a first-class strategy set." targetFeature="_f0072 _f0141 _f0143">
+      <complexity xmi:id="_ad0002" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+      <conditions xmi:id="_cond0002" polarity="OPTIONAL" expression="Selection depends on codebase size/quality, team skills, delivery constraints, and tolerance for dual-framework operation." subjectFeatures="_f0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0109" name="Full-rewrite delivery/reimplementation trade-off" kind="RISK_INTRODUCED" rationale="A full rewrite can avoid hybrid technical debt but can delay production value and increase reimplementation risk." affectedSourceFeatures="_f0001" affectedTargetFeatures="_f0143"/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0115" name="AngularJS support ended" kind="SUPPORT_REMOVED" rationale="AngularJS reached end of life on 31 December 2021." affectedSourceFeatures="_f0001"/>
+  </mappings>
+  <mappings xmi:id="_map0002" name="Code organization, modules, TypeScript, and build preparation">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0007" name="Script-order loading to module-based loading" sourceFeature="_f0007" relation="Adopt a module loader/bundler so source dependencies are explicit and loading order is managed by the build." targetFeature="_f0076">
+      <complexity xmi:id="_ad0003" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0008" name="Implicit/global sharing to import/export modules" sourceFeature="_f0006" relation="Use ES2015/TypeScript import/export boundaries instead of relying on page-global script ordering." targetFeature="_f0077">
+      <complexity xmi:id="_ad0004" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0009" name="JavaScript/ES5 source to TypeScript" sourceFeature="_f0006" relation="Migrate source files progressively to TypeScript and add types as the code is converted." targetFeature="_f0078">
+      <complexity xmi:id="_ad0005" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0010" name="AngularJS functions to TypeScript classes" sourceFeature="_f0006" relation="Convert service/controller functions to classes as preparation for Angular service/component classes." targetFeature="_f0079">
+      <complexity xmi:id="_ad0006" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0011" name="ng-app bootstrap to manual hybrid bootstrap" sourceFeature="_f0004" relation="Remove declarative ng-app bootstrap for the UpgradeModule path and bootstrap Angular first, then AngularJS manually." targetFeature="_f0091">
+      <complexity xmi:id="_ad0007" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0012" name="Legacy AngularJS module to transitional AngularJS module alongside AppModule" sourceFeature="_f0005" relation="Keep legacy AngularJS module configuration explicit while introducing Angular AppModule during the PhoneCat-style transition." targetFeature="_f0081">
+      <complexity xmi:id="_ad0008" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0013" name="$rootScope event communication to explicit service/component communication" sourceFeature="_f0038" relation="Replace ad-hoc rootScope event communication with explicit services or component input/output communication where appropriate." targetFeature="_f0107 _f0084">
+      <complexity xmi:id="_ad0009" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+      <conditions xmi:id="_cond0003" polarity="OPTIONAL" expression="Supplementary preparation; exact target depends on the communication pattern." subjectFeatures="_f0038"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0014" name="Legacy build to Angular CLI/current build environment" sourceFeature="_f0008" relation="Establish an Angular build environment alongside the legacy build; current CLI details are supplementary to the v17 reference." targetFeature="_f0080">
+      <complexity xmi:id="_ad0010" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+      <conditions xmi:id="_cond0004" polarity="OPTIONAL" expression="Current practitioner tooling guidance; historical v17 examples may use SystemJS." subjectFeatures="_f0008"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0107" name="PhoneCat AngularJS application to Angular tutorial target" sourceFeature="_f0002" relation="Follow the official PhoneCat incremental tutorial while temporarily running a hybrid application." targetFeature="_f0073">
+      <complexity xmi:id="_ad0074" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+      <strategy xmi:id="_st0006">
+        <steps xmi:id="_step0021" description="Switch the PhoneCat source to TypeScript-compatible organization and install Angular/build dependencies." order="1" type="M"/>
+        <steps xmi:id="_step0022" description="Create the Angular AppModule and bootstrap the PhoneCat as a hybrid through UpgradeModule." order="2" type="M"/>
+        <steps xmi:id="_step0023" description="Migrate the Phone service to an Angular Injectable/HttpClient service and expose it to remaining AngularJS code." order="3" type="M"/>
+        <steps xmi:id="_step0024" description="Migrate the PhoneList and PhoneDetail components and their templates incrementally." order="4" type="M"/>
+        <steps xmi:id="_step0025" description="AOT-compile/verify the hybrid application while legacy resources remain included." order="5" type="M"/>
+        <steps xmi:id="_step0026" description="Introduce Angular Router/root bootstrap and migrate route parameters." order="6" type="M"/>
+        <steps xmi:id="_step0027" description="Remove remaining AngularJS bootstrap, bridge adapters, modules, typings and scripts." order="7" type="M"/>
+      </strategy>
+      <conditions xmi:id="_cond0021" polarity="REQUIRED" expression="This strategy is the guide's PhoneCat worked example, not a universal mandatory ordering for every application." subjectFeatures="_f0002"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0108" name="Legacy script-tag loading to module imports" sourceFeature="_f0007" relation="Remove per-file legacy script tags as migrated files become part of the module/import graph." targetFeature="_f0077">
+      <complexity xmi:id="_ad0075" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+  </mappings>
+  <mappings xmi:id="_map0003" name="AngularJS component-directive alignment and unsupported directive features">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0015" name="$scope-oriented component bindings to controller-bound component inputs/outputs" sourceFeature="_f0013" relation="Refactor AngularJS component inputs/outputs to bindToController rather than ambient scope state." targetFeature="_f0020">
+      <complexity xmi:id="_ad0011" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0016" name="directive compile() has no direct Angular component mapping" sourceFeature="_f0016" relation="Angular has no corresponding component compile hook in the migration guide; redesign is required.">
+      <complexity xmi:id="_ad0012" xsi:type="smdsl_updated_updated_prefix:NoDirectMapping" difficulty="COMPLEX" kind="MANUAL" rationale="Angular has no corresponding component compile hook in the migration guide; redesign is required." operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0017" name="directive replace:true has no direct Angular component mapping" sourceFeature="_f0017" relation="Angular does not replace the host element with the component template.">
+      <complexity xmi:id="_ad0013" xsi:type="smdsl_updated_updated_prefix:NoDirectMapping" difficulty="COMPLEX" kind="MANUAL" rationale="Angular does not replace the host element with the component template." operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0018" name="directive priority has no direct Angular component mapping" sourceFeature="_f0018" relation="Angular component migration does not use AngularJS directive priority semantics.">
+      <complexity xmi:id="_ad0014" xsi:type="smdsl_updated_updated_prefix:NoDirectMapping" difficulty="COMPLEX" kind="MANUAL" rationale="Angular component migration does not use AngularJS directive priority semantics." operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0019" name="directive terminal has no direct Angular component mapping" sourceFeature="_f0019" relation="Angular component migration does not use AngularJS terminal directive semantics.">
+      <complexity xmi:id="_ad0015" xsi:type="smdsl_updated_updated_prefix:NoDirectMapping" difficulty="COMPLEX" kind="MANUAL" rationale="Angular component migration does not use AngularJS terminal directive semantics." operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0020" name="$postLink has no direct Angular lifecycle mapping" sourceFeature="_f0024" relation="There is no direct mapping because AngularJS compilation/linking differs from Angular lifecycle timing; ngAfterViewInit and ngAfterContentInit are only possible approximations.">
+      <complexity xmi:id="_ad0016" xsi:type="smdsl_updated_updated_prefix:NoDirectMapping" difficulty="COMPLEX" kind="MANUAL" rationale="The AngularJS component guide explicitly states that $postLink has no direct mapping; ngAfterViewInit and ngAfterContentInit are only analogous." operators="_op0001" possibleApproximation="_f0086 _f0147"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0021" name="Complex AngularJS directive redesign" sourceFeature="_f0025" relation="Redesign custom directives as components or attribute directives according to purpose rather than assuming mechanical conversion." targetFeature="_f0083 _f0087">
+      <complexity xmi:id="_ad0017" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+      <conditions xmi:id="_cond0005" polarity="OPTIONAL" expression="Target form depends on whether the source directive owns a view/component or augments an existing element." subjectFeatures="_f0025"/>
+    </correspondences>
+  </mappings>
+  <mappings xmi:id="_map0004" name="Hybrid bootstrap and ngUpgrade coexistence">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0023" name="AngularJS bootstrap to UpgradeModule hybrid bootstrap" sourceFeature="_f0001" relation="Bootstrap Angular first and then bootstrap the AngularJS module through UpgradeModule." targetFeature="_f0089">
+      <complexity xmi:id="_ad0019" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+      <strategy xmi:id="_st0002">
+        <steps xmi:id="_step0006" description="Install/configure @angular/upgrade/static and import UpgradeModule." order="1" type="M"/>
+        <steps xmi:id="_step0007" description="Bootstrap the Angular NgModule." order="2" type="M"/>
+        <steps xmi:id="_step0008" description="Call UpgradeModule.bootstrap() for the AngularJS root module." order="3" type="M"/>
+      </strategy>
+      <conditions xmi:id="_cond0006" polarity="REQUIRED" expression="Applies to the official UpgradeModule hybrid path." subjectFeatures="_f0091"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0024" name="Hybrid root-template ownership" kind="CONFIGURATION_SEMANTICS_CHANGED" rationale="In the official UpgradeModule hybrid setup AngularJS owns the root template while Angular owns Angular component views." affectedSourceFeatures="_f0027" affectedTargetFeatures="_f0089"/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Preservation" xmi:id="_c0025" name="Legacy resources retained in AOT hybrid build" preservedFeatures="_f0001 _f0138" kind="TEMPORARILY_RETAINED" reason="AOT hybrid compilation remains possible while legacy AngularJS resources are still included."/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0026" name="Alternative downgradeModule on-demand Angular integration" sourceFeature="_f0001" relation="Use downgradeModule as a separate current-version hybrid integration model that lazily bootstraps Angular pieces from an AngularJS application; this is not a transition from UpgradeModule." targetFeature="_f0144">
+      <complexity xmi:id="_ad0020" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+      <conditions xmi:id="_cond0007" polarity="OPTIONAL" expression="Current API alternative; not the frozen v17 reference path." subjectFeatures="_f0001"/>
+      <conditions xmi:id="_cond0027" polarity="ABSENT" expression="UpgradeModule must not be used in the same hybrid application; choose downgradeModule or UpgradeModule, not both." subjectFeatures="_f0091 _f0144"/>
+      <conditions xmi:id="_cond0028" polarity="REQUIRED" expression="Downgraded Angular pieces are unavailable until the downgraded Angular module has been bootstrapped on demand." subjectFeatures="_f0144"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0027" name="Looser downgradeModule change-detection coupling" kind="CONFIGURATION_SEMANTICS_CHANGED" rationale="Unlike UpgradeModule, downgradeModule does not bootstrap the main AngularJS module inside the Angular zone and does not automatically run an AngularJS $digest when Angular changes; developers may need to notify either framework manually." affectedSourceFeatures="_f0001" affectedTargetFeatures="_f0144"/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0028" name="Dual-build coexistence complexity" kind="RISK_INTRODUCED" rationale="A hybrid period can require the build pipeline to carry both AngularJS and Angular output/configuration." affectedSourceFeatures="_f0008" affectedTargetFeatures="_f0075"/>
+  </mappings>
+  <mappings xmi:id="_map0005" name="Cross-framework components, bindings, DOM ownership, and content">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0029" name="One-framework-per-DOM-element ownership" kind="CONFIGURATION_SEMANTICS_CHANGED" rationale="Every DOM element is owned by exactly one framework; the other framework ignores it." affectedSourceFeatures="_f0028" affectedTargetFeatures="_f0083"/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0030" name="Hybrid host/view ownership boundary" kind="CONFIGURATION_SEMANTICS_CHANGED" rationale="The instantiating framework owns the host element while the component's own framework owns its view." affectedSourceFeatures="_f0028" affectedTargetFeatures="_f0083"/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0031" name="Angular component to AngularJS directive adapter" sourceFeature="_f0028" relation="Use downgradeComponent() to expose an Angular component as an AngularJS directive.">
+      <complexity xmi:id="_ad0021" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+      <conditions xmi:id="_cond0029" polarity="OPTIONAL" expression="propagateDigest controls whether detectChanges runs on every AngularJS $digest; when false, change detection still runs when component inputs change." subjectFeatures="_f0093"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0032" name="AngularJS component directive to Angular UpgradeComponent wrapper" sourceFeature="_f0029" relation="Wrap a component-like AngularJS directive with UpgradeComponent so it can be used in Angular templates." targetFeature="_f0094 _f0083">
+      <complexity xmi:id="_ad0022" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+      <conditions xmi:id="_cond0008" polarity="REQUIRED" expression="The source directive must be sufficiently component-like; AngularJS 1.5 component API is the safest source form." subjectFeatures="_f0015"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0033" name="Angular component bindings used from AngularJS" sourceFeature="_f0028" relation="Wire downgraded component inputs/outputs with Angular binding syntax inside AngularJS templates." targetFeature="_f0084">
+      <complexity xmi:id="_ad0023" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+      <conditions xmi:id="_cond0022" polarity="REQUIRED" expression="Multi-word input/output names in AngularJS templates use kebab-case attributes even though Angular binding brackets/parentheses are used." subjectFeatures="_f0028"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0034" name="Boundary binding semantics follow template owner" kind="CONFIGURATION_SEMANTICS_CHANGED" rationale="Binding parsing and host semantics follow the framework that owns the template/host boundary." affectedSourceFeatures="_f0028" affectedTargetFeatures="_f0083"/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Preservation" xmi:id="_c0035" name="Projected AngularJS content remains AngularJS-managed" preservedFeatures="_f0028" kind="SEMANTICALLY_PRESERVED" reason="AngularJS content projected into a downgraded Angular component remains managed by AngularJS."/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0036" name="Angular content projection through AngularJS transclusion" sourceFeature="_f0021" relation="Bridge Angular content projection and AngularJS transclusion when an upgraded AngularJS component exposes a transclusion point." targetFeature="_f0088">
+      <complexity xmi:id="_ad0024" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Preservation" xmi:id="_c0037" name="AngularJS host directives preserved on downgraded component host" preservedFeatures="_f0028" kind="TEMPORARILY_RETAINED" reason="Because the host is in AngularJS template space, AngularJS directives may continue to apply there during migration."/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Preservation" xmi:id="_c0038" name="Each component remains executed by its own framework runtime" preservedFeatures="_f0029 _f0083" kind="SEMANTICALLY_PRESERVED" reason="Upgraded/downgraded adapters do not emulate the other framework; each component still executes in its own runtime."/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0111" name="AngularJS component bindings to Angular template bindings" sourceFeature="_f0020" relation="Expose AngularJS @, &amp;, &lt; and = bindings through the corresponding Angular template-binding forms when the component is wrapped with UpgradeComponent." targetFeature="_f0084">
+      <complexity xmi:id="_ad0077" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+      <conditions xmi:id="_cond0024" polarity="OPTIONAL" expression="Two-way '=' bindings can often be consumed one-way when bidirectional synchronization is not needed." subjectFeatures="_f0020"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0112" name="Downgraded Angular selector metadata does not drive AngularJS directive matching" kind="CONFIGURATION_SEMANTICS_CHANGED" rationale="A downgraded Angular component is matched by the AngularJS directive registration name rather than its Angular selector metadata." affectedSourceFeatures="_f0028" affectedTargetFeatures="_f0093"/>
+  </mappings>
+  <mappings xmi:id="_map0006" name="Dependency injection and service interoperability">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0039" name="Dependency-injection architecture changes" kind="CONFIGURATION_SEMANTICS_CHANGED" rationale="AngularJS uses string-token global injection while Angular uses typed/hierarchical injection, affecting scoping and registration." affectedSourceFeatures="_f0031" affectedTargetFeatures="_f0102"/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0040" name="AngularJS service exposed to Angular" sourceFeature="_f0030" relation="Create an Angular factory provider that obtains the AngularJS service from $injector." targetFeature="_f0095 _f0101">
+      <complexity xmi:id="_ad0025" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Preservation" xmi:id="_c0041" name="Upgraded AngularJS singleton instance preserved" preservedFeatures="_f0030 _f0095" kind="SEMANTICALLY_PRESERVED" reason="The same AngularJS singleton instance is shared with Angular and exposed from the root injector."/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0042" name="Angular service exposed to AngularJS consumer" sourceFeature="_f0031" relation="Register downgradeInjectable() as an AngularJS factory under an explicit AngularJS string token so the AngularJS injector/consumer side can request an already-Angular service; this is reverse-direction interoperability, not migration of an AngularJS service." targetFeature="_f0096 _f0103">
+      <complexity xmi:id="_ad0026" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+      <conditions xmi:id="_cond0009" polarity="REQUIRED" expression="Under the UpgradeModule model, the Angular service must be available from the root injector." subjectFeatures="_f0101"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Preservation" xmi:id="_c0043" name="Downgraded Angular singleton instance preserved" preservedFeatures="_f0103" kind="SEMANTICALLY_PRESERVED" reason="The same Angular service singleton is shared with AngularJS through the adapter."/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0044" name="ngResource Phone service to Angular HttpClient service" sourceFeature="_f0035" relation="Rewrite the Phone service as an Angular injectable using HttpClient and Observable-returning APIs." targetFeature="_f0103 _f0105 _f0106">
+      <complexity xmi:id="_ad0027" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0045" name="Promise/resource API to Observable semantics" kind="BEHAVIOR_CHANGE" rationale="Migrating to HttpClient/RxJS changes consumption, error handling and subscription/lifecycle semantics." affectedSourceFeatures="_f0036 _f0037" affectedTargetFeatures="_f0106"/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0046" name="AngularJS factory/service/provider to Angular injectable" sourceFeature="_f0030" relation="Move reusable service logic to an Angular @Injectable service when that service is migrated." targetFeature="_f0103">
+      <complexity xmi:id="_ad0028" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0047" name="AngularJS string/annotation injection to typed Angular injection" sourceFeature="_f0031" relation="Replace AngularJS string/annotation injection with typed Angular injection for migrated services/components." targetFeature="_f0102">
+      <complexity xmi:id="_ad0029" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0048" name="Hybrid DI scope/duplicate-instance risk" kind="RISK_INTRODUCED" rationale="Provider-scope differences can create unintended duplicate instances when services exist in both frameworks." affectedSourceFeatures="_f0031" affectedTargetFeatures="_f0102"/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0110" name="Untyped JavaScript API models to typed TypeScript interfaces" sourceFeature="_f0006" relation="Introduce TypeScript interfaces for migrated API/model shapes; this improves static refactoring safety but does not validate runtime server data." targetFeature="_f0146">
+      <complexity xmi:id="_ad0076" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+      <conditions xmi:id="_cond0023" polarity="OPTIONAL" expression="Supplementary modernization; not required by the v17 upgrade path." subjectFeatures="_f0006"/>
+    </correspondences>
+  </mappings>
+  <mappings xmi:id="_map0007" name="Change detection, performance, and lazy legacy loading">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0049" name="AngularJS digest model to Angular change detection" sourceFeature="_f0033" relation="Move migrated code from explicit digest-driven change detection to Angular's change-detection model." targetFeature="_f0109">
+      <complexity xmi:id="_ad0030" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Bridge" xmi:id="_c0050" name="UpgradeModule change-detection synchronization bridge" bridgeFeatures="_f0110 _f0091" scope="RUNTIME" rationale="UpgradeModule coordinates Angular zone turns with AngularJS $rootScope.$apply() so both frameworks update during hybrid operation." cleanupRequired="true"/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0051" name="Automatic digest synchronization in hybrid runtime" sourceFeature="_f0033" relation="UpgradeModule automatically triggers AngularJS digest after Angular zone turns." targetFeature="_f0110">
+      <complexity xmi:id="_ad0031" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Preservation" xmi:id="_c0052" name="Existing explicit $apply() calls may remain temporarily" preservedFeatures="_f0032" kind="TEMPORARILY_RETAINED" reason="Existing calls do not have to be removed immediately, although they trigger extra AngularJS checks."/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0053" name="Extra checks from retained $apply() calls" kind="RISK_INTRODUCED" rationale="Retained explicit $apply() calls trigger additional AngularJS change-detection work in the hybrid application." affectedSourceFeatures="_f0032" affectedTargetFeatures="_f0110"/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0054" name="Eager AngularJS runtime to lazy legacy bundle" sourceFeature="_f0003" relation="Isolate AngularJS in a separate bundle and load/bootstrap it only for legacy routes." targetFeature="_f0098">
+      <complexity xmi:id="_ad0032" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+      <strategy xmi:id="_st0003">
+        <steps xmi:id="_step0009" description="Isolate the AngularJS application into a separately loadable bundle." order="1" type="M"/>
+        <steps xmi:id="_step0010" description="Provide a service that loads and bootstraps the AngularJS bundle on demand." order="2" type="M"/>
+        <steps xmi:id="_step0011" description="Render AngularJS content through a routable Angular host component." order="3" type="M"/>
+        <steps xmi:id="_step0012" description="Route legacy URL patterns to that host and destroy the AngularJS root scope when leaving." order="4" type="M"/>
+      </strategy>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0055" name="AngularJS runtime to on-demand bootstrap service" sourceFeature="_f0003" relation="Use an Angular service to load and bootstrap the legacy AngularJS bundle on demand." targetFeature="_f0098">
+      <complexity xmi:id="_ad0033" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Bridge" xmi:id="_c0056" name="Lazy AngularJS route host bridge" bridgeFeatures="_f0099 _f0098" scope="RUNTIME" rationale="Routable Angular host that loads/renders the remaining AngularJS application only for legacy routes. The source documents per-navigation root-scope teardown, not an explicit final Bridge-retirement obligation." cleanupRequired="false">
+      <conditions xmi:id="_cond0010" polarity="REQUIRED" expression="Applies only to URL regions still owned by AngularJS." subjectFeatures="_f0041"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0057" name="Hybrid routing/change-detection coordination risk" kind="RISK_INTRODUCED" rationale="Parallel framework responsibilities can produce duplicated routing or synchronization problems when ownership is unclear." affectedSourceFeatures="_f0041" affectedTargetFeatures="_f0113"/>
+  </mappings>
+  <mappings xmi:id="_map0008" name="Routing, location, and transition of navigation ownership">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0058" name="AngularJS $location to Angular Location" sourceFeature="_f0040" relation="Transfer location/navigation responsibility toward Angular's Location service." targetFeature="_f0112">
+      <complexity xmi:id="_ad0034" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Bridge" xmi:id="_c0059" name="Unified Angular location bridge" bridgeFeatures="_f0097 _f0112" scope="RUNTIME" rationale="LocationUpgradeModule provides a unified location service for the upgrade period; the registered sources do not explicitly require final removal of this Bridge." cleanupRequired="false">
+      <conditions xmi:id="_cond0011" polarity="OPTIONAL" expression="Configuration may preserve hash-style URLs with useHash/hashPrefix when required." subjectFeatures="_f0040"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0060" name="Lazy-path legacy-route matcher to AngularJS host" sourceFeature="_f0041" relation="In the official lazy AngularJS path, Angular Router owns routing while a custom matcher sends AngularJS-specific URL regions to the legacy host." targetFeature="_f0113 _f0099">
+      <complexity xmi:id="_ad0035" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+      <conditions xmi:id="_cond0012" polarity="OPTIONAL" expression="During staged migration, only the routes still owned by AngularJS should be matched to the legacy host." subjectFeatures="_f0041"/>
+      <conditions xmi:id="_cond0025" polarity="REQUIRED" expression="Use an Angular Router custom matcher or equivalent route partition to send AngularJS-specific URLs to the legacy host." subjectFeatures="_f0041"/>
+      <conditions xmi:id="_cond0026" polarity="ABSENT" expression="The legacy AngularJS router must not render/claim routes that have moved to Angular; an empty fallback is one documented technique." subjectFeatures="_f0041"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0061" name="ng-view/root legacy routing shell to Angular router-outlet root" sourceFeature="_f0044" relation="Create an Angular root component with router-outlet and let Angular Router own the final route tree." targetFeature="_f0114 _f0113">
+      <complexity xmi:id="_ad0036" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0062" name="$routeParams temporary provider bridge" sourceFeature="_f0042" relation="Expose $routeParams to Angular temporarily through an upgraded AngularJS provider while legacy routing remains." targetFeature="_f0095">
+      <complexity xmi:id="_ad0037" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0063" name="$routeParams to ActivatedRoute" sourceFeature="_f0042" relation="After Angular Router takes ownership, read route parameters from ActivatedRoute." targetFeature="_f0115">
+      <complexity xmi:id="_ad0038" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Preservation" xmi:id="_c0064" name="Legacy hash URL shape may be preserved" preservedFeatures="_f0117" kind="SYNTACTICALLY_PRESERVED" reason="Hash-based Angular routing can preserve legacy URL shape when desired.">
+      <conditions xmi:id="_cond0013" polarity="OPTIONAL" expression="Use only when preserving old hash-style URLs is desired." subjectFeatures="_f0041"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0065" name="ng-href route navigation to routerLink" sourceFeature="_f0043" relation="Use Angular routerLink for Angular-managed navigation instead of AngularJS ng-href route links." targetFeature="_f0116">
+      <complexity xmi:id="_ad0039" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0113" name="Supplementary incremental nested-route migration" sourceFeature="_f0041" relation="Move legacy nested-route responsibility to Angular Router incrementally according to the supplementary practitioner strategy." targetFeature="_f0113">
+      <complexity xmi:id="_ad0078" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+      <strategy xmi:id="_st0007">
+        <steps xmi:id="_step0028" description="Migrate nested legacy routes incrementally as route ownership moves to Angular Router." order="1" type="M"/>
+      </strategy>
+    </correspondences>
+  </mappings>
+  <mappings xmi:id="_map0009" name="Component, template, binding, and filter migration semantics">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0066" name="Controller/template view to Angular component" sourceFeature="_f0012" relation="Associate view logic and template through an Angular component." targetFeature="_f0083">
+      <complexity xmi:id="_ad0040" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0067" name="Controller function to component class" sourceFeature="_f0012" relation="Move controller logic into a TypeScript Angular component class." targetFeature="_f0083">
+      <complexity xmi:id="_ad0041" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0068" name="AngularJS dependency injection to Angular typed DI" sourceFeature="_f0031" relation="Use typed Angular dependency injection for migrated components/services." targetFeature="_f0102">
+      <complexity xmi:id="_ad0042" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0069" name="$ctrl-prefixed expressions to component-context expressions" sourceFeature="_f0046" relation="Remove the AngularJS controller-alias prefix in Angular component templates." targetFeature="_f0083">
+      <complexity xmi:id="_ad0043" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0070" name="ng-src to [src]" sourceFeature="_f0047" relation="Use property binding for image/resource src." targetFeature="_f0119">
+      <complexity xmi:id="_ad0044" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0071" name="ng-class to [ngClass]/class binding" sourceFeature="_f0048" relation="Use explicit Angular class/property binding." targetFeature="_f0120">
+      <complexity xmi:id="_ad0045" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0072" name="ng-repeat to *ngFor" sourceFeature="_f0049" relation="Use the v17 Angular iteration syntax." targetFeature="_f0121">
+      <complexity xmi:id="_ad0046" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0073" name="ng-click to (click)" sourceFeature="_f0050" relation="Use Angular event binding." targetFeature="_f0122">
+      <complexity xmi:id="_ad0047" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0074" name="ng-model to [(ngModel)]" sourceFeature="_f0051" relation="Use Angular two-way form binding where two-way synchronization is needed." targetFeature="_f0123">
+      <complexity xmi:id="_ad0048" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+      <conditions xmi:id="_cond0014" polarity="OPTIONAL" expression="Applies when two-way form binding is still required; one-way data flow may be preferable elsewhere." subjectFeatures="_f0051"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0075" name="ng-if to *ngIf" sourceFeature="_f0052" relation="Use Angular structural conditional rendering." targetFeature="_f0124">
+      <complexity xmi:id="_ad0049" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0076" name="ng-show/ng-hide to [hidden]" sourceFeature="_f0053" relation="Bind to the standard hidden property." targetFeature="_f0125">
+      <complexity xmi:id="_ad0050" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0077" name="ng-style to [ngStyle]/style binding" sourceFeature="_f0054" relation="Use Angular style binding." targetFeature="_f0126">
+      <complexity xmi:id="_ad0051" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0078" name="ng-switch to Angular ngSwitch" sourceFeature="_f0055" relation="Use the v17 Angular switch directive syntax." targetFeature="_f0127">
+      <complexity xmi:id="_ad0052" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0079" name="Custom AngularJS filter to Angular Pipe" sourceFeature="_f0062" relation="Implement the custom transformation as an Angular pipe." targetFeature="_f0129">
+      <complexity xmi:id="_ad0053" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0080" name="limitTo to slice pipe" sourceFeature="_f0059" relation="Use Angular slice semantics; parameter order differs." targetFeature="_f0131">
+      <complexity xmi:id="_ad0054" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Preservation" xmi:id="_c0081" name="Interpolation syntax/intent preserved" preservedFeatures="_f0056 _f0128" kind="SEMANTICALLY_PRESERVED" reason="Interpolation remains a one-way template binding, though Angular component context removes the controller alias."/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0082" name="AngularJS filters to Angular pipes" sourceFeature="_f0057" relation="Migrate filters to Angular pipes where an equivalent pipe exists." targetFeature="_f0129">
+      <complexity xmi:id="_ad0055" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+      <conditions xmi:id="_cond0015" polarity="OPTIONAL" expression="Only when a corresponding Angular pipe or appropriate custom pipe exists." subjectFeatures="_f0057"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0083" name="Common built-in filters to Angular built-in pipes" sourceFeature="_f0058" relation="Map common formatting filters to their Angular pipe counterparts; parameter details may differ." targetFeature="_f0130">
+      <complexity xmi:id="_ad0056" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0084" name="AngularJS filter filter has no built-in pipe" sourceFeature="_f0060" relation="Move filtering to component logic or create a custom pipe when justified.">
+      <complexity xmi:id="_ad0057" xsi:type="smdsl_updated_updated_prefix:NoDirectMapping" difficulty="COMPLEX" kind="MANUAL" rationale="Angular intentionally has no comparable built-in collection filter pipe." operators="_op0001" possibleApproximation="_f0132"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0085" name="AngularJS orderBy has no built-in pipe" sourceFeature="_f0061" relation="Move sorting to component logic or create a custom pipe when justified.">
+      <complexity xmi:id="_ad0058" xsi:type="smdsl_updated_updated_prefix:NoDirectMapping" difficulty="COMPLEX" kind="MANUAL" rationale="Angular intentionally has no comparable built-in orderBy pipe." operators="_op0001" possibleApproximation="_f0133"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0086" name="Undefined-property template access becomes explicit" kind="BEHAVIOR_CHANGE" rationale="PhoneCat adds an *ngIf guard because Angular template expressions do not silently tolerate the same undefined property access pattern." affectedSourceFeatures="_f0012" affectedTargetFeatures="_f0124"/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0087" name="IIFE wrapper removal under ES modules" sourceFeature="_f0063" relation="Remove IIFE namespace wrappers once ES module boundaries provide namespace isolation.">
+      <complexity xmi:id="_ad0059" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0088" name="Global stylesheet to Angular global or component styles" sourceFeature="_f0064" relation="Retain global styles or move styles into component styleUrls according to scope." targetFeature="_f0134">
+      <complexity xmi:id="_ad0060" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+      <conditions xmi:id="_cond0016" polarity="OPTIONAL" expression="Target choice depends on whether the styles are global or component-specific." subjectFeatures="_f0064"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0089" name="$scope-based communication to input/output boundaries" sourceFeature="_f0013" relation="Refactor appropriate parent/child data flow toward explicit Angular component inputs/outputs." targetFeature="_f0084">
+      <complexity xmi:id="_ad0061" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+      <conditions xmi:id="_cond0017" polarity="OPTIONAL" expression="Not every $scope use is a component boundary; target depends on source semantics." subjectFeatures="_f0013"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0090" name="$onInit to ngOnInit" sourceFeature="_f0023" relation="Use the corresponding Angular initialization lifecycle hook." targetFeature="_f0085">
+      <complexity xmi:id="_ad0062" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0091" name="$onChanges to ngOnChanges" sourceFeature="_f0023" relation="Use the corresponding Angular change lifecycle hook." targetFeature="_f0085">
+      <complexity xmi:id="_ad0063" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0092" name="$onDestroy to ngOnDestroy" sourceFeature="_f0023" relation="Use the corresponding Angular destruction lifecycle hook." targetFeature="_f0085">
+      <complexity xmi:id="_ad0064" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+  </mappings>
+  <mappings xmi:id="_map0010" name="Testing, compilation, and migration verification">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0093" name="AngularJS Protractor config to hybrid config" sourceFeature="_f0066" relation="Configure the historical PhoneCat E2E harness for a hybrid AngularJS/Angular application." targetFeature="_f0139">
+      <complexity xmi:id="_ad0065" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+      <conditions xmi:id="_cond0018" polarity="REQUIRED" expression="Historical v17/PhoneCat test configuration; not a general modern-tool requirement." subjectFeatures="_f0066"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0094" name="by.repeater to CSS selector" sourceFeature="_f0067" relation="Replace AngularJS-specific E2E locator with a framework-neutral CSS selector." targetFeature="_f0136">
+      <complexity xmi:id="_ad0066" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0095" name="by.model to CSS selector" sourceFeature="_f0068" relation="Replace AngularJS-specific E2E locator with a framework-neutral CSS selector." targetFeature="_f0136">
+      <complexity xmi:id="_ad0067" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0096" name="by.binding to CSS selector" sourceFeature="_f0069" relation="Replace AngularJS-specific E2E locator with a framework-neutral CSS selector." targetFeature="_f0136">
+      <complexity xmi:id="_ad0068" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0097" name="$httpBackend/ngResource unit test to Angular HTTP testing" sourceFeature="_f0070" relation="Rewrite service tests with Angular's HTTP testing APIs." targetFeature="_f0137">
+      <complexity xmi:id="_ad0069" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Preservation" xmi:id="_c0098" name="AOT hybrid build retains legacy AngularJS resources" preservedFeatures="_f0001 _f0138" kind="TEMPORARILY_RETAINED" reason="AOT compilation is compatible with the hybrid app while legacy AngularJS resources remain bundled."/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0099" name="Cross-boundary migration requires validation" kind="VALIDATION_REQUIRED" rationale="Staged migration should verify routing, service, component and data-binding behavior rather than assuming syntactic conversion is behavior-preserving." affectedSourceFeatures="_f0001" affectedTargetFeatures="_f0071"/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0114" name="Unit-test $routeParams dependency to ActivatedRoute mock" sourceFeature="_f0042" relation="When switching to Angular Router, replace AngularJS $routeParams test dependencies with a mocked Angular ActivatedRoute in component unit tests." targetFeature="_f0115">
+      <complexity xmi:id="_ad0079" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+  </mappings>
+  <mappings xmi:id="_map0011" name="Final cutover and AngularJS decommissioning">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0100" name="Hybrid UpgradeModule bootstrap to pure Angular bootstrap" sourceFeature="_f0001" relation="Switch the application bootstrap to ordinary Angular bootstrap after the last AngularJS dependency is removed." targetFeature="_f0072">
+      <complexity xmi:id="_ad0070" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+      <strategy xmi:id="_st0004">
+        <steps xmi:id="_step0013" description="Switch from UpgradeModule hybrid bootstrap to the Angular root bootstrap." order="1" type="M"/>
+        <steps xmi:id="_step0014" description="Remove UpgradeModule, upgraded AngularJS providers, downgradeInjectable and downgradeComponent registrations." order="2" type="M"/>
+        <steps xmi:id="_step0015" description="Remove obsolete AngularJS module/configuration files and external AngularJS typings." order="3" type="M"/>
+        <steps xmi:id="_step0016" description="Uninstall @angular/upgrade and remaining AngularJS dependencies when no longer needed." order="4" type="M"/>
+        <steps xmi:id="_step0017" description="Remove AngularJS/jQuery script references and verify the pure Angular application." order="5" type="M"/>
+      </strategy>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0101" name="Pure-Angular ownership at migration end" kind="CONFIGURATION_SEMANTICS_CHANGED" rationale="The final application no longer depends on a hybrid root, legacy AngularJS modules or cross-framework adapters." affectedSourceFeatures="_f0001" affectedTargetFeatures="_f0072"/>
+  </mappings>
+  <mappings xmi:id="_map0012" name="Alternative modernization paths and current-version considerations">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0102" name="AngularJS feature to Angular Element/custom element" sourceFeature="_f0029" relation="Use Angular Elements as a supplementary targeted migration path rather than ngUpgrade for selected features." targetFeature="_f0142 _f0141">
+      <complexity xmi:id="_ad0071" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+      <conditions xmi:id="_cond0019" polarity="OPTIONAL" expression="Supplementary alternative; suitability depends on project architecture and team constraints." subjectFeatures="_f0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Preservation" xmi:id="_c0103" name="Decoupled parallel AngularJS/Angular runtime under Angular Elements strategy" preservedFeatures="_f0001 _f0141" kind="TEMPORARILY_RETAINED" reason="Industrial alternative keeps both frameworks on the page without ngUpgrade lifecycle coupling while features/routes move."/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0104" name="Capital One Angular Elements phased migration" sourceFeature="_f0029" relation="Convert selected features to custom elements, consolidate a page, then convert the page to an Angular route." targetFeature="_f0142 _f0113">
+      <complexity xmi:id="_ad0072" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+      <strategy xmi:id="_st0005">
+        <steps xmi:id="_step0018" description="Select a simple AngularJS feature for migration." order="1" type="M"/>
+        <steps xmi:id="_step0019" description="Convert a page's features to Angular Elements/custom elements." order="2" type="M"/>
+        <steps xmi:id="_step0020" description="Convert the resulting page to an Angular route and remove the legacy route rendering for it." order="3" type="M"/>
+      </strategy>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0105" name="ngUpgrade coordination/performance concern in Capital One context" kind="RISK_INTRODUCED" rationale="The industrial case rejected ngUpgrade because shared injector/lifecycle coupling conflicted with its multi-team platform constraints." affectedSourceFeatures="_f0001" affectedTargetFeatures="_f0092"/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0106" name="AngularJS application to greenfield Angular rewrite" sourceFeature="_f0001" relation="Replace the application with a new Angular implementation rather than keeping a long-lived hybrid." targetFeature="_f0143">
+      <complexity xmi:id="_ad0073" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+      <conditions xmi:id="_cond0020" polarity="OPTIONAL" expression="Alternative strategy when codebase condition, redesign scope and delivery constraints favor replacement." subjectFeatures="_f0001"/>
+    </correspondences>
+  </mappings>
+  <preMigrationRequirements xmi:id="_pmr0001" mandatory="false" note="Inventory AngularJS modules, controllers, directives, templates, filters, services, dependencies and critical flows before choosing a migration strategy." kind="CONFIGURATION_REVIEW" affectedFeatures="_f0001"/>
+  <preMigrationRequirements xmi:id="_pmr0002" mandatory="false" note="Refactor toward Angular-compatible AngularJS component directives and feature-oriented structure before incremental upgrade where practical." kind="CONFIGURATION_REVIEW" affectedFeatures="_f0015 _f0001"/>
+  <preMigrationRequirements xmi:id="_pmr0003" mandatory="true" note="For the UpgradeModule hybrid path, replace ng-app auto-bootstrap with manual/UpgradeModule-controlled bootstrap." kind="CONFIGURATION_REVIEW" affectedFeatures="_f0004"/>
+  <preMigrationRequirements xmi:id="_pmr0004" mandatory="true" note="For the UpgradeModule hybrid path, install @angular/upgrade and configure the Angular module/build needed to bootstrap both frameworks." kind="DEPENDENCY_UPDATE" affectedFeatures="_f0090 _f0091"/>
+  <preMigrationRequirements xmi:id="_pmr0005" mandatory="false" note="Establish regression/integration tests and performance baselines around business-critical behavior before or during staged migration." kind="TEST_BASELINE" affectedFeatures="_f0001"/>
+  <preMigrationRequirements xmi:id="_pmr0006" mandatory="false" note="Adopt modular source organization, a module loader/build system and TypeScript progressively to reduce incremental-migration friction." kind="OTHER" affectedFeatures="_f0076 _f0078"/>
+  <preMigrationRequirements xmi:id="_pmr0007" mandatory="false" note="Apply one-item-per-file, folders-by-feature and modular organization so units can be migrated independently." kind="CONFIGURATION_REVIEW" affectedFeatures="_f0001"/>
+  <preMigrationRequirements xmi:id="_pmr0008" mandatory="false" note="Remove dead directives, filters, routes and duplicate code where practical before migration." kind="DEPRECATION_CLEANUP" affectedFeatures="_f0001"/>
+</smdsl_updated_updated_prefix:Migration>
