@@ -1,0 +1,44 @@
+Android Support Library 28.0.0 -> AndroidX 1.0.0
+Researcher artifact validation (v2_post_claude_round1_corrections)
+====================================================
+
+Case boundary
+- Source: Support Library 28.0.0
+- Target: AndroidX 1.0.0
+- Source Register: 71 ESLs
+- MKIs: 107
+- Concerns: 12
+- Queries: 16 (8 Core + 8 Extended)
+- Modeling Decisions: 33
+
+Model inventory
+- IDs: 226
+- Features: 93
+- Mappings: 12
+- Transformations: 41
+- Bridges: 1
+- Preservations: 4
+- SemanticEffects: 11
+- FullAutomation: 2
+- OperatorHelp: 39
+- NoDirectMapping: 0
+- Conditions: 5
+- PMRs: 3
+- Strategies: 1
+- Steps: 8
+- Operators: 3
+- OperatorHelp MANUAL/MIX: 6/33
+
+Evaluation profile
+- RA F/P/T/U: 81/26/0/0
+- SE 2/1/0: 260/28/5 (total 293)
+- SE-0 by facet: {'EFFECT': 2, 'COND': 3}
+- CCR: 2/12 (16.7%)
+- Median Source Dispersion: 6.0
+- Max Source Dispersion: 18
+- Core AQ D/P/N: 2/6/0
+- Core QSB: [0, 14, 2, 13, 4, 16, 28, 17]
+- Extended AQ D/P/N: 1/7/0
+- Extended QSB: [22, 12, 12, 18, 9, 14, 14, 17]
+- MD/MDD: 33/0.308
+
