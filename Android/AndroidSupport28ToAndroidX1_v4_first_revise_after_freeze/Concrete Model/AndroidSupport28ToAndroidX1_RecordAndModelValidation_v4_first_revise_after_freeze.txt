@@ -1,0 +1,44 @@
+Android Support Library 28.0.0 -> AndroidX 1.0.0
+Researcher artifact validation (v4_first_revise_after_freeze)
+=============================================================
+
+Case boundary
+- Source: Support Library 28.0.0
+- Target: AndroidX 1.0.0
+- Source Register: 71 ESLs
+- MKIs: 106
+- Concerns: 12
+- Queries: 16 (8 Core + 8 Extended)
+- Modeling Decisions: 33
+
+Concrete model
+- IDs: 330
+- Features: 147
+- Mappings: 12
+- Transformations: 65
+- Bridges: 1
+- Preservations: 4
+- SemanticEffects: 11
+- FullAutomation: 2
+- OperatorHelp: 63
+- OperatorHelp MANUAL/MIX: 6/57
+- NoDirectMapping: 0
+- Conditions: 5
+- PMRs: 5
+- Strategies: 1
+- Steps: 8
+- Operators: 3
+
+Evaluation profile
+- RA F/P/T/U: 80/26/0/0
+- SE 2/1/0: 257/30/5 (total 292)
+- SE-0 by facet: {'EFFECT': 2, 'COND': 3}
+- CCR: 2/12 (16.7%)
+- Median Source Dispersion: 6.0
+- Max Source Dispersion: 18
+- Core AQ D/P/N: 2/6/0
+- Core QSB: [0, 14, 4, 13, 4, 16, 28, 17]
+- Core QSB median: 13.5
+- Extended AQ D/P/N: 1/7/0
+- Extended QSB: [22, 12, 8, 18, 9, 14, 14, 17]
+- MD/MDD: 33/0.311

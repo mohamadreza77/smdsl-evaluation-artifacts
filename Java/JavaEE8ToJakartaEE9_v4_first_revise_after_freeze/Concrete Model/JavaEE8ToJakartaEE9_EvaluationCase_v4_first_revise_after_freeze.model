@@ -1,0 +1,367 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<smdsl_updated_updated_prefix:Migration xmlns:smdsl_updated_updated_prefix="smdsl_updated_updated_uri" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmi:version="2.0" xmi:id="_m0001" name="Java EE 8-to-Jakarta EE 9 Evaluation Case">
+  <source xmi:id="_p0001" name="Java EE 8">
+    <features xmi:id="_f0001" name="Java EE 8 application baseline">
+      <nestedFeatures xmi:id="_f0002" name="Portable Java EE 8 application"/>
+      <nestedFeatures xmi:id="_f0003" name="Java EE 8 application artifact (class/JAR/WAR/EAR/resources)"/>
+      <nestedFeatures xmi:id="_f0004" name="Java EE 8 application behavior using equivalent platform APIs"/>
+    </features>
+    <features xmi:id="_f0005" name="Java EE 8 Jakarta-owned API namespaces">
+      <nestedFeatures xmi:id="_f0006" name="javax.servlet API"/>
+      <nestedFeatures xmi:id="_f0007" name="javax.servlet.jsp / JSP API"/>
+      <nestedFeatures xmi:id="_f0008" name="javax.el API"/>
+      <nestedFeatures xmi:id="_f0009" name="javax.websocket API"/>
+      <nestedFeatures xmi:id="_f0010" name="javax.security.auth.message API"/>
+      <nestedFeatures xmi:id="_f0011" name="javax.ejb API"/>
+      <nestedFeatures xmi:id="_f0012" name="javax.persistence API"/>
+      <nestedFeatures xmi:id="_f0013" name="javax.validation API"/>
+      <nestedFeatures xmi:id="_f0014" name="javax.enterprise / CDI APIs"/>
+      <nestedFeatures xmi:id="_f0015" name="javax.inject API"/>
+      <nestedFeatures xmi:id="_f0016" name="javax.transaction Jakarta Transactions APIs"/>
+      <nestedFeatures xmi:id="_f0017" name="javax.jms API"/>
+      <nestedFeatures xmi:id="_f0018" name="javax.ws.rs API"/>
+      <nestedFeatures xmi:id="_f0019" name="javax.annotation Jakarta Annotations APIs"/>
+      <nestedFeatures xmi:id="_f0020" name="javax.faces API"/>
+      <nestedFeatures xmi:id="_f0021" name="javax.activation API"/>
+      <nestedFeatures xmi:id="_f0022" name="javax.mail API"/>
+      <nestedFeatures xmi:id="_f0023" name="javax.json JSON-P API"/>
+      <nestedFeatures xmi:id="_f0024" name="javax.json.bind JSON-B API"/>
+      <nestedFeatures xmi:id="_f0025" name="javax.security.enterprise API"/>
+    <nestedFeatures xmi:id="_f0111" name="javax.resource / Java EE Connectors API"/><nestedFeatures xmi:id="_f0113" name="javax.enterprise.concurrent / Java EE Concurrency API"/><nestedFeatures xmi:id="_f0115" name="javax.batch / Java EE Batch API"/><nestedFeatures xmi:id="_f0117" name="javax.security.jacc / Java EE Authorization API"/><nestedFeatures xmi:id="_f0119" name="javax.interceptor / Java EE Interceptors API"/><nestedFeatures xmi:id="_f0121" name="javax.servlet.jsp.jstl / JSTL API"/></features>
+    <features xmi:id="_f0026" name="Java SE/non-Jakarta javax namespaces (for example javax.naming, javax.sql, javax.xml.parsers)"/>
+    <features xmi:id="_f0027" name="Java EE 8 configuration and metadata">
+      <nestedFeatures xmi:id="_f0028" name="javax-prefixed Jakarta EE property names"/>
+      <nestedFeatures xmi:id="_f0029" name="javax-prefixed Persistence property names"/>
+      <nestedFeatures xmi:id="_f0030" name="Java EE 8 deployment descriptors / JCP or Sun schema namespaces"/>
+      <nestedFeatures xmi:id="_f0031" name="Bean Validation META-INF/validation.xml namespace"/>
+      <nestedFeatures xmi:id="_f0032" name="Bean Validation constraint-mapping namespace"/>
+      <nestedFeatures xmi:id="_f0033" name="CDI beans.xml schema namespace"/>
+      <nestedFeatures xmi:id="_f0034" name="JAX-RS RuntimeDelegate service-provider identifier"/>
+      <nestedFeatures xmi:id="_f0035" name="JAX-RS RuntimeDelegate property key"/>
+      <nestedFeatures xmi:id="_f0036" name="Existing Java EE Automatic-Module-Name/module-info name"/>
+    <nestedFeatures xmi:id="_f0129" name="Java Persistence persistence.xml JCP namespace (http://xmlns.jcp.org/xml/ns/persistence)"/><nestedFeatures xmi:id="_f0131" name="Java Persistence orm.xml JCP namespace (http://xmlns.jcp.org/xml/ns/persistence/orm)"/><nestedFeatures xmi:id="_f0133" name="Pre-Java EE 8 deployment descriptor schemas"/></features>
+    <features xmi:id="_f0037" name="Java EE 8 dependencies and packaging">
+      <nestedFeatures xmi:id="_f0038" name="Java EE API dependencies"/>
+      <nestedFeatures xmi:id="_f0039" name="Third-party libraries depending on Java EE APIs"/>
+      <nestedFeatures xmi:id="_f0040" name="Mixed javax/jakarta dependency set"/>
+      <nestedFeatures xmi:id="_f0041" name="Cryptographically signed JARs"/>
+    </features>
+    <features xmi:id="_f0042" name="Removed and legacy Java EE technologies">
+      <nestedFeatures xmi:id="_f0043" name="JAXR / XML Registries"/>
+      <nestedFeatures xmi:id="_f0044" name="JAX-RPC / XML RPC"/>
+      <nestedFeatures xmi:id="_f0045" name="Java EE Deployment"/>
+      <nestedFeatures xmi:id="_f0046" name="Java EE Management"/>
+      <nestedFeatures xmi:id="_f0047" name="EJB distributed interoperability"/>
+      <nestedFeatures xmi:id="_f0048" name="EJB methods relying on java.security.Identity"/>
+      <nestedFeatures xmi:id="_f0049" name="EJB methods relying on JAX-RPC"/>
+      <nestedFeatures xmi:id="_f0050" name="EJBContext.getEnvironment()"/>
+      <nestedFeatures xmi:id="_f0051" name="EJB 2.x API group"/>
+      <nestedFeatures xmi:id="_f0052" name="CMP/BMP entity beans"/>
+      <nestedFeatures xmi:id="_f0053" name="EJB QL"/>
+    </features>
+    <features xmi:id="_f0054" name="JAX-RPC clients and services"/>
+    <features xmi:id="_f0055" name="IBM ApplinX Java EE web application (supplementary vendor case)"/>
+  <features xmi:id="_f0123" name="Java EE 8 XML/SOAP web-services technologies"><nestedFeatures xmi:id="_f0124" name="Java Architecture for XML Binding (javax.xml.bind)"/><nestedFeatures xmi:id="_f0125" name="Java API for XML Web Services (javax.xml.ws)"/><nestedFeatures xmi:id="_f0126" name="Web Services Metadata (javax.jws)"/><nestedFeatures xmi:id="_f0127" name="SOAP with Attachments API (javax.xml.soap)"/><nestedFeatures xmi:id="_f0128" name="Java EE Enterprise Web Services deployment/integration capability"/></features></source>
+  <target xmi:id="_p0002" name="Jakarta EE 9">
+    <features xmi:id="_f0056" name="Jakarta EE 9 application baseline">
+      <nestedFeatures xmi:id="_f0057" name="Migrated Jakarta EE 9 application"/>
+      <nestedFeatures xmi:id="_f0058" name="Runtime providing required Jakarta EE 9 capabilities"/>
+      <nestedFeatures xmi:id="_f0059" name="Behavior of equivalent Jakarta EE 9 APIs"/>
+    </features>
+    <features xmi:id="_f0060" name="Jakarta EE 9 API namespaces">
+      <nestedFeatures xmi:id="_f0061" name="jakarta.servlet API"/>
+      <nestedFeatures xmi:id="_f0062" name="jakarta.servlet.jsp / Jakarta Server Pages API"/>
+      <nestedFeatures xmi:id="_f0063" name="jakarta.el API"/>
+      <nestedFeatures xmi:id="_f0064" name="jakarta.websocket API"/>
+      <nestedFeatures xmi:id="_f0065" name="jakarta.security.auth.message API"/>
+      <nestedFeatures xmi:id="_f0066" name="jakarta.ejb API"/>
+      <nestedFeatures xmi:id="_f0067" name="jakarta.persistence API"/>
+      <nestedFeatures xmi:id="_f0068" name="jakarta.validation API"/>
+      <nestedFeatures xmi:id="_f0069" name="jakarta.enterprise / CDI APIs"/>
+      <nestedFeatures xmi:id="_f0070" name="jakarta.inject API"/>
+      <nestedFeatures xmi:id="_f0071" name="jakarta.transaction Jakarta Transactions APIs"/>
+      <nestedFeatures xmi:id="_f0072" name="jakarta.jms API"/>
+      <nestedFeatures xmi:id="_f0073" name="jakarta.ws.rs API"/>
+      <nestedFeatures xmi:id="_f0074" name="jakarta.annotation Jakarta Annotations APIs"/>
+      <nestedFeatures xmi:id="_f0075" name="jakarta.faces API"/>
+      <nestedFeatures xmi:id="_f0076" name="jakarta.activation API"/>
+      <nestedFeatures xmi:id="_f0077" name="jakarta.mail API"/>
+      <nestedFeatures xmi:id="_f0078" name="jakarta.json JSON-P API"/>
+      <nestedFeatures xmi:id="_f0079" name="jakarta.json.bind JSON-B API"/>
+      <nestedFeatures xmi:id="_f0080" name="jakarta.security.enterprise API"/>
+    <nestedFeatures xmi:id="_f0112" name="jakarta.resource / Jakarta Connectors API"/><nestedFeatures xmi:id="_f0114" name="jakarta.enterprise.concurrent / Jakarta Concurrency API"/><nestedFeatures xmi:id="_f0116" name="jakarta.batch / Jakarta Batch API"/><nestedFeatures xmi:id="_f0118" name="jakarta.security.jacc / Jakarta Authorization API"/><nestedFeatures xmi:id="_f0120" name="jakarta.interceptor / Jakarta Interceptors API"/><nestedFeatures xmi:id="_f0122" name="jakarta.servlet.jsp.jstl / Jakarta Standard Tag Library API"/></features>
+    <features xmi:id="_f0081" name="Unchanged Java SE/non-Jakarta javax namespaces"/>
+    <features xmi:id="_f0082" name="Jakarta EE 9 configuration and metadata">
+      <nestedFeatures xmi:id="_f0083" name="jakarta-prefixed Jakarta EE property names"/>
+      <nestedFeatures xmi:id="_f0084" name="jakarta-prefixed Persistence property names"/>
+      <nestedFeatures xmi:id="_f0085" name="Jakarta EE 9 deployment descriptor schema namespace"/>
+      <nestedFeatures xmi:id="_f0086" name="Jakarta EE 9 runtime support for Java EE 8 deployment descriptor schemas"/>
+      <nestedFeatures xmi:id="_f0087" name="Bean Validation 3.0 validation.xml namespace"/>
+      <nestedFeatures xmi:id="_f0088" name="Bean Validation 3.0 constraint-mapping namespace"/>
+      <nestedFeatures xmi:id="_f0089" name="CDI 3.0 beans.xml schema namespace"/>
+      <nestedFeatures xmi:id="_f0090" name="META-INF/services/jakarta.ws.rs.ext.RuntimeDelegate"/>
+      <nestedFeatures xmi:id="_f0091" name="jakarta.ws.rs.ext.RuntimeDelegate property key"/>
+      <nestedFeatures xmi:id="_f0092" name="Existing module metadata using jakarta prefix"/>
+    <nestedFeatures xmi:id="_f0130" name="Jakarta Persistence persistence.xml namespace (https://jakarta.ee/xml/ns/persistence)"/><nestedFeatures xmi:id="_f0132" name="Jakarta Persistence orm.xml namespace (https://jakarta.ee/xml/ns/persistence/orm)"/><nestedFeatures xmi:id="_f0134" name="Optional Jakarta EE 9 support for pre-Java EE 8 deployment descriptor schemas"/></features>
+    <features xmi:id="_f0093" name="Jakarta EE 9 dependencies and packaging">
+      <nestedFeatures xmi:id="_f0094" name="Jakarta EE API dependencies"/>
+      <nestedFeatures xmi:id="_f0095" name="Jakarta-compatible third-party libraries"/>
+      <nestedFeatures xmi:id="_f0096" name="Transformed Jakarta-compatible library/application artifact"/>
+      <nestedFeatures xmi:id="_f0097" name="Source-migrated Jakarta EE application"/>
+    </features>
+    <features xmi:id="_f0098" name="Jakarta Persistence"/>
+    <features xmi:id="_f0101" name="Optional Jakarta EE 9 technology support">
+      <nestedFeatures xmi:id="_f0102" name="Optional EJB 2.x API support"/>
+      <nestedFeatures xmi:id="_f0103" name="Optional EJB entity-bean/EJB QL support"/>
+      <nestedFeatures xmi:id="_f0104" name="Optional Jakarta XML Binding support"/>
+      <nestedFeatures xmi:id="_f0105" name="Optional Jakarta XML Web Services support"/>
+      <nestedFeatures xmi:id="_f0106" name="Optional Jakarta Web Services Metadata support"/>
+      <nestedFeatures xmi:id="_f0107" name="Optional Jakarta SOAP with Attachments support"/>
+      <nestedFeatures xmi:id="_f0108" name="Optional Jakarta Enterprise Web Services support"/>
+    </features>
+    <features xmi:id="_f0109" name="Tomcat deployment-time Java EE-to-Jakarta conversion facility"/>
+    <features xmi:id="_f0110" name="Validated IBM ApplinX Jakarta EE web application (supplementary vendor case)"/>
+  </target>
+  <operators xmi:id="_op0001" name="Migration engineer"/>
+  <mappings xmi:id="_map0001" name="Platform Baseline and Compatibility">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0001" name="Java EE 8 application -&gt; Jakarta EE 9 application" sourceFeature="_f0002" relation="Migrate the application to the Jakarta EE 9 platform contract." targetFeature="_f0057">
+      <complexity xmi:id="_ad0001" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+      <conditions xmi:id="_cond0001" polarity="REQUIRED" expression="Target a runtime/container that implements the Jakarta EE 9 capabilities required by the application; full platform certification is one possible portability path." subjectFeatures="_f0058"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Preservation" xmi:id="_c0002" name="Equivalent API behavior preservation" preservedFeatures="_f0004 _f0059" kind="SEMANTICALLY_PRESERVED" reason="Jakarta EE 9 states behavior compatibility for corresponding jakarta APIs with identical signatures and behavior."/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0003" name="Source compatibility break" kind="RISK_INTRODUCED" rationale="The namespace transition makes Jakarta EE 9 source-code incompatible with previous releases." affectedSourceFeatures="_f0002" affectedTargetFeatures="_f0057"/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0004" name="Binary compatibility break" kind="RISK_INTRODUCED" rationale="The namespace transition makes Jakarta EE 9 binary incompatible with previous releases." affectedSourceFeatures="_f0003" affectedTargetFeatures="_f0057"/>
+  </mappings>
+  <preMigrationRequirements xmi:id="_pmr0001" mandatory="true" note="Select a target runtime/container that implements the Jakarta EE 9 capabilities required by the application. A certified Jakarta EE 9 product is one portability path; runtime-specific targets such as Tomcat 10 may implement only the required subset." kind="RUNTIME_BASELINE" affectedFeatures="_f0058"/>
+  <mappings xmi:id="_map0002" name="Enterprise API Namespace Migration">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0005" name="javax.servlet API -&gt; Jakarta namespace" sourceFeature="_f0006" relation="Replace the Jakarta-owned Java EE package namespace with the corresponding jakarta package namespace." targetFeature="_f0061">
+      <complexity xmi:id="_ad0002" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0006" name="javax.servlet.jsp / JSP API -&gt; Jakarta namespace" sourceFeature="_f0007" relation="Replace the Jakarta-owned Java EE package namespace with the corresponding jakarta package namespace." targetFeature="_f0062">
+      <complexity xmi:id="_ad0003" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0007" name="javax.el API -&gt; Jakarta namespace" sourceFeature="_f0008" relation="Replace the Jakarta-owned Java EE package namespace with the corresponding jakarta package namespace." targetFeature="_f0063">
+      <complexity xmi:id="_ad0004" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0008" name="javax.websocket API -&gt; Jakarta namespace" sourceFeature="_f0009" relation="Replace the Jakarta-owned Java EE package namespace with the corresponding jakarta package namespace." targetFeature="_f0064">
+      <complexity xmi:id="_ad0005" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0009" name="javax.security.auth.message API -&gt; Jakarta namespace" sourceFeature="_f0010" relation="Replace the Jakarta-owned Java EE package namespace with the corresponding jakarta package namespace." targetFeature="_f0065">
+      <complexity xmi:id="_ad0006" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0010" name="javax.ejb API -&gt; Jakarta namespace" sourceFeature="_f0011" relation="Replace the Jakarta-owned Java EE package namespace with the corresponding jakarta package namespace." targetFeature="_f0066">
+      <complexity xmi:id="_ad0007" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0011" name="javax.persistence API -&gt; Jakarta namespace" sourceFeature="_f0012" relation="Replace the Jakarta-owned Java EE package namespace with the corresponding jakarta package namespace." targetFeature="_f0067">
+      <complexity xmi:id="_ad0008" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0012" name="javax.validation API -&gt; Jakarta namespace" sourceFeature="_f0013" relation="Replace the Jakarta-owned Java EE package namespace with the corresponding jakarta package namespace." targetFeature="_f0068">
+      <complexity xmi:id="_ad0009" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0013" name="javax.enterprise / CDI APIs -&gt; Jakarta namespace" sourceFeature="_f0014" relation="Replace the Jakarta-owned Java EE package namespace with the corresponding jakarta package namespace." targetFeature="_f0069">
+      <complexity xmi:id="_ad0010" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0014" name="javax.inject API -&gt; Jakarta namespace" sourceFeature="_f0015" relation="Replace the Jakarta-owned Java EE package namespace with the corresponding jakarta package namespace." targetFeature="_f0070">
+      <complexity xmi:id="_ad0011" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0015" name="javax.transaction Jakarta Transactions APIs -&gt; Jakarta namespace" sourceFeature="_f0016" relation="Replace the Jakarta-owned Java EE package namespace with the corresponding jakarta package namespace." targetFeature="_f0071">
+      <complexity xmi:id="_ad0012" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0016" name="javax.jms API -&gt; Jakarta namespace" sourceFeature="_f0017" relation="Replace the Jakarta-owned Java EE package namespace with the corresponding jakarta package namespace." targetFeature="_f0072">
+      <complexity xmi:id="_ad0013" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0017" name="javax.ws.rs API -&gt; Jakarta namespace" sourceFeature="_f0018" relation="Replace the Jakarta-owned Java EE package namespace with the corresponding jakarta package namespace." targetFeature="_f0073">
+      <complexity xmi:id="_ad0014" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0018" name="javax.annotation Jakarta Annotations APIs -&gt; Jakarta namespace" sourceFeature="_f0019" relation="Replace the Jakarta-owned Java EE package namespace with the corresponding jakarta package namespace." targetFeature="_f0074">
+      <complexity xmi:id="_ad0015" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0019" name="javax.faces API -&gt; Jakarta namespace" sourceFeature="_f0020" relation="Replace the Jakarta-owned Java EE package namespace with the corresponding jakarta package namespace." targetFeature="_f0075">
+      <complexity xmi:id="_ad0016" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0020" name="javax.activation API -&gt; Jakarta namespace" sourceFeature="_f0021" relation="Replace the Jakarta-owned Java EE package namespace with the corresponding jakarta package namespace." targetFeature="_f0076">
+      <complexity xmi:id="_ad0017" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0021" name="javax.mail API -&gt; Jakarta namespace" sourceFeature="_f0022" relation="Replace the Jakarta-owned Java EE package namespace with the corresponding jakarta package namespace." targetFeature="_f0077">
+      <complexity xmi:id="_ad0018" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0022" name="javax.json JSON-P API -&gt; Jakarta namespace" sourceFeature="_f0023" relation="Replace the Jakarta-owned Java EE package namespace with the corresponding jakarta package namespace." targetFeature="_f0078">
+      <complexity xmi:id="_ad0019" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0023" name="javax.json.bind JSON-B API -&gt; Jakarta namespace" sourceFeature="_f0024" relation="Replace the Jakarta-owned Java EE package namespace with the corresponding jakarta package namespace." targetFeature="_f0079">
+      <complexity xmi:id="_ad0020" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0024" name="javax.security.enterprise API -&gt; Jakarta namespace" sourceFeature="_f0025" relation="Replace the Jakarta-owned Java EE package namespace with the corresponding jakarta package namespace." targetFeature="_f0080">
+      <complexity xmi:id="_ad0021" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Preservation" xmi:id="_c0025" name="Non-Jakarta Java SE javax namespaces remain unchanged" preservedFeatures="_f0026 _f0081" kind="SEMANTICALLY_PRESERVED" reason="The namespace migration applies to Java EE/Jakarta APIs, not every javax package."/>
+  <correspondences xmi:id="_c0076" xsi:type="smdsl_updated_updated_prefix:Transformation" name="Java EE Connectors API -&gt; Jakarta Connectors API" sourceFeature="_f0111" relation="Move the Connectors API from javax.resource to jakarta.resource." targetFeature="_f0112"><complexity xmi:id="_ad0058" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/></correspondences><correspondences xmi:id="_c0077" xsi:type="smdsl_updated_updated_prefix:Transformation" name="Java EE Concurrency API -&gt; Jakarta Concurrency API" sourceFeature="_f0113" relation="Move the Concurrency API from javax.enterprise.concurrent to jakarta.enterprise.concurrent." targetFeature="_f0114"><complexity xmi:id="_ad0059" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/></correspondences><correspondences xmi:id="_c0078" xsi:type="smdsl_updated_updated_prefix:Transformation" name="Java EE Batch API -&gt; Jakarta Batch API" sourceFeature="_f0115" relation="Move the Batch API from javax.batch to jakarta.batch." targetFeature="_f0116"><complexity xmi:id="_ad0060" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/></correspondences><correspondences xmi:id="_c0079" xsi:type="smdsl_updated_updated_prefix:Transformation" name="Java EE Authorization API -&gt; Jakarta Authorization API" sourceFeature="_f0117" relation="Move the authorization API from javax.security.jacc to jakarta.security.jacc." targetFeature="_f0118"><complexity xmi:id="_ad0061" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/></correspondences><correspondences xmi:id="_c0080" xsi:type="smdsl_updated_updated_prefix:Transformation" name="Java EE Interceptors API -&gt; Jakarta Interceptors API" sourceFeature="_f0119" relation="Move the Interceptors API from javax.interceptor to jakarta.interceptor." targetFeature="_f0120"><complexity xmi:id="_ad0062" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/></correspondences><correspondences xmi:id="_c0081" xsi:type="smdsl_updated_updated_prefix:Transformation" name="JSTL API -&gt; Jakarta Standard Tag Library API" sourceFeature="_f0121" relation="Move the JSTL API from javax.servlet.jsp.jstl to jakarta.servlet.jsp.jstl." targetFeature="_f0122"><complexity xmi:id="_ad0063" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/></correspondences></mappings>
+  <mappings xmi:id="_map0003" name="Properties, Descriptors, Provider Metadata, and Module Names">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0026" name="javax-prefixed Jakarta EE properties -&gt; jakarta-prefixed properties" sourceFeature="_f0028" relation="Rename Jakarta EE property prefixes from javax to jakarta." targetFeature="_f0083">
+      <complexity xmi:id="_ad0022" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+      <conditions xmi:id="_cond0002" polarity="OPTIONAL" expression="An implementation may continue honoring the old javax-prefixed property name." subjectFeatures="_f0028"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Preservation" xmi:id="_c0027" name="Implementation-specific preservation of old javax property aliases" preservedFeatures="_f0028" kind="SEMANTICALLY_PRESERVED" reason="The Platform leaves recognition of old javax property names implementation-specific.">
+      <conditions xmi:id="_cond0003" polarity="OPTIONAL" expression="The selected implementation honors the legacy javax-prefixed property name." subjectFeatures="_f0028"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0028" name="Persistence javax properties -&gt; jakarta properties" sourceFeature="_f0029" relation="Replace javax in Jakarta Persistence property names with jakarta." targetFeature="_f0084">
+      <complexity xmi:id="_ad0023" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0029" name="Java EE deployment descriptor schema -&gt; Jakarta EE 9 schema" sourceFeature="_f0030" relation="Use the Jakarta EE 9 schema namespace for target-native deployment descriptors." targetFeature="_f0085">
+      <complexity xmi:id="_ad0024" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Preservation" xmi:id="_c0030" name="Java EE 8 descriptor schema compatibility" preservedFeatures="_f0030 _f0086" kind="SEMANTICALLY_PRESERVED" reason="Jakarta EE 9 products are required to accept Java EE 8/Jakarta EE 8 deployment descriptor schemas."/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0031" name="Bean Validation configuration namespace -&gt; Jakarta namespace" sourceFeature="_f0031" relation="Update validation.xml namespace to the Jakarta Bean Validation 3.0 configuration namespace." targetFeature="_f0087">
+      <complexity xmi:id="_ad0025" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0032" name="Bean Validation constraint mapping namespace -&gt; Jakarta namespace" sourceFeature="_f0032" relation="Update Bean Validation constraint mapping namespace." targetFeature="_f0088">
+      <complexity xmi:id="_ad0026" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0033" name="CDI beans.xml schema -&gt; Jakarta schema" sourceFeature="_f0033" relation="Update beans.xml schema namespace for CDI 3.0." targetFeature="_f0089">
+      <complexity xmi:id="_ad0027" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0034" name="JAX-RS RuntimeDelegate service identifier -&gt; Jakarta identifier" sourceFeature="_f0034" relation="Update provider discovery resource name to META-INF/services/jakarta.ws.rs.ext.RuntimeDelegate." targetFeature="_f0090">
+      <complexity xmi:id="_ad0028" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0035" name="JAX-RS RuntimeDelegate property key -&gt; Jakarta key" sourceFeature="_f0035" relation="Update jaxrs.properties/system-property lookup key to jakarta.ws.rs.ext.RuntimeDelegate." targetFeature="_f0091">
+      <complexity xmi:id="_ad0029" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0036" name="Existing Java EE module metadata -&gt; jakarta-prefixed module metadata" sourceFeature="_f0036" relation="Update an existing Automatic-Module-Name or module-info name to use the jakarta prefix." targetFeature="_f0092">
+      <complexity xmi:id="_ad0030" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+      <conditions xmi:id="_cond0004" polarity="REQUIRED" expression="Only when Automatic-Module-Name or module-info.class already exists." subjectFeatures="_f0036"/>
+    </correspondences>
+  <correspondences xmi:id="_c0082" xsi:type="smdsl_updated_updated_prefix:Transformation" name="Persistence persistence.xml schema namespace -&gt; Jakarta namespace" sourceFeature="_f0129" relation="Update persistence.xml schema namespace to https://jakarta.ee/xml/ns/persistence." targetFeature="_f0130"><complexity xmi:id="_ad0064" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/></correspondences><correspondences xmi:id="_c0083" xsi:type="smdsl_updated_updated_prefix:Transformation" name="Persistence orm.xml schema namespace -&gt; Jakarta namespace" sourceFeature="_f0131" relation="Update orm.xml schema namespace to https://jakarta.ee/xml/ns/persistence/orm." targetFeature="_f0132"><complexity xmi:id="_ad0065" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/></correspondences><correspondences xsi:type="smdsl_updated_updated_prefix:Preservation" xmi:id="_c0084" name="Optional preservation of pre-Java EE 8 descriptor schemas" preservedFeatures="_f0133 _f0134" kind="SEMANTICALLY_PRESERVED" reason="Jakarta EE 9 permits but does not require support for deployment-descriptor schemas older than Java EE 8."><conditions xmi:id="_cond0017" polarity="OPTIONAL" expression="Support for deployment-descriptor schemas older than Java EE 8 is optional in a Jakarta EE 9 product." subjectFeatures="_f0134"/></correspondences></mappings>
+  <mappings xmi:id="_map0004" name="Dependencies, Libraries, Build, and Packaging">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0037" name="Java EE API dependencies -&gt; Jakarta EE API dependencies" sourceFeature="_f0038" relation="Replace Java EE API dependency coordinates/releases with Jakarta EE 9-compatible API artifacts." targetFeature="_f0094">
+      <complexity xmi:id="_ad0031" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0038" name="Java EE-dependent third-party libraries -&gt; Jakarta-compatible releases" sourceFeature="_f0039" relation="Upgrade or replace libraries that depend on Java EE APIs with Jakarta-compatible releases." targetFeature="_f0095">
+      <complexity xmi:id="_ad0032" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0039" name="Legacy Java EE dependency -&gt; transformed Jakarta-compatible copy" sourceFeature="_f0039" relation="When no compatible release exists and licensing permits modification, transform the legacy dependency as a migration workaround." targetFeature="_f0096">
+      <complexity xmi:id="_ad0033" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+      <conditions xmi:id="_cond0005" polarity="OPTIONAL" expression="Use only when no acceptable Jakarta-compatible release/replacement exists and modification is permitted." subjectFeatures="_f0039"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0040" name="Mixed javax/jakarta dependency risk" kind="RISK_INTRODUCED" rationale="Mixing Java EE javax and Jakarta dependencies can produce namespace collisions or other runtime problems." affectedSourceFeatures="_f0040" affectedTargetFeatures="_f0057"/>
+  </mappings>
+  <preMigrationRequirements xmi:id="_pmr0002" mandatory="true" note="Review Java EE-dependent dependencies and choose a Jakarta-compatible path: upgrade/replace with a maintained compatible release when available, or transform a legacy dependency when no acceptable release exists and licensing permits." kind="DEPENDENCY_UPDATE" affectedFeatures="_f0038 _f0039"/>
+  <preMigrationRequirements xmi:id="_pmr0003" mandatory="false" note="Confirm that third-party licenses permit modification before transforming third-party artifacts, especially if redistributing the result." kind="OTHER" affectedFeatures="_f0039"/>
+  <mappings xmi:id="_map0005" name="Removed Platform Technologies">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0041" name="XML Registries / JAXR removed from Jakarta EE 9" sourceFeature="_f0043" relation="No portable direct target capability is defined by Jakarta EE 9.">
+      <complexity xsi:type="smdsl_updated_updated_prefix:NoDirectMapping" xmi:id="_ad0034" rationale="Jakarta EE 9 no longer defines this as a portable Platform capability." operators="_op0001" difficulty="COMPLEX" kind="MANUAL"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0042" name="XML Registries / JAXR support removed from Platform" kind="SUPPORT_REMOVED" rationale="The technology is removed from the Jakarta EE 9 Platform; a vendor may still offer it as an extension, but it is not a portable Platform requirement." affectedSourceFeatures="_f0043"/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0043" name="XML RPC / JAX-RPC removed from Jakarta EE 9" sourceFeature="_f0044" relation="No portable direct target capability is defined by Jakarta EE 9.">
+      <complexity xsi:type="smdsl_updated_updated_prefix:NoDirectMapping" xmi:id="_ad0035" rationale="Jakarta EE 9 no longer defines this as a portable Platform capability." operators="_op0001" difficulty="COMPLEX" kind="MANUAL" possibleApproximation="_f0105"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0044" name="XML RPC / JAX-RPC support removed from Platform" kind="SUPPORT_REMOVED" rationale="The technology is removed from the Jakarta EE 9 Platform; a vendor may still offer it as an extension, but it is not a portable Platform requirement." affectedSourceFeatures="_f0044"/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0045" name="Java EE Deployment removed from Jakarta EE 9" sourceFeature="_f0045" relation="No portable direct target capability is defined by Jakarta EE 9.">
+      <complexity xsi:type="smdsl_updated_updated_prefix:NoDirectMapping" xmi:id="_ad0036" rationale="Jakarta EE 9 no longer defines this as a portable Platform capability." operators="_op0001" difficulty="COMPLEX" kind="MANUAL"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0046" name="Java EE Deployment support removed from Platform" kind="SUPPORT_REMOVED" rationale="The technology is removed from the Jakarta EE 9 Platform; a vendor may still offer it as an extension, but it is not a portable Platform requirement." affectedSourceFeatures="_f0045"/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0047" name="Java EE Management removed from Jakarta EE 9" sourceFeature="_f0046" relation="No portable direct target capability is defined by Jakarta EE 9.">
+      <complexity xsi:type="smdsl_updated_updated_prefix:NoDirectMapping" xmi:id="_ad0037" rationale="Jakarta EE 9 no longer defines this as a portable Platform capability." operators="_op0001" difficulty="COMPLEX" kind="MANUAL"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0048" name="Java EE Management support removed from Platform" kind="SUPPORT_REMOVED" rationale="The technology is removed from the Jakarta EE 9 Platform; a vendor may still offer it as an extension, but it is not a portable Platform requirement." affectedSourceFeatures="_f0046"/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0049" name="EJB distributed interoperability removed from Jakarta EE 9" sourceFeature="_f0047" relation="No portable direct target capability is defined by Jakarta EE 9.">
+      <complexity xsi:type="smdsl_updated_updated_prefix:NoDirectMapping" xmi:id="_ad0038" rationale="Jakarta EE 9 no longer defines this as a portable Platform capability." operators="_op0001" difficulty="COMPLEX" kind="MANUAL"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0050" name="EJB distributed interoperability support removed from Platform" kind="SUPPORT_REMOVED" rationale="The technology is removed from the Jakarta EE 9 Platform; a vendor may still offer it as an extension, but it is not a portable Platform requirement." affectedSourceFeatures="_f0047"/>
+  </mappings>
+  <mappings xmi:id="_map0006" name="Enterprise Beans Legacy APIs and Entity Modernization">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0051" name="EJB Identity-dependent methods removed" sourceFeature="_f0048" relation="No portable direct target capability is defined by Jakarta EE 9.">
+      <complexity xsi:type="smdsl_updated_updated_prefix:NoDirectMapping" xmi:id="_ad0039" rationale="Enterprise Beans 4.0 removes this deprecated/obsolete API; no portable direct replacement is defined by that specification." operators="_op0001" difficulty="COMPLEX" kind="MANUAL"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0052" name="EJB Identity-dependent methods support removed" kind="SUPPORT_REMOVED" rationale="Enterprise Beans 4.0 removes this API." affectedSourceFeatures="_f0048"/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0053" name="EJB JAX-RPC-dependent methods removed" sourceFeature="_f0049" relation="No portable direct target capability is defined by Jakarta EE 9.">
+      <complexity xsi:type="smdsl_updated_updated_prefix:NoDirectMapping" xmi:id="_ad0040" rationale="Enterprise Beans 4.0 removes this deprecated/obsolete API; no portable direct replacement is defined by that specification." operators="_op0001" difficulty="COMPLEX" kind="MANUAL"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0054" name="EJB JAX-RPC-dependent methods support removed" kind="SUPPORT_REMOVED" rationale="Enterprise Beans 4.0 removes this API." affectedSourceFeatures="_f0049"/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0055" name="EJBContext.getEnvironment() removed" sourceFeature="_f0050" relation="No portable direct target capability is defined by Jakarta EE 9.">
+      <complexity xsi:type="smdsl_updated_updated_prefix:NoDirectMapping" xmi:id="_ad0041" rationale="Enterprise Beans 4.0 removes this deprecated/obsolete API; no portable direct replacement is defined by that specification." operators="_op0001" difficulty="COMPLEX" kind="MANUAL"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0056" name="EJBContext.getEnvironment() support removed" kind="SUPPORT_REMOVED" rationale="Enterprise Beans 4.0 removes this API." affectedSourceFeatures="_f0050"/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0057" name="EJB 2.x API -&gt; optional Jakarta EE 9 EJB support" sourceFeature="_f0051" relation="The EJB 2.x API group is optional in Jakarta EE 9 / Enterprise Beans 4.0." targetFeature="_f0102">
+      <complexity xmi:id="_ad0042" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+      <conditions xmi:id="_cond0006" polarity="OPTIONAL" expression="Only when the selected Jakarta EE 9 product implements the optional EJB 2.x API group." subjectFeatures="_f0102"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0058" name="EJB entity beans/EJB QL -&gt; optional target support" sourceFeature="_f0052" relation="EJB entity-bean and EJB QL support is optional in Jakarta EE 9." targetFeature="_f0103">
+      <complexity xmi:id="_ad0043" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+      <conditions xmi:id="_cond0007" polarity="OPTIONAL" expression="Only when the selected product implements the optional entity-bean/EJB QL capabilities." subjectFeatures="_f0103"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0059" name="CMP/BMP entity beans -&gt; Jakarta Persistence" sourceFeature="_f0052" relation="Modernize applications using EJB entity beans to Jakarta Persistence." targetFeature="_f0098">
+      <complexity xmi:id="_ad0044" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+  </mappings>
+  <mappings xmi:id="_map0007" name="XML/SOAP Web Services and Optional Stack">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0060" name="JAX-RPC web service -&gt; Jakarta XML Web Services modernization" sourceFeature="_f0044" relation="Consider migrating JAX-RPC applications to Jakarta XML Web Services; this is a modernization path, not a direct one-to-one replacement. Client-side and service-side migration can proceed independently because both technologies use the same interoperability standards." targetFeature="_f0105">
+      <complexity xmi:id="_ad0045" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    <conditions xmi:id="_cond0016" polarity="OPTIONAL" expression="The selected Jakarta EE 9 product must provide the optional Jakarta XML Web Services capability for this modernization target." subjectFeatures="_f0105"/></correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0061" name="Jakarta XML Binding support is product-optional" sourceFeature="_f0124" relation="Move javax.xml.bind APIs to jakarta.xml.bind; target Platform support is optional." targetFeature="_f0104">
+      <complexity xmi:id="_ad0046" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+      <conditions xmi:id="_cond0008" polarity="OPTIONAL" expression="Only when the selected Jakarta EE 9 product implements this optional technology." subjectFeatures="_f0104"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0062" name="Jakarta XML Web Services support is product-optional" sourceFeature="_f0125" relation="Move javax.xml.ws APIs to jakarta.xml.ws; target Platform support is optional." targetFeature="_f0105">
+      <complexity xmi:id="_ad0047" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+      <conditions xmi:id="_cond0009" polarity="OPTIONAL" expression="Only when the selected Jakarta EE 9 product implements this optional technology." subjectFeatures="_f0105"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0063" name="Jakarta Web Services Metadata support is product-optional" sourceFeature="_f0126" relation="Move javax.jws APIs to jakarta.jws; target Platform support is optional." targetFeature="_f0106">
+      <complexity xmi:id="_ad0048" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+      <conditions xmi:id="_cond0010" polarity="OPTIONAL" expression="Only when the selected Jakarta EE 9 product implements this optional technology." subjectFeatures="_f0106"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0064" name="Jakarta SOAP with Attachments support is product-optional" sourceFeature="_f0127" relation="Move javax.xml.soap APIs to jakarta.xml.soap; target Platform support is optional." targetFeature="_f0107">
+      <complexity xmi:id="_ad0049" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+      <conditions xmi:id="_cond0011" polarity="OPTIONAL" expression="Only when the selected Jakarta EE 9 product implements this optional technology." subjectFeatures="_f0107"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0065" name="Jakarta Enterprise Web Services support is product-optional" sourceFeature="_f0128" relation="Enterprise Web Services support is optional in a Jakarta EE 9 product." targetFeature="_f0108">
+      <complexity xmi:id="_ad0050" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+      <conditions xmi:id="_cond0012" polarity="OPTIONAL" expression="Only when the selected Jakarta EE 9 product implements this optional technology." subjectFeatures="_f0108"/>
+    </correspondences>
+  </mappings>
+  <mappings xmi:id="_map0008" name="Component-Specific Compatibility Semantics">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Preservation" xmi:id="_c0066" name="Servlet 4.0 -&gt; Servlet 5.0 functional behavior" preservedFeatures="_f0006 _f0061" kind="SEMANTICALLY_PRESERVED" reason="Servlet 5.0 is a namespace-only change from Servlet 4.0 and is otherwise functionally equivalent for this release boundary."/>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Preservation" xmi:id="_c0067" name="Bean Validation 2.0 -&gt; 3.0 behavior" preservedFeatures="_f0013 _f0068" kind="SEMANTICALLY_PRESERVED" reason="Bean Validation 3.0 states that its only changes are those needed for the javax-to-jakarta namespace transition."/>
+  </mappings>
+  <mappings xmi:id="_map0009" name="Automated Transformation and Migration Tooling">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0068" name="Java EE artifact namespace references -&gt; Eclipse Transformer output" sourceFeature="_f0003" relation="Automate package/resource renaming using Eclipse Transformer Jakarta rules." targetFeature="_f0096">
+      <complexity xmi:id="_ad0051" xsi:type="smdsl_updated_updated_prefix:FullAutomation" difficulty="EASY"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0069" name="Java EE 8 web artifact -&gt; Tomcat migration-tool output" sourceFeature="_f0003" relation="Automatically transform Java EE 8 web application content for Jakarta EE 9/Tomcat 10. The Tomcat tool leaves deployment-descriptor schema references unchanged; its documentation states that Java EE 8 and earlier schemas remain accepted in this path." targetFeature="_f0096">
+      <complexity xmi:id="_ad0052" xsi:type="smdsl_updated_updated_prefix:FullAutomation" difficulty="EASY"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0070" name="Java EE 8 web application -&gt; Tomcat deployment-time converted application" sourceFeature="_f0003" relation="Use Tomcat deployment-time conversion as a runtime migration facility." targetFeature="_f0109 _f0057">
+      <complexity xmi:id="_ad0053" xsi:type="smdsl_updated_updated_prefix:FullAutomation" difficulty="EASY"/>
+      <conditions xmi:id="_cond0013" polarity="OPTIONAL" expression="Applicable when deploying to a Tomcat version/configuration that provides the Java EE legacy-app conversion facility." subjectFeatures="_f0109"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:SemanticEffect" xmi:id="_c0071" name="Transformed signed-JAR signatures become invalid" kind="BEHAVIOR_CHANGE" rationale="The Tomcat migration tool removes cryptographic signatures from JARs it changes because the modified resources no longer match the signatures." affectedSourceFeatures="_f0041" affectedTargetFeatures="_f0096"/>
+  </mappings>
+  <mappings xmi:id="_map0010" name="Runtime and Vendor Migration Facilities">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0072" name="Java EE 8 deployment target -&gt; runtime providing required Jakarta EE 9 capabilities" sourceFeature="_f0002" relation="Move deployment to a runtime/container that provides the Jakarta EE 9 capabilities required by the application; certification is one possible portability path, not a universal prerequisite." targetFeature="_f0058">
+      <complexity xmi:id="_ad0054" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0073" name="IBM ApplinX Java EE project -&gt; ApplinX Jakarta EE project" sourceFeature="_f0055" relation="Apply IBM ApplinX-specific project/runtime configuration updates for the documented product upgrade." targetFeature="_f0110">
+      <complexity xmi:id="_ad0055" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MANUAL" operators="_op0001"/>
+      <conditions xmi:id="_cond0014" polarity="REQUIRED" expression="Only for the IBM ApplinX 12.1 migration context; Java 21/Tomcat 10.1 settings are not universal Jakarta EE 9 requirements." subjectFeatures="_f0055"/>
+      <strategy xmi:id="_st0001">
+        <steps xmi:id="_step0001" description="Clean and rebuild the project" order="1" type="M"/>
+        <steps xmi:id="_step0002" description="Verify old project/facet warnings are cleared" order="2" type="M"/>
+        <steps xmi:id="_step0003" description="Deploy to the documented target runtime" order="3" type="M"/>
+        <steps xmi:id="_step0004" description="Test application functionality" order="4" type="M"/>
+      </strategy>
+    </correspondences>
+  </mappings>
+  <mappings xmi:id="_map0011" name="Migration Strategy Choice">
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0074" name="Java EE 8 application -&gt; source-migrated Jakarta EE 9 application" sourceFeature="_f0002" relation="Consolidate source-migration activities across the frozen corpus: migrate owned source references, build dependencies, and deployment target. The attached Strategy order is a modeler synthesis rather than a verbatim sequence from one source." targetFeature="_f0097 _f0057">
+      <complexity xmi:id="_ad0056" xsi:type="smdsl_updated_updated_prefix:OperatorHelp" kind="MIX" operators="_op0001"/>
+      <strategy xmi:id="_st0002">
+        <steps xmi:id="_step0005" description="Update Jakarta-owned javax imports/references" order="1" type="A"/>
+        <steps xmi:id="_step0006" description="Update dependencies and build declarations" order="2" type="M"/>
+        <steps xmi:id="_step0007" description="Deploy to a compatible Jakarta EE target and validate behavior" order="3" type="M"/>
+      </strategy>
+    </correspondences>
+    <correspondences xsi:type="smdsl_updated_updated_prefix:Transformation" xmi:id="_c0075" name="Compiled Java EE 8 artifact -&gt; transformed Jakarta EE 9 artifact" sourceFeature="_f0003" relation="Use binary/resource transformation as a temporary migration path when source migration is not immediately performed; for complex applications, eventually refactor owned source and update dependencies." targetFeature="_f0096 _f0057">
+      <complexity xmi:id="_ad0057" xsi:type="smdsl_updated_updated_prefix:FullAutomation" difficulty="EASY"/>
+      <conditions xmi:id="_cond0015" polarity="OPTIONAL" expression="Use when transformation of the compiled artifact is an acceptable interim strategy; third-party dependencies may still require separate attention, and complex applications should eventually transition to source/dependency migration." subjectFeatures="_f0003"/>
+    <strategy xmi:id="_st0003"><steps xmi:id="_step0008" description="Download/obtain the Tomcat Jakarta EE migration tool" order="1" type="M"/><steps xmi:id="_step0009" description="Convert the Java EE application artifact with the migration tool" order="2" type="A"/><steps xmi:id="_step0010" description="Deploy the converted artifact to the Jakarta/Tomcat target" order="3" type="M"/><steps xmi:id="_step0011" description="Check runtime logs for remaining javax references" order="4" type="M"/></strategy></correspondences>
+  </mappings>
+</smdsl_updated_updated_prefix:Migration>

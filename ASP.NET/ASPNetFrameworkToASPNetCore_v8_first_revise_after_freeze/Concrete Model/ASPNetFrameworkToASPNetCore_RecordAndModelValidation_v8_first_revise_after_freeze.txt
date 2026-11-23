@@ -1,0 +1,53 @@
+ASP.NET Framework -> ASP.NET Core Evidence Record + SMDSL Model Validation (v8_first_revise_after_freeze)
+================================================================================
+
+Canonical records
+- Source Register: 64 ESLs (unchanged v7)
+- MKI Record: 189 MKIs (v8)
+- Migration Concern Record: 12 concerns (unchanged v7)
+- Benchmark Query Record: 16 queries (8 core + 8 extended) (v8)
+- Modeling Decision Record: 28 non-trivial decisions (unchanged v7)
+
+Concrete model
+- Unique xmi:ids: 442
+- Features: 131
+- Top-level mappings: 12
+- Transformations: 56
+- Bridges: 16 (cleanupRequired=true: 5)
+- Preservations: 11
+- SemanticEffects: 34
+- FullAutomation: 0
+- OperatorHelp: 50 (MANUAL=44, MIX=6)
+- NoDirectMapping: 6
+- ApplicabilityConditions: 34
+- PreMigrationRequirements: 14
+- Strategies: 19
+- Steps (including nested): 53
+
+Evaluation profile
+- N_MKI: 189
+- RA: F=50 (26.5%), P=139 (73.5%), T=0, U=0
+- SE: SE-2=313 (65.6%), SE-1=134 (28.1%), SE-0=30 (6.3%), total=477
+- SE-0 by facet: {'COND': 6, 'SRC': 6, 'STEP': 9, 'TGT': 9}
+- KC: 10/12 consolidated (CCR=83.3%); median SD=6.5; max SD=10
+- ModelRegionCount >1: ASP-MC-01=2, ASP-MC-12=2
+- Core AQ: D=4, P=4, N=0
+- Core QSB (CBQ-01..08): 7, 32, 12, 6, 20, 10, 29, 23; median=16
+- Extended AQ: D=0, P=8, N=0 (exploratory)
+- MJ: MD=28, MDD=0.148
+
+Integrity checks
+- XML parses successfully.
+- All 442 xmi:ids are unique.
+- No dangling feature/operator/model-element references.
+- Every scored MKI model-element reference resolves.
+- Every MKI ESL reference resolves to the 64-ESL Source Register.
+- Every Transformation has exactly one complexity element.
+- All 6 NoDirectMappings omit targetFeature.
+- Concern MKI membership, source-location unions, SourceDispersion, and model-region IDs are consistent.
+- Every query's ContributingESL_IDs, QSB, and ESL_Contributions exactly recompute from its RAS.
+- CBQ-02/04/06/07/08 exactly match the evidence-derived COND/AUTO/PRES/EFFECT/STEP facet sets.
+- PRE is intentionally broader than CBQ-03: ASP-MKI-031 remains PRE as non-mandatory preparation and is excluded from the mandatory RAS.
+- ASP-MKI-005 is no longer PRE.
+- All eight Core Query texts exactly match the frozen catalogue.
+- Source Register, Migration Concern Record, and Modeling Decision Record remain byte-for-byte unchanged.

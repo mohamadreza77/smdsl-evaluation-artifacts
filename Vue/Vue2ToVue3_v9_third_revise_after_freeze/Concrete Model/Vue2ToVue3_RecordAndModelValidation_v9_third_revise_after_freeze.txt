@@ -1,0 +1,79 @@
+Vue 2 -> Vue 3 Evidence Record + SMDSL Model Validation (v9_final_cross_case_harmony)
+==================================================================================
+
+Final correction scope
+- Serialization-only namespace repair after the final six-case technical verification.
+- No research record, evaluation code, benchmark answer set, model element, or model semantic changed.
+
+Frozen metamodel
+- File: SMDSL(9).ecore
+- Package: smdsl_updated_updated_package
+- nsURI: smdsl_updated_updated_uri
+- nsPrefix: smdsl_updated_updated_prefix
+- SHA-256: 373a9bd337ee8d1c6648434da6845f90a52d7691b35da52c8d9cd0628aa06797
+
+Concrete model serialization repair
+- Superseded v8 model SHA-256: 177910c08d712b56a98bb88747cf5bbc8c52568f7cc26a59e5bad5cfe5fde440
+- Final v9 model SHA-256: d10defe3f55edc62d03585b190ed4f8140cb1add64b50b0582f47e719f8b6d6d
+- Exact physical-file delta: one root line only.
+- Added xmlns:smdsl_updated_updated_prefix="smdsl_updated_updated_uri".
+- Added xmlns:xmi="http://www.omg.org/XMI".
+- Existing ns0/ns1 aliases are retained; no element/attribute was renamed or reserialized.
+- xsi:type attributes checked: 211.
+- Unresolved xsi:type QName prefixes after repair: 0.
+- Unique xmi:ids: 532; unchanged.
+
+Canonical records (byte-identical to v8)
+- Source Register CSV: 47 rows
+- MKI Record CSV: 131 rows
+- Migration Concern CSV: 12 rows
+- Benchmark Query CSV: 15 rows
+- Modeling Decision CSV: 23 rows
+
+Concrete model inventory (semantically unchanged from v8)
+- Features (top-level + nested): 211
+- Top-level mappings: 12
+- Transformations: 84
+- Bridges: 1
+- Preservations: 7
+- SemanticEffects: 35
+- FullAutomation: 8
+- OperatorHelp: 58
+- NoDirectMapping: 18
+- AutomationDegree total: 84
+- ApplicabilityConditions: 39
+- PreMigrationRequirements: 9
+- Strategies: 15
+- Steps: 31
+
+Evaluation profile (unchanged)
+- RA: F=59 (45.0%), P=72 (55.0%), T=0, U=0
+- SE: SE-2=324 (76.4%), SE-1=95 (22.4%), SE-0=5 (1.2%), total=424
+- KC: 9/12 multi-source concerns consolidated (75.0%)
+- ModelRegionCount >1: VUE-MC-01=2, VUE-MC-03=2, VUE-MC-10=2
+- Median / max SD: 6 / 10
+- Core AQ: D=3, P=5, N=0, median QSB=15.5
+- Core QSB (CBQ-01..08): 15, 25, 3, 22, 2, 7, 26, 16
+- CBQ-01: 18 RAS items, QSB=15
+- CBQ-07: 37 RAS items, QSB=26
+- Extended AQ: D=0, P=7, N=0
+- MJ: 23 Modeling Decisions; MDD=0.176
+
+Integrity checks
+- Final XML parses successfully.
+- Frozen Ecore namespace metadata matches the restored prefix declaration.
+- Every one of the 211 xsi:type QName prefixes resolves in scope.
+- All 532 xmi:ids are unique and preserved.
+- Expanded XML element/attribute semantics are identical before and after the namespace repair.
+- Source Register, Migration Concern, MKI, Benchmark Query, Modeling Decision, and frozen Ecore files are byte-identical to v8.
+- No RA/SE/KC/AQ/QSB/MDD recomputation is required.
+
+Artifact SHA-256
+- Frozen Ecore: 373a9bd337ee8d1c6648434da6845f90a52d7691b35da52c8d9cd0628aa06797
+- Source Register: 0fb46085b84a96429f30407fe902d9973cb6063b509547b222ebaac153eea362
+- Migration Concern Record: ea7eeeaa766b259e65c7929928dd8fbb8e8bd982ded0909cf48ec6044435e0f1
+- MKI Record: 6d6b65d83856b3a7af813dc0aa831ba93078008c00d18ccb93d1bb1c684b3b99
+- Benchmark Query Record: 1d23776283c413c94917b73217bb06f2597fe618fce56aa36472818822ae28c5
+- Modeling Decision Record: 7c97ba3a5f51406f8a519aa01a94ce0cf9407c0f059fb8bac2fb09e6919a42a6
+- Concrete model: d10defe3f55edc62d03585b190ed4f8140cb1add64b50b0582f47e719f8b6d6d
+- Evidence Record: e263817764e9408aa77ed15a1f2e73005ab6dfac6521c243bdd61cbd23c99722

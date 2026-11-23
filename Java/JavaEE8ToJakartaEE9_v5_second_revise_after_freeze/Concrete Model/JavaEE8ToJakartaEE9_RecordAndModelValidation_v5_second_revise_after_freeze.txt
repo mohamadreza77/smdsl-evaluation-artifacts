@@ -1,0 +1,38 @@
+Java EE 8 -> Jakarta EE 9 Evidence Record + SMDSL Model Validation (v5_final_cross_case_harmony)
+================================================================================
+
+Canonical records
+- Source Register: 60 ESLs (byte-identical to v4)
+- MKI Record: 114 scored MKIs (v5_final_cross_case_harmony)
+- Retired/internal extraction IDs: JAK-MKI-005, JAK-MKI-076, JAK-MKI-079, JAK-MKI-080, JAK-MKI-092, JAK-MKI-095, JAK-MKI-098
+- Migration Concern Record: 12 concerns (byte-identical to v4)
+- Benchmark Query Record: 16 queries (8 core + 8 extended) (byte-identical to v4)
+- Modeling Decision Record: 24 non-trivial representational decisions (byte-identical to v4)
+
+Concrete model inventory (byte-identical to v4)
+- Unique xmi:ids: 330
+- Features: 132
+- Top-level mappings: 11
+- Transformations: 65
+- Bridges: 0
+- Preservations: 7
+- SemanticEffects: 12
+- FullAutomation: 4
+- OperatorHelp: 53
+- NoDirectMapping: 8
+- ApplicabilityConditions: 17
+- PreMigrationRequirements: 3
+- Strategies: 3
+- Steps (including nested): 11
+
+Evaluation profile
+- N_MKI: 114
+- RA: F=66 (57.9%), P=47 (41.2%), T=1 (0.9%), U=0
+- SE: SE-2=302 (84.4%), SE-1=53 (14.8%), SE-0=3 (0.8%), total=358
+- SE-0 by facet: {'PRES': 1, 'EFFECT': 1, 'CLEANUP': 1}
+- KC: 4/12 consolidated (CCR=33.3%); median SD=5.0; max SD=30
+- Core AQ: D=1, P=7, N=0
+- Core QSB (CBQ-01..08): 4, 23, 8, 8, 3, 13, 16, 5; median=8.0
+- Extended AQ: D=0, P=8, N=0 (exploratory)
+- Extended QSB (EBQ-01..08): 32, 10, 9, 8, 5, 4, 14, 7
+- MJ: MD=24, MDD=0.211

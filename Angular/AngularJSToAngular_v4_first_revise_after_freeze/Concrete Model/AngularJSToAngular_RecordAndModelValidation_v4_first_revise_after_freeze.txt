@@ -1,0 +1,40 @@
+AngularJS 1.x -> Angular v17 Evidence Record + SMDSL Model Validation (v4_first_revise_after_freeze)
+================================================================================
+
+Canonical records
+- Source Register: 61 ESLs (unchanged v3)
+- MKI Record: 177 scored MKIs (v4)
+- Retired after audits: ANG-MKI-003, ANG-MKI-042, ANG-MKI-105
+- Context-only extraction IDs excluded from scoring: ANG-MKI-056, ANG-MKI-106, ANG-MKI-157, ANG-MKI-176, ANG-MKI-177
+- Migration Concern Record: 12 concerns (unchanged v3)
+- Benchmark Query Record: 16 queries (8 core + 8 extended) (v4)
+- Modeling Decision Record: 33 non-trivial decisions (unchanged v3)
+
+Concrete model inventory (unchanged v3 model)
+- Unique xmi:ids: 433
+- Features: 153
+- Top-level mappings: 12
+- Transformations: 78
+- Bridges: 4
+- Preservations: 12
+- SemanticEffects: 20
+- FullAutomation: 0
+- OperatorHelp: 71 (MANUAL=71, MIX=0)
+- NoDirectMapping: 7
+- ApplicabilityConditions: 29
+- PreMigrationRequirements: 8
+- Strategies: 7
+- Steps (including nested): 28
+
+Evaluation profile
+- N_MKI: 177
+- RA: F=60 (33.9%), P=116 (65.5%), T=0, U=1 (0.6%)
+- SE: SE-2=368 (68.4%), SE-1=167 (31.0%), SE-0=3 (0.6%), total=538
+- SE-0 by facet: {'SRC': 1, 'AUTO': 1, 'EFFECT': 1}
+- KC: 1/12 consolidated (CCR=8.3%); median SD=8.0; max SD=12
+- ModelRegionCount >1: ANG-MC-01=2, ANG-MC-02=2, ANG-MC-03=2, ANG-MC-04=3, ANG-MC-05=2, ANG-MC-06=3, ANG-MC-07=4, ANG-MC-08=5, ANG-MC-10=3, ANG-MC-11=4, ANG-MC-12=2
+- Core AQ: D=1, P=6, N=1
+- Core QSB (CBQ-01..08): 4, 27, 4, 2, 29, 14, 27, 22; median=18.0
+- Extended AQ: D=0, P=8, N=0 (exploratory)
+- Extended QSB (EBQ-01..08): 14, 5, 17, 7, 9, 9, 11, 8
+- MJ: MD=33, MDD=0.186

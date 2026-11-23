@@ -1,0 +1,52 @@
+Android Support Library 28.0.0 -> AndroidX 1.0.0
+Researcher artifact validation (v6_final_cross_case_harmony)
+=============================================================
+
+Final accepted repair
+- The v5 content correction was correct, but its XML serialization had undeclared QName prefixes in xsi:type values.
+- Final v6 model is rebuilt from the valid v4 serialization with exactly three literal semantic edits:
+  - `_pmr0003`: mandatory false -> true
+  - `_pmr0005`: mandatory false -> true
+  - `_pmr0006`: mandatory false -> true
+- No XML parser reserialization was used.
+
+Namespace / serialization checks
+- Root declares xmlns:smdsl_updated_updated_prefix="smdsl_updated_updated_uri".
+- Root declares xmlns:xmi="http://www.omg.org/XMI".
+- No ns0/ns1 rewrite remains.
+- All 146 xsi:type values use the declared smdsl_updated_updated_prefix.
+- XML parses successfully.
+- 330 xmi:ids are unique.
+- Repaired model is semantically identical to the intended v5 model after namespace normalization.
+
+Semantic boundary
+- Compared with the valid v4 model, the only semantic changes are the three mandatory flags above.
+- Current v5 records are copied byte-for-byte, including the corrected ANDX-MD-014 wording.
+- CBQ-03 remains ANDX-MKI-071;ANDX-MKI-073;ANDX-MKI-117.
+- CBQ-03 AQ remains AQ-P; QSB remains 4.
+- RA/SE/KC/AQ/QSB/MDD remain unchanged.
+
+Evaluation profile (unchanged)
+- RA F/P/T/U: 80/26/0/0
+- SE 2/1/0: 257/30/5 (total 292)
+- CCR: 2/12 (16.7%)
+- Core AQ D/P/N: 2/6/0
+- Core QSB: [0, 14, 4, 13, 4, 16, 28, 17]
+- Core QSB median: 13.5
+- Extended AQ D/P/N: 1/7/0
+- Extended QSB: [22, 12, 8, 18, 9, 14, 14, 17]
+- MD/MDD: 33/0.311
+
+Model hashes
+- Valid v4 base: fb8ab30f59680f07f41606b7abbefd25161ba4ae5a2af7efa028ff62d252cb4d
+- Superseded defective v5 serialization: 6ef57e1de6fe518344a567d9f24fb1b84b4bdbb6e2b98b1ff7252c58694d3f1f
+- Final repaired v6: 25da0e42bc66eafb096cb702e8c9255e0f3e4fb7c886c6b45ad065cb67286a17
+
+Artifact SHA-256
+- Source Register: d9c900c30dd0afcc5be76680e28598797c56025617b2c77d31c05d0c2c3ca37f
+- Migration Concern Record: c60ddb9e1a02cac830be03e64acc50fcdd6af0682e7d458dd7968239c923dc33
+- MKI Record: 3cde8e3ed0fc6b00682cea60ee98e0057476ad353108d5bdbdc91e197999fbe6
+- Benchmark Query Record: a246fca96099826489fe72ca390e24add206c20652cb2b1892eaf8a029c2bff8
+- Modeling Decision Record: 921f46cc65a87c449daeec584b49987faf89ac13bcd3980c896289deed04e855
+- Concrete model: 25da0e42bc66eafb096cb702e8c9255e0f3e4fb7c886c6b45ad065cb67286a17
+- Evidence Record: 7d1b283693a797e98de72cc418cb1855df733928f6ae33d4ea9f609793f45379

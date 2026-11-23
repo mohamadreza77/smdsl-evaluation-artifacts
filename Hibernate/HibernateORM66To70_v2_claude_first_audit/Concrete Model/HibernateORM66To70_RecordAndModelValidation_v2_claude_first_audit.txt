@@ -1,0 +1,42 @@
+Hibernate ORM 6.6.x -> Hibernate ORM 7.0.x
+Researcher artifact validation (v2_post_claude_round1_corrections)
+========================================================================
+
+Case boundary
+- Source: Hibernate ORM 6.6.x
+- Target: Hibernate ORM 7.0.x / 7.0 migration line
+- Source Register: 82 ESLs
+- MKIs: 134
+- Concerns: 12
+- Queries: 16 (8 Core + 8 Extended)
+- Modeling Decisions: 37
+
+Model inventory
+- IDs: 512
+- Features: 236
+- Mappings: 12
+- Transformations: 81
+- Bridges: 0
+- Preservations: 9
+- SemanticEffects: 42
+- FullAutomation: 0
+- OperatorHelp: 80 (0 MIX / 80 MANUAL)
+- NoDirectMapping: 1
+- Conditions: 26
+- PMRs: 3
+- Strategies: 2
+- Steps: 14
+- Operators: 3
+
+Evaluation profile
+- RA F/P/T/U: 72/62/0/0
+- SE 2/1/0: 350/66/3 (total 419)
+- SE-0 by facet: {'COND': 2, 'PRE': 1}
+- CCR: 9/12 (75.0%)
+- Median Source Dispersion: 7.5
+- Max Source Dispersion: 12
+- Core AQ D/P/N: 1/7/0
+- Core QSB: [1, 34, 5, 0, 6, 15, 54, 9]
+- Extended AQ D/P/N: 0/8/0
+- Extended QSB: [9, 7, 10, 15, 5, 8, 6, 10]
+- MD/MDD: 37/0.276

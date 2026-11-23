@@ -1,0 +1,91 @@
+Android Support Library 28.0.0 -> AndroidX 1.0.0
+Researcher artifact validation (v5_final_cross_case_harmony)
+=============================================================
+
+Final cross-case harmony correction
+- Accepted Claude finding: `_pmr0003`, `_pmr0005`, and `_pmr0006` change mandatory="false" -> mandatory="true".
+- The correction is scoped, not case-wide:
+  - `_pmr0003`: code-generation libraries must be AndroidX-compatible when code generation is in scope.
+  - `_pmr0005`: Support Library 28.0.0 input is mandatory for standalone Jetifier.
+  - `_pmr0006`: Android Studio 3.2+ is mandatory for Refactor > Migrate to AndroidX.
+- Existing notes preserve all three scopes; `_cond0003` and `_cond0004` remain REQUIRED for the two optional tool paths.
+- ANDX-MD-014 wording was aligned with the corrected model. No Modeling Decision was added or removed.
+- No MKI, facet, RA/SE, concern, benchmark-query, AQ/QSB, or KC change was required.
+
+Case boundary
+- Source: Support Library 28.0.0
+- Target: AndroidX 1.0.0
+- Source Register: 71 ESLs
+- MKIs: 106
+- Concerns: 12
+- Queries: 16 (8 Core + 8 Extended)
+- Modeling Decisions: 33
+
+Concrete model
+- Previous v4 SHA-256: fb8ab30f59680f07f41606b7abbefd25161ba4ae5a2af7efa028ff62d252cb4d
+- Final v5 SHA-256: 6ef57e1de6fe518344a567d9f24fb1b84b4bdbb6e2b98b1ff7252c58694d3f1f
+- IDs: 330
+- Features: 147
+- Mappings: 12
+- Transformations: 65
+- Bridges: 1
+- Preservations: 4
+- SemanticEffects: 11
+- FullAutomation: 2
+- OperatorHelp: 63
+- OperatorHelp MANUAL/MIX: 6/57
+- NoDirectMapping: 0
+- Conditions: 5
+- PMRs: 5
+- Strategies: 1
+- Steps: 8
+- Operators: 3
+
+PMR mandatory flags
+- `_pmr0001`: false (recommended Support 28 baseline; not universally mandatory)
+- `_pmr0002`: false (third-party update recommendation)
+- `_pmr0003`: true  (mandatory when code generation is in scope)
+- `_pmr0005`: true  (mandatory for standalone Jetifier)
+- `_pmr0006`: true  (mandatory for Android Studio migration command)
+
+Evaluation profile (unchanged)
+- RA F/P/T/U: 80/26/0/0
+- SE 2/1/0: 257/30/5 (total 292)
+- SE-0 by facet: {'EFFECT': 2, 'COND': 3}
+- CCR: 2/12 (16.7%)
+- Median Source Dispersion: 6.0
+- Max Source Dispersion: 18
+- Core AQ D/P/N: 2/6/0
+- Core QSB: [0, 14, 4, 13, 4, 16, 28, 17]
+- Core QSB median: 13.5
+- Extended AQ D/P/N: 1/7/0
+- Extended QSB: [22, 12, 8, 18, 9, 14, 14, 17]
+- MD/MDD: 33/0.311
+
+CBQ-03 verification
+- RAS remains: ANDX-MKI-071; ANDX-MKI-073; ANDX-MKI-117
+- AQ remains: AQ-P
+- QSB remains: 4
+- `_pmr0001` remains false and ANDX-MKI-009 remains excluded because the evidence says Support 28 is recommended, not universally mandatory.
+- The corrected PMR flags now structurally distinguish the three CBQ-03 requirements from recommendation-only PMRs.
+
+Integrity checks
+- XML parses successfully.
+- All 330 xmi:ids are unique.
+- Every scored MKI model-element reference resolves.
+- Every MKI ESL reference resolves.
+- Model inventory is unchanged.
+- Exactly three PMR attributes changed in the model: `_pmr0003`, `_pmr0005`, `_pmr0006` mandatory false -> true.
+- `_cond0003` and `_cond0004` remain REQUIRED and unchanged.
+- Source Register, Migration Concern Record, MKI Record, and Benchmark Query Record are byte-identical to v4.
+- Modeling Decision count remains 33; only ANDX-MD-014 wording changes to remove the contradiction with the model.
+- RA/SE/KC/AQ/QSB/MDD are unchanged.
+
+Artifact SHA-256
+- Source Register: d9c900c30dd0afcc5be76680e28598797c56025617b2c77d31c05d0c2c3ca37f
+- Migration Concern Record: c60ddb9e1a02cac830be03e64acc50fcdd6af0682e7d458dd7968239c923dc33
+- MKI Record: 3cde8e3ed0fc6b00682cea60ee98e0057476ad353108d5bdbdc91e197999fbe6
+- Benchmark Query Record: a246fca96099826489fe72ca390e24add206c20652cb2b1892eaf8a029c2bff8
+- Modeling Decision Record: 921f46cc65a87c449daeec584b49987faf89ac13bcd3980c896289deed04e855
+- Concrete model: 6ef57e1de6fe518344a567d9f24fb1b84b4bdbb6e2b98b1ff7252c58694d3f1f
+- Evidence Record: 1be0144d016273f0600ed8c0f8d50a9c49e37c81a059675bc27778784e25ea9b

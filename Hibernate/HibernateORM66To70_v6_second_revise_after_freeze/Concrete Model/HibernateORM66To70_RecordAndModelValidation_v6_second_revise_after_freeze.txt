@@ -1,0 +1,54 @@
+Hibernate ORM 6.6.x -> Hibernate ORM 7.0.x
+Researcher artifact validation (v6_final_cross_case_harmony)
+==============================================================================
+
+Case boundary
+- Source: Hibernate ORM 6.6.x
+- Target: Hibernate ORM 7.0.x / 7.0 migration line
+- Source Register: 82 ESLs
+- MKIs: 135
+- Concerns: 12
+- Queries: 16 (8 Core + 8 Extended)
+- Modeling Decisions: 39
+
+Model inventory (byte-identical to v5)
+- IDs: 534
+- Features: 237
+- Mappings: 12
+- Transformations: 90
+- Bridges: 0
+- Preservations: 10
+- SemanticEffects: 42
+- FullAutomation: 0
+- OperatorHelp: 82 (all MANUAL)
+- NoDirectMapping: 8
+- Conditions: 28
+- PMRs: 3
+- Strategies: 2
+- Steps: 14
+- Operators: 3
+
+Evaluation profile (unchanged)
+- RA F/P/T/U: 70/65/0/0
+- SE 2/1/0: 357/69/4 (total 430)
+- SE-0 by facet: {'COND': 2, 'PRE': 1, 'CLEANUP': 1}
+- CCR: 9/12 (75.0%)
+- Median Source Dispersion: 7.5
+- Max Source Dispersion: 12
+- Core AQ D/P/N: 1/7/0
+- Core QSB: [11, 34, 5, 0, 6, 15, 54, 9]
+- Core QSB median: 10
+- Extended AQ D/P/N: 0/8/0
+- Extended QSB: [9, 7, 10, 15, 5, 8, 6, 10]
+- Extended QSB median: 8.5
+- MD/MDD: 39/0.289
+
+Frozen Core Query verification
+- CBQ-01: Which source capabilities have no direct target equivalent?
+- CBQ-02: Which migration items are subject to applicability conditions?
+- CBQ-03: Which mandatory requirements must be satisfied before the migration or before a migration step can proceed?
+- CBQ-04: Which migration items receive automation or operator/tool support, and what level of support is provided?
+- CBQ-05: Which temporary compatibility or coexistence mechanisms are used during migration, and which of them require later cleanup?
+- CBQ-06: Which source capabilities or properties are intended to be preserved during migration?
+- CBQ-07: Which migration items introduce semantic effects such as behavioral changes, removed/deprecated support, and changed defaults?
+- CBQ-08: Which migration items require an explicit ordered migration procedure, and what steps constitute that procedure?
