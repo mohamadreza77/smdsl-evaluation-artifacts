@@ -1,0 +1,1120 @@
+I am attaching the final artifacts for all six migration cases:
+
+1. AngularJS → Angular
+2. Android Support Library 28 → AndroidX 1.0
+3. ASP.NET Framework → ASP.NET Core
+4. Java EE 8 → Jakarta EE 9
+5. Vue 2 → Vue 3
+6. Hibernate ORM 6.6.x → 7.0.x
+
+For each case, I am sending only:
+
+* the concrete SMDSL `.model`;
+* the Markdown Evidence Record;
+* the Benchmark Query CSV.
+
+The Evidence Record is intended to contain the source register/ESLs, MKIs, concerns, modeling decisions, evaluation information, and audit history. Use the ESLs in each case to understand the actual documentation corpus and source evidence. If, after analyzing all six cases, you determine that another artifact is genuinely required for a conclusion, tell me exactly which artifact and why. Please do not request additional files before first analyzing everything provided.
+Goal
+Perform a final cross-case harmony audit against the evaluation framework defined in the report.
+The main question is:
+Have we applied the same evaluation concepts, definitions, coding rules, and semantic interpretations fairly and consistently across all six migration cases, despite differences in their technologies and source documentation?
+Do not require identical models. Different migrations naturally contain different knowledge. Instead, check whether equivalent kinds of migration evidence are treated equivalently under the framework. Pay particular attention to:
+
+* MKI extraction/granularity;
+* construct selection;
+* RA and SE interpretation;
+* Preservation;
+* SemanticEffect;
+* ApplicabilityCondition;
+* PreMigrationRequirement;
+* Bridge and cleanup;
+* automation/operator support;
+* Benchmark Query reference answers and AQ;
+* QSB counting;
+* Modeling Decisions;
+* treatment of alternatives, approximations, removals, and direct replacements.
+
+Special focus: CBQ-01
+We recently clarified the governing definition of CBQ-01:
+A source capability has no direct target equivalent when the target platform/framework contract does not provide that capability as a direct counterpart. Explicit removal from the target contract is sufficient evidence. A redesign, workaround, approximation, or alternative mechanism does not become a direct equivalent.
+A removed symbol should not enter CBQ-01 if the underlying capability continues through a genuine direct replacement.
+Conversely, if the source capability itself disappears from the target contract, the existence of a workaround, redesign, approximation, or alternative mechanism does not remove it from CBQ-01.
+This clarification caused us to reopen only the Vue case after its previous freeze and harmonize several CBQ-01 items. The other cases were not changed. However, do not assume that the other five are correct simply because we did not change them. We came to conclusion that the other five are consistent with and following this definition.
+Please independently inspect CBQ-01 across all six cases, using each case's ESL/document corpus, and determine whether we have applied this clarified definition consistently and fairly everywhere.
+In particular, check for both:
+
+* false inclusions — items classified as NoDirectMapping even though a genuine direct target counterpart exists;
+* false omissions — capabilities absent from the target contract that were left outside CBQ-01 merely because a workaround, redesign, approximation, or alternative exists.
+
+Also verify that `NoDirectMapping`, `SUPPORT_REMOVED`, ordinary Transformations, and approximations are being distinguished consistently across cases.
+Final task
+After examining all six cases, tell me whether the evaluation is cross-case fair and harmonized.
+Please distinguish:
+
+* genuine methodological inconsistencies requiring artifact correction;
+* reasonable case-specific modeling differences;
+* language/metamodel limitations that are consistently exposed rather than errors.
+
+Do not recommend changes simply because another defensible representation is possible.
+Output
+CROSS-CASE HARMONY VERDICT
+Choose one:
+
+* Harmonized — no material cross-case inconsistencies
+* Harmonized with minor qualifications
+* Targeted corrections required
+* Material cross-case re-harmonization required
+
+CBQ-01 CROSS-CASE AUDIT
+Evaluate all six cases explicitly against the clarified definition.
+OTHER FRAMEWORK CONSISTENCY FINDINGS
+Report any inconsistent treatment outside CBQ-01.
+CASES REQUIRING CHANGES
+State None if no case requires correction. Otherwise give the exact case, item, reason, and required correction.
+FAIRNESS OF THE COMPARATIVE EVALUATION
+State whether the resulting metrics and benchmark comparisons can fairly be compared across the six cases under the same evaluation framework.
+ADDITIONAL ARTIFACTS NEEDED
+After completing the analysis, state None if the supplied model + Evidence Record + Benchmark Query CSV are sufficient. Otherwise identify exactly what additional artifact is necessary and why.
+Please be strict and source-faithful. The purpose of this final audit is not to make all six cases look alike, but to verify that the same evidence means the same thing under the same evaluation framework across all six cases.
+***
+I'll audit all six cases against the framework, with CBQ-01 as the main focus. I'll start by inventorying the 18 artifacts.
+
+# Final cross-case harmony audit: six SMDSL migration cases
+
+CBQ-01 is applied consistently in all six cases. Outside CBQ-01, though, two coding rules are applied differently from case to case, and both move RA-F and SE-2 rates by large amounts. Targeted corrections are needed before the six cases can be compared.
+
+**How I checked.** I worked from the 18 artifacts you named plus the Vue v8 note. I recomputed every case from its own records: RA, SE, the concern figures (SD, MR, CCR), and each query's answer set and QSB. Every case's reported profile reproduces exactly. I checked all six models against the frozen metamodel and compared like-for-like items across cases. I did not browse; judgements rest on each case's ESL-grounded MKIs. One disclosure: to see what the Vue v8 patch changed, I also diffed it against the frozen v7 Vue model and decision CSV that were already in your uploads.
+
+**Correction to my own earlier audit.** Finding X1 below affects Hibernate, which I had confirmed as fit to freeze. I audited Hibernate on its own and did not compare its EFFECT coding with the rule ASP.NET states explicitly. That was a gap in my earlier audit.
+
+---
+
+## CROSS-CASE HARMONY VERDICT
+
+**Targeted corrections required.**
+
+The cases need no re-modeling. The corrections are recodings of specific facets in specific cases, plus one model repair in Vue.
+
+---
+
+## CBQ-01 CROSS-CASE AUDIT
+
+Every NoDirectMapping in all six models lacks a `targetFeature` (47 in total; none has a target). In five cases the CBQ-01 answer set equals the set of MKIs traced to a NoDirectMapping. AndroidX has neither.
+
+| Case | Answer set / QSB | Pairing with SUPPORT_REMOVED | False inclusions | False omissions | Verdict |
+|---|---|---|---|---|---|
+| AndroidX | 0 / 0 (AQ-D) | n/a | none | None. The corpus states parity; `android.support` is deprecated, not removed; Jetifier's limits are tool scope (ANDX-MD-014, MD-029). | Consistent |
+| AngularJS | 7 / 4 | None; all seven use "no equivalent / not supported" wording | none | None. The ngResource and `$scope` items have no explicit absence statement in their ESLs. | Consistent |
+| ASP.NET | 6 / 7 | Paired where the source says "removed / no replacement" (184, 185, 186); SUPPORT_EXTERNALIZED for bundling (183); 072 and 103 are equivalence statements | none | Borderline: ClaimsPrincipal.Current (MKI-091). The API still exists but is not populated by default, and an adapter can enable it. Treating it as an EFFECT is defensible. | Consistent |
+| Hibernate | 8 / 11 | All paired except 026, an equivalence statement | none | Borderline 079/080 (settled earlier) | Consistent |
+| Jakarta | 8 / 4 | All paired | None; "optional" is correctly kept distinct from "removed" (JAK-MD-009) | none | Consistent |
+| Vue v8 | 18 / 15 | Partial (see X3) | Borderline: filters (075). One could argue methods are a direct replacement, but the source classifies filters as "removed". | Borderline: keys that cannot be written as v-on modifiers (137). Harder to separate from 118 than the rest. | Membership consistent; the structure needs X3 and X4 |
+
+**False inclusions or omissions.** I found none that requires correcting. The borderline items above are genuine judgement calls, not errors.
+
+**Application of the definition.**
+- In every case, removed symbols with a genuine successor stay ordinary Transformations. Examples: Hibernate `save`→`persist` and `@Where`→`@SQLRestriction`; Vue `.sync`, `$listeners` and `propsData`; Jakarta's namespace renames; ASP.NET modules→middleware.
+- Documented alternatives never cancel an NDM. They appear either as `possibleApproximation` alone (AngularJS, ASP.NET) or as that plus separate alternative Transformations (Hibernate, Vue, Jakarta for JAX-RPC). The definition allows both; this is a representational difference only.
+- Dropped runtime environments are excluded from CBQ-01 in both cases that have one: Vue's IE11 and Hibernate's Java 11 baseline. That is consistent. However, the rule is written down only in the Vue note. It should be stated at protocol level.
+
+**Defects the Vue v8 harmonization introduced.** These are X4 (model serialization) and X7 (decision records rewritten in place), detailed below. Neither changes CBQ-01 membership. The counts in the Vue note all reproduce: answer set 18, QSB 15, Core QSB median 15.5, 84 Transformations, 18 NDMs, 211 Features.
+
+---
+
+## OTHER FRAMEWORK CONSISTENCY FINDINGS
+
+### X1 — EFFECT SE coding rule is not uniform
+
+- **Category:** methodological inconsistency
+- **Severity:** Major
+- **Confidence:** High
+- **Source evidence:** The ASP.NET Evidence Record (lines 23 and 43) states the rule: the generic kinds BEHAVIOR_CHANGE, RISK_INTRODUCED, VALIDATION_REQUIRED and CONFIGURATION_SEMANTICS_CHANGED stay SE-1 unless the kind itself captures the queried meaning. Jakarta's MD-015 says the same. AngularJS and Vue follow it in practice.
+- **Artifacts:** Hibernate v4 and AndroidX v3 (main), plus one item each in AngularJS and Vue.
+- **What they say:** The same model pattern (a generic effect kind plus named before/after features) is coded differently:
+  - Hibernate codes it SE-2: BEHAVIOR_CHANGE 9/9, VALIDATION_REQUIRED 7/8, DEFAULT_VALUE_CHANGED 9/9, CONFIGURATION_SEMANTICS_CHANGED 3/4, RISK_INTRODUCED 2/2.
+  - AndroidX codes 9 generic-kind facets SE-2.
+  - ASP.NET codes 0/36 generic-kind effects SE-2; Vue 0/21. Both code DEFAULT_VALUE_CHANGED SE-1 where they use it (Vue 0/4; ASP.NET has none).
+  - Example pair: HIB-045 ("key subgraph always refers to Map key", EFFECT:2, RA-F) and VUE-038 ("v-if precedence over v-for", EFFECT:1, RA-P) are modeled identically.
+  - Two isolated exceptions: ANG-095 (RISK_INTRODUCED SE-2) and VUE-026 (CONFIGURATION_SEMANTICS_CHANGED SE-2).
+- **Why it matters:** It directly inflates Hibernate's and AndroidX's RA-F and SE-2 rates relative to the other cases.
+- **Action:** Apply the ASP.NET rule to Hibernate's 21 generic-kind facets, AndroidX's 9, ANG-095 and VUE-026. Also choose one rule for DEFAULT_VALUE_CHANGED: Hibernate has 9 at SE-2, Vue 4 at SE-1. I recommend SE-1, because the new default value is textual in both cases.
+- **Count impact (my recomputation):**
+  - Hibernate RA-F 74 → 57 (54.8% → 42.2%), or → 53 (39.3%) if DEFAULT_VALUE_CHANGED also goes to SE-1.
+  - AndroidX RA-F 80 → 76.
+  - Vue RA-F 53 → 52.
+  - The reverse direction (recoding the other four cases up) would touch about 120 facets and contradict the protocol's SE-1 definition.
+
+### X2 — Jakarta codes COND as SE-2; no other case ever does
+
+- **Category:** methodological inconsistency
+- **Severity:** Major
+- **Confidence:** High that the cases diverge; Medium on which direction to harmonize
+- **Source evidence:** Jakarta codes 19 COND facets SE-2: feature-presence or optional-product conditions with polarity plus subject features. Examples are JAK-043, 044, 064 and 068–075. Equivalent presence conditions elsewhere are SE-1: Hibernate `_cond0007` and `_cond0023`, Vue `_cond0011`, AndroidX `_cond0001`. The Jakarta record states a conservative rule for PRE but none for COND. It also says itself that the "OPTIONAL support has no first-class frozen-SMDSL status", which sits uneasily with SE-2 on those conditions.
+- **Why it matters:** It inflates Jakarta's RA-F and SE-2 rates relative to the other cases.
+- **Action:** Recode the 19 facets to COND:1, or adopt a cross-case "pure presence predicate → SE-2" rule and re-audit all six cases.
+- **Count impact:** Jakarta RA-F 62 → 53 (54.4% → 46.5%); SE-2 298 → 279.
+
+### X3 — Vue applies the "removed with no counterpart" convention only partially
+
+- **Category:** methodological inconsistency
+- **Severity:** Moderate
+- **Confidence:** High
+- **Source evidence:**
+  - In Hibernate (MD-007) and Jakarta (MD-007), every explicit "X is removed" item with no counterpart gets EFFECT plus SUPPORT_REMOVED alongside the NDM.
+  - Vue's own v7 MD-021 stated the same rule.
+  - In Vue v8, items 109, 023, 116, 118, 075, 077 and 078 say "removed", "no longer supported" or "no longer provides" but carry no EFFECT facet.
+- **Related problems:**
+  - VUE-103 (`Vue.util`) and VUE-104 (`config.silent`) code EFFECT:1 through `_c0073`, whose `affectedSourceFeatures` and rationale concern `productionTip` only. That is a tracing error.
+  - VUE-029 and VUE-106 attach SUPPORT_REMOVED to removals that do have a direct successor. Hibernate and Jakarta never do this.
+  - The v8 rewording of MD-021 makes EFFECT depend on what is "independently represented". That breaks the rule that facets are identified before modeling.
+- **Action:** Add the EFFECT facet with its own SUPPORT_REMOVED effect for the seven items, and repoint 103/104 to their own effects.
+- **Count impact:** CBQ-01 is unchanged. CBQ-07 answer set 36 → 43 and QSB 26 → 31. With their own effects, 103 and 104 would become RA-F.
+
+### X4 — Vue v8 model serialization defect
+
+- **Category:** integrity
+- **Severity:** Moderate
+- **Confidence:** High that the model is non-conformant; Medium on the effect in EMF
+- **Evidence:** The four new NoDirectMapping elements (`_ad0083`–`_ad0086`, inside `_c0124`–`_c0127`) are written as namespace-qualified `<ns0:complexity>`. Every other containment element in all six models is unqualified. My metamodel check fails on these four and reports 0 errors on the other five models. I did not test whether EMF tolerates the form.
+- **Action:** Re-serialize with unqualified `<complexity>` and re-run the conformance check.
+- **Count impact:** None once fixed. Until then, the Vue CBQ-01 AQ-D claim and the 84/18 counts depend on elements that may not load.
+
+### X5 — CBQ-03 "mandatory" is coded on different standards
+
+- **Category:** methodological inconsistency
+- **Severity:** Moderate
+- **Confidence:** Medium-High
+- **Evidence:**
+  - ASP.NET sets all 13 PMRs `mandatory=true` and puts all 26 PRE items in CBQ-03.
+  - That includes recommendations and risk statements: 005 ("can complicate"), 029, 030, 031 ("where possible") and 146.
+  - AngularJS, Jakarta, Hibernate and AndroidX code comparable recommendations `mandatory=false` and exclude them. Matching pairs: ASP-030 "dead code should be removed" against ANG-027, and ASP-020 against ANG-004.
+- **Action:** Apply the AngularJS/Jakarta modality rule to ASP.NET. Vue's "should" items (007, 130) are workflow gates in the official procedure and can stay.
+- **Count impact (estimate):** About 10 of ASP.NET's 26 items would drop out, CBQ-03 QSB 14 → about 12, and the Core QSB median 17.0 → about 16.0.
+
+### X6 — CBQ-05 answer sets are derived by different rules
+
+- **Category:** methodological inconsistency
+- **Severity:** Moderate
+- **Confidence:** Medium
+- **Evidence:**
+  - In every other Core query, each case's answer set equals its facet membership exactly.
+  - In CBQ-05, Vue includes only 2 of its 8 BRIDGE-facet MKIs (002, 003, 009, 015, 107 and 127 are left out).
+  - AngularJS leaves out 10 CLEANUP-facet MKIs. Two of them, 011 and 168, explicitly name removal of the bridge.
+  - Hibernate includes five items that have no BRIDGE or CLEANUP facet, and HIB-142 ("plan to remove" the emergency-brake settings) has no CLEANUP facet. Jakarta, by contrast, codes CLEANUP without a Bridge (JAK-104), and ASP.NET does so for recommendations to migrate away (139, 180).
+  - Part of the cause is the overlap between the BRIDGE and PRES facet definitions, a protocol limitation.
+- **Action:** Use one rule: the answer set is the MKIs with a BRIDGE or CLEANUP facet. Code CLEANUP wherever an explicit removal of a temporary mechanism is stated, starting with HIB-142.
+- **Count impact:** Vue CBQ-05 QSB 2 → 3, and its AQ-D needs re-evaluating. AngularJS CBQ-05 QSB 27 → 32.
+
+### X7 — Vue v8 rewrote two decision records in place
+
+- **Category:** integrity
+- **Severity:** Minor
+- **Confidence:** High
+- **Evidence:** VUE-MD-003 v7 explicitly rejected an NDM ("treating them as one NoDirectMapping obscures that intent distinction"); v8 reverses that decision under the same ID. VUE-MD-021 was rewritten. The harmonization note says only "MD count unchanged".
+- **Action:** Keep the v7 text and append a dated revision. This is the same standard Hibernate was held to (N2-02).
+- **Count impact:** None.
+
+### X8 — JAK-070 is RA-T but all its facets are SE-2
+
+- **Category:** methodological inconsistency
+- **Severity:** Minor
+- **Confidence:** High
+- **Evidence:** JAK-070 is coded RA-T with SE `SRC:2;TGT:2`. RA therefore cannot be derived from SE. The essential meaning (client and service can be migrated independently) has no facet.
+- **Action:** Add the missing facet at SE-0 (for example STEP:0), or log it as a documented exception.
+- **Count impact:** RA unchanged; one more facet.
+
+### X9 — HIB-026 codes an approximation-only target as TGT:1
+
+- **Category:** methodological inconsistency
+- **Severity:** Minor
+- **Confidence:** Medium
+- **Evidence:** The other cases code approximation-only targets TGT:2: AngularJS 043, 137 and 138; ASP.NET 072; Vue 074–078.
+- **Action:** Align HIB-026 to TGT:2.
+- **Count impact:** Hibernate RA-F +1.
+
+### Reasonable case-specific differences
+
+None of these needs correcting:
+- How alternatives sit beside an NDM: approximation-only, or approximation plus a separate Transformation.
+- Bridge granularity: AngularJS has one ngUpgrade Bridge with adapter Transformations (BRIDGE:1); ASP.NET has 16 Bridges.
+- REL coding of alternatives: family-level REL:1 in Hibernate and AngularJS against multi-target REL:2 in ASP.NET and Vue.
+- Hibernate models its compatibility settings as Preservations, not Bridges.
+- ASP.NET uses one conditioned MKI for unavailable .NET technologies (MD-028).
+- NDM `difficulty`/`kind`: EASY/MIX in Vue against COMPLEX/MANUAL elsewhere. This attribute is never scored.
+
+### Language and metamodel limitations, consistently exposed
+
+- No first-class OPTIONAL or support-window status (Jakarta, AngularJS).
+- An NDM cannot also carry FullAutomation (VUE-025 AUTO:0).
+- `cleanupRequired` exists only on Bridge.
+- Conditions cannot attach to PMRs (the ASP.NET COND:0 items).
+- No construct for alternative-strategy or decision sets.
+- No tool construct (AngularJS CBQ-04 is AQ-N).
+- All six cases name their Mappings after the concerns, so CCR measures residual cross-cutting rather than SMDSL's native consolidation. MR counting itself recomputes identically in all six cases.
+
+---
+
+## CASES REQUIRING CHANGES
+
+- **Hibernate:**
+  - X1: recode 21 generic-kind EFFECT facets to SE-1, plus the 9 DEFAULT_VALUE_CHANGED facets under whichever DEFAULT_VALUE_CHANGED rule you choose.
+  - X6: add a CLEANUP facet to HIB-142.
+  - X9: align HIB-026 to TGT:2.
+  - Recompute RA, SE and AQ.
+- **AndroidX:** X1, recode 9 facets (013, 064, 071, 077, 082, 083, 090, 091, 092).
+- **Jakarta:**
+  - X2: harmonize the 19 COND:2 facets.
+  - X8: fix JAK-070.
+  - The record's status line still reads "awaiting final verification/freeze"; update it.
+- **Vue:**
+  - X4: re-serialize the model.
+  - X3: EFFECT and SUPPORT_REMOVED for the seven items, and fix 103/104.
+  - X1: VUE-026.
+  - X6: CBQ-05 answer set.
+  - X7: decision revision history.
+- **ASP.NET:** X5, the mandatory flags and the CBQ-03 answer set.
+- **AngularJS:**
+  - X1: ANG-095 (no RA change).
+  - X6: CBQ-05 answer set (011 and 168 at minimum).
+
+---
+
+## FAIRNESS OF THE COMPARATIVE EVALUATION
+
+- **Comparable now:** CBQ-01 results, MKI and ESL counts, concern figures (SD, MR, CCR), QSB counting, and MDD. Each of these is applied by one rule everywhere, and every reported figure reproduces.
+- **Not yet comparable:**
+  - The RA-F and SE-2 rates. Hibernate and AndroidX (EFFECT) and Jakarta (COND) are coded more generously than ASP.NET, Vue and AngularJS. Ranking cases by RA today would partly reflect coding style rather than SMDSL fit; on current numbers Hibernate sits about 13–15 points too high and Jakarta about 8.
+  - The CBQ-03 and CBQ-05 QSB and AQ figures, until X5 and X6 are fixed.
+- **After the targeted corrections:** I expect the six cases to be fairly comparable under one framework.
+
+---
+
+## ADDITIONAL ARTIFACTS NEEDED
+
+**None.** The models, Evidence Records and Benchmark Query CSVs were enough for every conclusion here.
+***
+We reviewed your cross-case findings carefully. We agree with the goal of cross-case fairness, but we want to make one methodological distinction explicit before applying any corrections:
+Same framework does not mean the same coding outcome. It means the same decision criterion is applied independently to each case.
+The six migration cases were intentionally analyzed independently against their own evidence corpora. They involve different technologies, different source documents, different kinds of migration knowledge, and different degrees of structural expressibility in SMDSL. Therefore, we should not normalize cases mechanically simply because their RA/SE distributions or modeling patterns differ.
+Cross-case fairness means:
+
+* applying the same evaluation definitions and decision criteria;
+* not forcing the same numerical or structural outcome;
+* allowing different results when the underlying source evidence or semantic explicitness is genuinely different.
+
+For every cross-case inconsistency you previously identified, please re-adjudicate it using this question:
+Could the observed difference reasonably be explained by differences in the source evidence, the semantic content of the migration fact, or how completely SMDSL captures that particular fact?
+If yes, the difference should remain and be documented as a legitimate case-specific outcome.
+If no—that is, the evidence and structural representation are materially equivalent but we simply applied the evaluation rule differently—then it is a genuine harmonization issue and should be corrected.
+This distinction is especially important for RA and SE. For example, two items using the same broad `SemanticEffect.kind` do not necessarily require the same SE code. If one item's essential semantics are fully captured by typed structure and another item's important meaning remains in free text, different SE values may be correct.
+Likewise, two ApplicabilityConditions do not necessarily deserve the same SE value merely because both use the same metamodel construct. The question is whether the essential condition semantics are structurally represented in each case.
+Please therefore reconsider your findings X1–X9 under this principle.
+For each finding, classify it as exactly one of:
+
+* ACCEPT — genuine cross-case inconsistency
+* PARTIALLY ACCEPT — a real issue exists, but the proposed normalization/correction is too broad
+* REJECT — legitimate case-specific difference under the common framework
+
+For each finding, briefly explain:
+
+1. what the common evaluation criterion actually is;
+2. whether the cases applied that criterion differently;
+3. whether the observed difference instead comes from different evidence or semantic explicitness;
+4. whether any artifact change is truly necessary.
+
+Please be particularly careful with:
+
+* X1 — EFFECT SE coding;
+* X2 — COND SE coding;
+* X5 — mandatory PRE / CBQ-03;
+* X6 — CBQ-05 answer-set construction.
+
+Do not infer a global rule merely because one case documented a local modeling convention.
+The evaluation report/protocol, not any individual migration case, is the authority for the cross-case criterion.
+Our reason for asking for this re-adjudication is that each migration case was already independently audited and brought to a defensible state before the cross-case comparison. We absolutely want to fix genuine inconsistencies, but we do not want to damage independently sound cases merely to make their coding patterns look uniform.
+The scientifically stronger position is:
+Different cases may legitimately produce different RA/SE/AQ outcomes under the same framework, provided the same decision criterion was applied fairly to each case.
+Please finish with:
+RE-ADJUDICATED CROSS-CASE VERDICT
+Choose one:
+
+* No material harmonization changes needed
+* Only targeted local corrections needed
+* Several genuine cross-case coding inconsistencies remain
+* Material re-harmonization is still required
+
+Then list exactly which cases, if any, still require modification after applying this stricter criterion.
+***
+I re-checked X1–X9 item by item against the protocol's own definitions. I now treat each case's local conventions as context only, including ASP.NET's written EFFECT rule. My earlier round over-reached on X1 and X2, and the broad recodings I proposed there are withdrawn. What remains is mostly small, local corrections. One residual difference does cross cases (X1b) and needs a one-line protocol clarification.
+
+## X1: EFFECT SE coding — PARTIALLY ACCEPT
+
+1. **The protocol's criterion.** SE-2 means the facet's essential meaning is held by dedicated structure. SE-1 means the facet exists in the model but its essential meaning sits in free text. The effect kind alone does not decide the code.
+2. **Was it applied differently?** Mostly not, so I withdraw the recoding by effect kind.
+   - In ASP.NET, AngularJS and Jakarta, the features an effect points to are usually broad areas, such as "System.Web.HttpContext → ASP.NET Core HttpContext" or "AngularJS 1.x application". The specific consequence is only in the rationale, so SE-1 is correct there.
+   - In Hibernate, most effects point to features that name the specific old and new behaviour, such as "Key subgraph always refers to Map key" or "char(1) → varchar(1)". By the protocol's criterion, SE-2 is defensible.
+3. **What remains after the item-level check:**
+   - **(a) Local over-coding**, judged against each case's own model:
+     - Hibernate 006, 007, 048 and 139 (141 is borderline). The essential risk is only in text: bytecode incompatibility, Integer unboxing, a vague exception target, a list of test coverage.
+     - AndroidX 064, 077, 082, 083, 090 and 091. The features are generic and the consequence is in text.
+     - ANG-095. The cost is in text; its RA does not change.
+   - **(b) One genuine cross-case difference in threshold.** Vue codes items as SE-1 even though their features name the specific old and new state as precisely as Hibernate's SE-2 items do. Example: VUE-038 "same-element v-if + v-for → v-if precedence", against HIB-045. The other Vue items in this position are 038, 039, 043, 048, 057, 067, 084, 085 and 105.
+
+     The protocol does not say whether a pair of specific old/new Features under a typed kind counts as SE-2. Neither the source evidence nor how fully SMDSL captures the item explains the difference; the two cases simply read the rule differently. I withdraw my earlier claim about VUE-026; its SE-2 is justified.
+4. **Change needed:**
+   - Recode the local items in (a): Hibernate RA-F 74 → 70 (69 if 141 is included); AndroidX 80 → 78.
+   - For (b), add one sentence to the protocol settling the old/new feature-pair question, then review the nine Vue items against it. If SE-2 is affirmed, Vue RA-F rises by up to 8.
+
+## X2: COND SE coding — PARTIALLY ACCEPT
+
+1. **The protocol's criterion.** Is the essential condition structurally represented?
+2. **Cross-case comparison: REJECT.** Jakarta's SE-2 conditions are pure presence tests on a typed subject feature with a polarity, such as "the selected product implements optional technology X" or "module metadata exists". The SE-1 conditions I cited elsewhere carry extra meaning in their expression text: an intent (Hibernate `_cond0007`), a reliance on old behaviour (Hibernate `_cond0023`), a "may … until" qualifier (Vue `_cond0011`), or a need test (AndroidX `_cond0001`). That is a difference in what the conditions mean, not in how the rule was applied.
+3. **Genuine local issue inside Jakarta.** The same condition element is coded differently for MKIs that use it with the same meaning:
+
+   | Condition | Coded SE-2 | Coded SE-1 |
+   |---|---|---|
+   | `_cond0008` | 071, 081 | 114 |
+   | `_cond0009` | 072 | 115 |
+   | `_cond0010` | 073 | 116 |
+   | `_cond0011` | 074 | 117 |
+
+   Two other differences are justified: 006 vs 094 (006's statement is broader than the Tomcat condition it uses) and 045 (the negated case).
+4. **Change needed:** align 114–117 with their twins. If raised to COND:2, Jakarta RA-F goes from 62 to 66.
+
+## X3: Vue removal effects — PARTIALLY ACCEPT
+
+1. **The protocol's criterion.** A facet is identified from what the MKI states. EFFECT covers support consequences that are "not related to a feature-to-feature case".
+2. **Vue's practice is statement-based and coherent.** A bare removal statement gets EFFECT (025, 063, 072, 080, 106). A removal paired with a named replacement path gets REL only (023, 075, 077, 078, 116, 118). That is a legitimate per-item criterion; I withdraw the cross-case normalization and the point about 029/106.
+3. **Two deviations from Vue's own criterion:**
+   - **VUE-109** ("Vue 3 no longer provides an SSR bundle renderer") is a bare removal with no EFFECT facet.
+   - **VUE-103 and VUE-104** are linked to `_c0073`, whose affected feature and rationale are productionTip only. That is a tracing error, not a judgement call.
+4. **Change needed:**
+   - Give 109 EFFECT and SUPPORT_REMOVED. CBQ-07 gains one MKI; QSB is unchanged because ESL-002 is already counted.
+   - Give 103 and 104 their own effects. They become RA-F (+2).
+
+## X4: Vue v8 model serialization — ACCEPT
+
+This is a model defect, not a coding difference. The four new NoDirectMapping elements are written as namespace-qualified `ns0:complexity`, unlike every other element in the six models, and they fail the conformance check. Re-serialize them. No metric changes.
+
+## X5: mandatory requirements in CBQ-03 — PARTIALLY ACCEPT
+
+1. **The protocol's criterion.** CBQ-03 contains the MKIs whose evidence establishes a mandatory requirement.
+2. **Cross-case comparison: REJECT.** AngularJS excludes mostly items from supplementary sources worded as "recommends". ASP.NET's "should" items come from Microsoft's ordered preparation steps. That is a difference in the evidence, and ASP.NET's reading is defensible.
+3. **Two ASP.NET items fail on their own wording:**
+   - **ASP-005**, "can complicate migration", is a risk statement and asserts no requirement.
+   - **ASP-031** is qualified "where possible".
+4. **Change needed:** remove both from CBQ-03. QSB goes from 14 to 12 and the Core QSB median from 17.0 to 16.0. Also review the PRE facet on 005.
+
+## X6: CBQ-05 answer sets — PARTIALLY ACCEPT
+
+1. **The protocol's criterion.** A Core query's reference answer set (RAS) is derived from the evidence for that question. It is not defined as "every MKI with the facet", so I withdraw that rule.
+2. **Mostly legitimate case differences:**
+   - Vue has a single compatibility mechanism and answers at mechanism level.
+   - Hibernate's temporary settings are Preservations by evidence.
+   - AngularJS's cleanup of its own legacy files is not cleanup of a temporary mechanism.
+   - Vue excludes the build's overhead (VUE-015) while ASP.NET includes the adapters' overhead (ASP-089). That is inconsistent, but it changes neither QSB nor AQ, so documenting it is enough.
+3. **Genuine items:**
+   - **ANG-011 and ANG-168** explicitly state that the upgrade bridge is removed. They are equivalent to the included 053 and 160–166.
+   - **HIB-142** is a practitioner's "temporary … plan to remove" statement without a CLEANUP facet, while JAK-104, which rests on equivalent practitioner evidence, has one.
+4. **Change needed:**
+   - Add ANG-011 and ANG-168 to CBQ-05 (QSB 27 → 29).
+   - Add a CLEANUP facet to HIB-142 (RA stays P).
+
+## X7: Vue decision records rewritten in place — ACCEPT
+
+This is an audit-trail issue, held to the same standard as Hibernate's N2-02. Keep the v7 text of MD-003 and MD-021 and append dated revisions. No metric changes.
+
+## X8: JAK-070 coded RA-T — REJECT
+
+The protocol allows RA-T when an item survives only as text. Jakarta documents that the frozen facet list has no slot for "client and service can migrate independently". That is a limitation of the facet list, exposed openly. No change.
+
+## X9: HIB-026 target coded SE-1 — REJECT
+
+Its approximation is a family-level feature ("find / eager fetching / EntityGraph / …") whose choice is textual. The SE-2 approximations in other cases point to specific features. That is a difference in what the model captures. No change.
+
+---
+
+## RE-ADJUDICATED CROSS-CASE VERDICT
+
+**Only targeted local corrections needed.** The one exception is X1b, a single threshold difference between Vue and Hibernate. It needs a one-sentence protocol clarification and then an item review in Vue; no other case is affected.
+
+| Case | Required modifications |
+|---|---|
+| Vue | Re-serialize the four NoDirectMappings (X4). Add EFFECT and SUPPORT_REMOVED to 109, and fix the tracing of 103/104 (X3). Append decision revision history (X7). After the protocol clarification, review the effect SE codes of 038, 039, 043, 048, 057, 067, 084, 085 and 105 (X1b). |
+| Hibernate | Recode the EFFECT facet of 006, 007, 048 and 139 to SE-1 (141 borderline) (X1a). Add a CLEANUP facet to 142 (X6). |
+| AndroidX | Recode the EFFECT facet of 064, 077, 082, 083, 090 and 091 to SE-1 (X1a). |
+| Jakarta | Align COND on 114–117 with 071–074 and 081 (X2). |
+| ASP.NET | Remove 005 and 031 from CBQ-03 (X5). |
+| AngularJS | Add 011 and 168 to CBQ-05 (X6). Recode ANG-095's EFFECT to SE-1 (no RA change) (X1a). |
+
+Once these are applied, the differences left between the cases in RA, SE, AQ and QSB come from their evidence and from how fully SMDSL captures each fact. They can be reported as legitimate case-specific results under one framework.
+***
+We have now completed the targeted post-cross-case corrections for all six SMDSL evaluation cases. This is the final cross-case verification pass. Your role in this pass is verification, not redesign.
+Main question
+Have we applied the same evaluation concepts, definitions, coding rules, and semantic interpretations fairly and consistently across all six migration cases, despite differences in their technologies and source documentation?
+The authority is the attached SMDSL evaluation report/protocol and frozen metamodel.
+Cross-case consistency does not mean equal RA/SE/AQ distributions or identical modeling patterns. Different outcomes are valid when they follow from different evidence or different degrees of structural expressibility.
+Please therefore look only for cases where materially equivalent evidence/representation has been evaluated using different criteria.
+Materials attached
+We will provide:
+
+* the final evaluation report/protocol;
+* the frozen SMDSL `.ecore`;
+* for each of the six cases:
+   * final Evidence Record `.md`;
+   * final concrete `.model`;
+   * final Source Register;
+
+The Evidence Record contains the MKIs, facets, RA/SE coding, benchmark queries, adjudication history, and evaluation profile. If you need another exact artifact such as an MKI CSV, Benchmark Query CSV, validation report, or concern record to verify a finding, ask for that specific file rather than infer its contents.
+What we changed after your previous cross-case audit
+1. Vue 2 → Vue 3
+We accepted X3/X4/X7 as genuine local integrity/history issues and corrected them.
+For X1b, we rejected blanket EFFECT normalization and adjudicated the nine items individually against the protocol:
+
+* changed `048`, `067`, `085`, `105` to `EFFECT:2`;
+* retained `038`, `039`, `043`, `057`, `084` as `EFFECT:1`.
+
+We did not reopen Vue CBQ-01.
+2. Hibernate ORM
+We accepted targeted EFFECT inconsistencies:
+
+* `006`, `007`, `048`, `139`: `EFFECT:2 → EFFECT:1`, with corresponding `RA-F → RA-P`;
+* `141`: retained `EFFECT:2 / RA-F` after individual review.
+
+For `142`, we accepted the missing CLEANUP facet but kept it SE-0 because the cleanup meaning is evidence-grounded but not structurally represented. We did not manufacture a Bridge.
+Other proposed normalization, including changes not supported by equivalent semantics, was rejected.
+3. Android Support Library → AndroidX
+We rejected the proposed six local EFFECT recodings after checking the actual evidence.
+Instead, a separate PRE/CBQ-03 inconsistency was found:
+
+* `009` remains PRE but is non-mandatory and was removed from CBQ-03;
+* `073` and `117` gained PRE as path-specific prerequisites;
+* `071` remained a prerequisite;
+* CBQ-03 became `071, 073, 117`.
+
+No changes were made to the empty CBQ-01, Jetifier cleanup treatment, parity mappings, or other defensible case-specific decisions.
+4. Java EE 8 → Jakarta EE 9
+We accepted the duplicated-condition inconsistency:
+
+* `114–117`: `COND:1 → COND:2`, because they reuse the same first-class condition structures as the corresponding optional-technology items.
+
+We rejected broader normalization and made no model changes.
+5. ASP.NET Framework → ASP.NET Core
+We reconsidered only `005` and `031`.
+
+* `005`: PRE was removed entirely because the evidence states a migration risk, not a prerequisite.
+* `031`: PRE was retained because deprecated-API cleanup is preparation-stage knowledge, but it is non-mandatory because the source says “where possible.”
+* both were removed from mandatory CBQ-03;
+* the PMR representation was split accordingly.
+
+We did not reopen unrelated ASP.NET decisions.
+6. AngularJS → Angular
+We accepted two targeted corrections:
+
+* added `011` and `168` to CBQ-05 because they explicitly describe cleanup/end-state obligations of the ngUpgrade coexistence bridge;
+* `095`: `EFFECT:2 → EFFECT:1`, because the generic `RISK_INTRODUCED` kind captures only the broad category while the specific extra-change-detection semantics remain textual.
+
+We did not add every CLEANUP item to CBQ-05; unrelated code/test/dependency cleanup is not automatically an answer about temporary compatibility mechanisms.
+Additional protocol repair
+Where some case artifacts had paraphrased Core Benchmark Query wording, we restored the query texts verbatim to the frozen Core Benchmark Query catalogue. This was a protocol consistency repair, not a semantic redefinition of the cases.
+Final audit task
+Please perform a final cross-case harmony audit against the attached evaluation framework.
+Pay particular attention to:
+
+* RA-F / RA-P / RA-T / RA-U criteria;
+* SE-2 / SE-1 / SE-0 thresholds;
+* EFFECT and COND coding;
+* evidence-derived PRE versus mandatory CBQ-03 membership;
+* BRIDGE and CLEANUP semantics;
+* CBQ-05 construction;
+* AUTO versus mandatory `Transformation.complexity`;
+* NoDirectMapping versus workaround/approximation;
+* consistency between facet evidence, concrete model structure, RAS membership, AQ, and QSB;
+* whether any case-specific modeling convention has accidentally been treated as a global evaluation rule.
+
+Do not:
+
+* normalize cases merely because their scores differ;
+* propose new SMDSL concepts or metamodel extensions;
+* redesign already defensible models;
+* reopen resolved findings without concrete evidence;
+* infer that using the same metamodel construct automatically implies the same SE score.
+
+For every remaining genuine inconsistency, report:
+
+1. case and exact MKI/query/model element;
+2. current treatment;
+3. why it violates the common evaluation criterion;
+4. the minimal correction required;
+5. whether any metric/artifact must be recomputed.
+
+If an apparent difference is legitimately explained by different evidence or semantic explicitness, classify it as NO CHANGE and briefly explain why.
+Please be conservative: absence of further findings is a valid outcome.
+Finish with:
+FINAL CROSS-CASE HARMONY VERDICT
+Choose exactly one:
+
+* All six cases are materially harmonized under the common evaluation framework
+* Only minor/local corrections remain
+* Several genuine cross-case inconsistencies remain
+* Material re-harmonization is required
+
+Then list only the cases and exact items that still require modification, if any.
+***
+I'll verify each claimed correction against the new artifacts, then rerun the cross-case checks.
+
+Only three small, local corrections remain, and none of them changes a cross-case criterion. Every other change you described checks out against the artifacts.
+
+**What I checked:**
+- All six models conform to the frozen metamodel (SHA `373a9bd3…`), with 0 errors. None has namespace-qualified child elements any more, so Vue's serialization defect is fixed.
+- Every reported RA/SE/KC/AQ/QSB/MDD profile reproduces from its own records, except Jakarta's RA (finding 1).
+- In every case, the CBQ-01 answer set equals the set of MKIs traced to a NoDirectMapping. The only exceptions are the rationale items 060/104 (ASP.NET), 007/068 (Jakarta) and 134 (Vue), which I had already accepted as consistent.
+- Every corrected item now has the coding you described: Vue 048/067/085/105/109/103/104; Hibernate 006/007/048/139/141/142; AndroidX 009/071/073/117; ASP.NET 005/031; AngularJS 011/168/095; Jakarta 114–117.
+
+## Remaining genuine inconsistencies
+
+**1. Jakarta: JAK-MKI-114, 115, 116, 117. Your COND correction left RA out of step.**
+- **Current treatment:** `SRC:2;TGT:2;REL:2;COND:2`, still `RA-P`.
+- **Why it violates the criterion:** the protocol says RA follows from SE ("any SE-1 or SE-0 on an essential facet means RA-P"). After the COND recode, none of the four has a facet below SE-2. Their twin, JAK-071, is RA-P only because of `EFFECT:1` for its portability clause ("portable applications cannot assume…"). That clause is not part of the 114–117 statements.
+- **Minimal correction:** set all four to RA-F. If you think they carry an essential meaning that has no facet yet, add that facet instead.
+- **Recompute:** Jakarta RA goes from 62 F / 51 P / 1 T to 66 F / 47 P / 1 T, so RA-F moves from 54.4% to 57.9%. SE, queries and QSB are unchanged.
+
+**2. AndroidX: `_pmr0003`, `_pmr0005` and `_pmr0006`, which back CBQ-03 items 071, 073 and 117.**
+- **Current treatment:** all three PMRs have `mandatory="false"`, yet their MKIs make up the "mandatory requirements" answer set. CBQ-03 is still rated AQ-P.
+- **Why it violates the criterion:** the evidence is the same kind as in other cases. Each requirement is a must that applies once a particular optional path or context is chosen. The other cases encode that kind of requirement as `mandatory="true"`, keeping the scope in the note or a condition:
+  - AngularJS `_pmr0003` and `_pmr0004` ("For the UpgradeModule hybrid path…")
+  - ASP.NET `_pmr0010`
+  - Vue's TypeScript and tooling PMRs
+
+  As AndroidX stands, all five of its PMRs are false. A structural query cannot separate these three from the recommendations behind `_pmr0001` and `_pmr0002`, so the AQ-P rationale ("PMRs/conditions expose these requirements") does not hold.
+- **Minimal correction:** set the three PMRs to `mandatory="true"` and keep the path scope in the notes and the existing conditions `_cond0003`/`_cond0004`.
+- **Recompute:** none; the answer set, QSB 4 and AQ-P all stay the same. Only the model hash changes. The other option is to keep `false` and downgrade CBQ-03 to AQ-N, but that would judge AndroidX by a different criterion from AngularJS.
+
+**3. Hibernate: Core query wording for CBQ-03 to CBQ-08.** The protocol repair you described for the other cases was not applied here.
+- **Current treatment:** Hibernate v5 still uses paraphrases, for example CBQ-05 "…mechanisms and cleanup obligations are present?" and CBQ-08 "…procedures and steps are represented?". The other five cases use the frozen catalogue text verbatim.
+- **Why it violates the criterion:** the protocol requires the eight Core queries to be "applied unchanged to every case".
+- **Minimal correction:** restore the six texts verbatim.
+- **Recompute:** none expected. I checked that Hibernate's answer sets for CBQ-03 and CBQ-06/07/08 already match the frozen questions: mandatory PMRs for CBQ-03, and the PRES, EFFECT and STEP facet sets for the other three. CBQ-04 is empty, and CBQ-05 is evidence-derived.
+
+## Differences that need no change
+
+- **Vue 038, 039, 043, 057 and 084 kept at EFFECT:1, and HIB-141 kept at EFFECT:2.** Each was adjudicated item by item against the protocol's SE criterion, and the stated reasons point to differences in what the typed structure captures. Not reopened.
+- **HIB-142 at CLEANUP:0.** This matches JAK-104: the cleanup comes from the evidence but has no structural carrier. No Bridge exists, and no Step removes the settings. ANG-168 is CLEANUP:1 because a decommissioning Step (`_step0014`) carries it.
+- **CBQ-05 answer sets.**
+  - AngularJS leaves out 026, 027, 152, 159, 164, 165, 167 and 169. These are cleanup of legacy code, tests and dependencies, not of a temporary mechanism.
+  - Vue answers at the level of the mechanism.
+  - Hibernate includes 097, 104, 127 and 131 as Preservations the evidence calls temporary, with no BRIDGE facet.
+
+  All three follow the evidence-derived rule for answer sets.
+- **ASP.NET 005 and 031.** 005 no longer has PRE. 031 is a non-mandatory PRE with its own PMR. Both are consistent with the AngularJS and Jakarta reading of "must".
+- **Identical condition elements coded differently.** Jakarta `_cond0013` (006 vs 094) and `_cond0004` (045) are justified by a broader statement and a negated predicate. AndroidX `_cond0002` (070 vs 076) is justified because 070's negative tool scope is not what that condition expresses.
+- **Earlier exceptions.** JAK-070 (RA-T, a gap in the facet vocabulary) and HIB-026 (a family of approximate targets) stand as accepted.
+
+## FINAL CROSS-CASE HARMONY VERDICT
+
+**Only minor/local corrections remain.**
+
+Cases and items still to modify:
+- **Java EE 8 → Jakarta EE 9:** set JAK-MKI-114 to 117 to RA-F, then update the RA profile.
+- **Android Support 28 → AndroidX 1.0:** set `_pmr0003`, `_pmr0005` and `_pmr0006` to `mandatory="true"`.
+- **Hibernate ORM 6.6 → 7.0:** restore the frozen wording of CBQ-03 to CBQ-08.
+
+No changes needed for AngularJS, ASP.NET or Vue.
+***
+We applied the three remaining local corrections from your previous ]CROSS-CASE HARMONY VERDICT.
+Attached are the updated final artifacts for:
+
+* Java EE 8 → Jakarta EE 9 — `v5_final_cross_case_harmony`
+* Android Support 28 → AndroidX 1.0 — `v5_final_cross_case_harmony`
+* Hibernate ORM 6.6 → 7.0 — `v6_final_cross_case_harmony`
+
+Please perform a final verification only. Do not redesign the cases or reopen previously accepted differences unless the updated artifacts contain a concrete inconsistency.
+Changes we applied
+1. Jakarta EE
+Following your finding:
+
+* `JAK-MKI-114`
+* `JAK-MKI-115`
+* `JAK-MKI-116`
+* `JAK-MKI-117`
+
+were changed from RA-P → RA-F.
+Their facets remain:
+`SRC:2; TGT:2; REL:2; COND:2`
+No facet, model, query, SE, AQ, QSB, KC, or MD change was made.
+Updated RA profile:
+
+* 66 F / 47 P / 1 T / 0 U
+
+Please verify that this correctly resolves the RA/SE propagation inconsistency and that no related artifact became inconsistent.
+2. AndroidX
+Following your finding, we changed:
+
+* `_pmr0003`
+* `_pmr0005`
+* `_pmr0006`
+
+from:
+`mandatory="false"`
+to:
+`mandatory="true"`.
+Their scope remains contextual/path-specific rather than globally mandatory:
+
+* `_pmr0003`: mandatory when code-generation libraries are in scope;
+* `_pmr0005`: mandatory for the standalone Jetifier path;
+* `_pmr0006`: mandatory for the Android Studio migration-command path.
+
+Existing notes and applicability conditions preserve this scope.
+CBQ-03 remains:
+`ANDX-MKI-071; ANDX-MKI-073; ANDX-MKI-117`
+with the same AQ-P and QSB=4.
+We also updated the wording of ANDX-MD-014 because it previously said “non-mandatory dependency PMR,” which would directly contradict the corrected model.
+No RA/SE/AQ/QSB/KC/MDD change was made.
+Please verify that the corrected mandatory flags and MD-014 are mutually consistent and that CBQ-03 is now structurally defensible under the common framework.
+3. Hibernate
+Following your finding, we restored CBQ-03 through CBQ-08 verbatim to the frozen Core Benchmark Query catalogue.
+Only `QueryText` changed.
+The following remain unchanged:
+
+* RAS membership;
+* contributing ESLs;
+* AQ;
+* QSB;
+* rationales;
+* MKIs/facets;
+* RA/SE;
+* KC;
+* MDs;
+* concrete model.
+
+Please verify that all eight Core Benchmark Queries now exactly match the frozen catalogue and that no semantic recomputation was required.
+Final task
+Please answer only these questions:
+
+1. Were all three corrections implemented correctly?
+2. Are the updated records, models, Evidence Records, and validation/profile values internally consistent?
+3. Do any of these three corrections introduce a new inconsistency?
+4. Considering your previous audit plus these corrected artifacts, is there any remaining material cross-case inconsistency across the six migration cases under the frozen evaluation framework?
+
+Apply the same principle as before:
+Cross-case harmony means the same evaluation criteria are applied fairly, not that cases must have identical structures or numerical outcomes.
+Do not flag a difference merely because two cases use the same metamodel construct differently. Flag it only if materially equivalent evidence and structural representation have genuinely been evaluated using different criteria.
+If you identify a remaining issue, provide:
+
+* exact case;
+* exact MKI/query/model element;
+* current value;
+* why it violates the frozen framework;
+* minimal correction required.
+
+If there is no remaining issue, say so explicitly.
+Finish with exactly:
+FINAL POST-CORRECTION VERDICT
+Choose one:
+
+* All six cases are materially harmonized and no further changes are needed
+* One or more minor local corrections still remain
+* Material cross-case inconsistencies still remain
+
+Then list the exact remaining items, if any.
+***
+I'll verify the three corrections against the new artifacts, starting with an inventory of what was uploaded.
+
+I checked Jakarta and Hibernate. **AndroidX could not be checked**: the latest AndroidX upload is still v4 (model `caab7b9b…`, sha `fb8ab30f…`), and in that model `_pmr0003`, `_pmr0005` and `_pmr0006` are still `mandatory="false"`. No v5 AndroidX Evidence Record, model, Benchmark Query or Modeling Decision file was attached.
+
+## 1. Were the three corrections implemented correctly?
+
+**Jakarta (v5): yes.**
+- Compared with v4, the only change in any record is `RA_Class` on JAK-MKI-114, 115, 116 and 117, from RA-P to RA-F.
+- Their SE coding is unchanged at `SRC:2;TGT:2;REL:2;COND:2`, so RA-F is what the frozen RA rule gives.
+- Recomputed from the records: RA 66 F / 47 P / 1 T / 0 U. The only RA/SE mismatch flagged is JAK-MKI-070 (RA-T), which was already accepted.
+- SE (302/53/3 of 358), CCR 4/12, Core QSB (4, 23, 8, 8, 3, 13, 16, 5; median 8) and MDD 0.211 all match the stated profile.
+- The model is byte-identical to the verified v4 model (`aaacf779…`), and that hash matches the one stated in the Evidence Record.
+
+**Hibernate (v6): the wording is restored, but one answer set no longer fits the restored question (Issue H-1 below).**
+- CBQ-03 to CBQ-08 now match the frozen catalogue word for word. No other cell changed.
+- The model is byte-identical to v5 (`2fbdf864…`).
+- Every recomputed value matches the stated profile: RA 70/65, SE 357/69/4, CCR 9/12, Core QSB median 10, MDD 0.289.
+- The CBQ-08 answer set is exactly the 13 items with a step facet, which fits the restored wording.
+
+**AndroidX (v5): cannot be verified** with the files provided.
+
+## 2. Are the updated records internally consistent?
+
+- **Jakarta:** yes. Every Evidence Record table matches its attached CSV with no row differences. The profile and the adjudication note agree with the records.
+  - JAK-MD-009 still says the optional status "remains only partially representable". Its rationale limits that statement to optional-related EFFECT facets, and 114–117 have no EFFECT facet. So it does not contradict RA-F, and the adjudication note explains the difference.
+- **Hibernate:** the tables match the CSVs, and the duplicate uploads are identical copies. The one exception is the statement "the existing Hibernate RASs already answer the frozen questions", which does not hold for CBQ-03.
+
+## 3. Did any correction introduce a new inconsistency?
+
+The Hibernate correction exposed one. I should have caught it in the previous pass. Checking the answer sets against the exact frozen CBQ-03 wording shows it now.
+
+**Issue H-1**
+- **Category:** possible omission, and a methodological inconsistency across cases.
+- **Severity:** Moderate. **Confidence:** Medium–High.
+- **Source evidence:** HIB-ESL-051, the Hibernate ORM 7.0 Migration Guide section on arrays and DDL, whose Source Register note includes "Sybase XML prerequisite".
+- **Element involved:** CBQ-03 answer set, which is HIB-MKI-001 and HIB-MKI-002 only.
+- **What HIB-MKI-123 says:** "Sybase ASE requires XML support to be enabled before using the new XML array mapping." It has a PRE facet. It is excluded from CBQ-03, and HIB-MD-030 explains this only as a modeling choice: there is no prerequisite record, the requirement is held in a condition, and PRE is coded SE-0.
+- **What the evidence supports:** an official, definite requirement that must be met before a migration step can proceed. That step is the array migration in HIB-MKI-121 and HIB-MKI-122. It applies to a defined scope (Sybase, new mapping in use). The frozen wording, "before the migration or before a migration step can proceed", covers it.
+- **Why this is a problem:**
+  - The protocol derives the answer set from the evidence, independently of the model. Leaving an item out because SMDSL has no scoped prerequisite construct lets the model decide membership. The model's weakness should instead show up in the AQ class and in PRE SE-0.
+  - Other cases apply the criterion the other way. AndroidX includes ANDX-MKI-117 ("Using … Refactor > Migrate to AndroidX requires Android Studio 3.2 or later"), and its rationale is "requirements that must hold when the relevant migration/tool path applies". Jakarta includes JAK-MKI-052, a requirement specific to one runtime.
+  - The exclusions in the other cases are all recommendations (ANDX-009, JAK-053, ASP-031, the AngularJS "should" items). By the same criterion, HIB-MKI-138 is correctly excluded. HIB-MKI-123 is not a recommendation.
+- **Alternative reading:** one could argue that enabling a database feature is target configuration rather than a migration requirement. But Jakarta counts runtime-capability requirements (JAK-MKI-008) in CBQ-03, so excluding HIB-MKI-123 would still apply a different criterion.
+- **Minimal correction:**
+  - Add HIB-MKI-123 to the CBQ-03 answer set.
+  - Add HIB-ESL-051 to its contributing sources, with the entry "HIB-ESL-051: HIB-MKI-123".
+  - Change QSB from 5 to 6.
+  - Revise the rationale to say that the Sybase prerequisite is answerable only through condition text (PRE:0), so AQ stays AQ-P.
+  - Update the Core QSB list in the profile to 11, 34, 6, 0, 6, 15, 54, 9.
+  - Reword the v6 statement that no answer set changed.
+- **Effect on results:** CBQ-03 goes from 2 to 3 items and QSB from 5 to 6. The AQ class stays AQ-P, the Core QSB median stays 10, and nothing else changes. The model does not need to change; HIB-MD-030's choice of a condition rather than a prerequisite record stays valid.
+
+Neither Jakarta correction nor the Hibernate wording change introduced anything else.
+
+## 4. Any material cross-case inconsistency left?
+
+Across the five cases I could check, I found no material one. I re-ran the cross-case comparison for CBQ-03, the query whose wording just changed, across all six cases' latest records. Apart from H-1, every case uses the same criterion: definite requirements are in, even when limited to one path or scope, and recommendations are out. AndroidX still needs its v5 files checked; the v4 CBQ-03 answer set and rationale are consistent with this criterion.
+
+Two cosmetic points that need no action:
+- The Jakarta profile heading still reads "after first post-freeze consistency revision".
+- The v5/v6 filenames say "second_revise_after_freeze", while the labels you used (and the v6 Hibernate Evidence Record) say "final_cross_case_harmony".
+
+To close AndroidX, please attach the AndroidX v5 Evidence Record and model, plus the v5 Benchmark Query and Modeling Decision CSVs.
+
+## FINAL POST-CORRECTION VERDICT
+
+**One or more minor local corrections still remain**
+
+1. **Hibernate, CBQ-03:** add HIB-MKI-123 and HIB-ESL-051. QSB goes from 5 to 6; update the rationale, the Core QSB list in the profile, and the v6 note that no answer set changed. AQ stays AQ-P and the median stays 10.
+2. **AndroidX v5, not verified (no correction requested yet):** checking `mandatory="true"` on `_pmr0003`, `_pmr0005` and `_pmr0006`, the ANDX-MD-014 wording, and that CBQ-03 is unchanged (071/073/117, AQ-P, QSB 4) needs the v5 files listed above.
+***
+We applied the three remaining local corrections from your previous ]CROSS-CASE HARMONY VERDICT.
+Attached are the updated final artifacts for:
+
+* Java EE 8 → Jakarta EE 9 — `v5_final_cross_case_harmony`
+* Android Support 28 → AndroidX 1.0 — `v5_final_cross_case_harmony`
+* Hibernate ORM 6.6 → 7.0 — `v6_final_cross_case_harmony`
+
+Please perform a final verification only. Do not redesign the cases or reopen previously accepted differences unless the updated artifacts contain a concrete inconsistency.
+Changes we applied
+1. Jakarta EE
+Following your finding:
+
+* `JAK-MKI-114`
+* `JAK-MKI-115`
+* `JAK-MKI-116`
+* `JAK-MKI-117`
+
+were changed from RA-P → RA-F.
+Their facets remain:
+`SRC:2; TGT:2; REL:2; COND:2`
+No facet, model, query, SE, AQ, QSB, KC, or MD change was made.
+Updated RA profile:
+
+* 66 F / 47 P / 1 T / 0 U
+
+Please verify that this correctly resolves the RA/SE propagation inconsistency and that no related artifact became inconsistent.
+2. AndroidX
+Following your finding, we changed:
+
+* `_pmr0003`
+* `_pmr0005`
+* `_pmr0006`
+
+from:
+`mandatory="false"`
+to:
+`mandatory="true"`.
+Their scope remains contextual/path-specific rather than globally mandatory:
+
+* `_pmr0003`: mandatory when code-generation libraries are in scope;
+* `_pmr0005`: mandatory for the standalone Jetifier path;
+* `_pmr0006`: mandatory for the Android Studio migration-command path.
+
+Existing notes and applicability conditions preserve this scope.
+CBQ-03 remains:
+`ANDX-MKI-071; ANDX-MKI-073; ANDX-MKI-117`
+with the same AQ-P and QSB=4.
+We also updated the wording of ANDX-MD-014 because it previously said “non-mandatory dependency PMR,” which would directly contradict the corrected model.
+No RA/SE/AQ/QSB/KC/MDD change was made.
+Please verify that the corrected mandatory flags and MD-014 are mutually consistent and that CBQ-03 is now structurally defensible under the common framework.
+3. Hibernate
+Following your finding, we restored CBQ-03 through CBQ-08 verbatim to the frozen Core Benchmark Query catalogue.
+Only `QueryText` changed.
+The following remain unchanged:
+
+* RAS membership;
+* contributing ESLs;
+* AQ;
+* QSB;
+* rationales;
+* MKIs/facets;
+* RA/SE;
+* KC;
+* MDs;
+* concrete model.
+
+Please verify that all eight Core Benchmark Queries now exactly match the frozen catalogue and that no semantic recomputation was required.
+Final task
+Please answer only these questions:
+
+1. Were all three corrections implemented correctly?
+2. Are the updated records, models, Evidence Records, and validation/profile values internally consistent?
+3. Do any of these three corrections introduce a new inconsistency?
+4. Considering your previous audit plus these corrected artifacts, is there any remaining material cross-case inconsistency across the six migration cases under the frozen evaluation framework?
+
+Apply the same principle as before:
+Cross-case harmony means the same evaluation criteria are applied fairly, not that cases must have identical structures or numerical outcomes.
+Do not flag a difference merely because two cases use the same metamodel construct differently. Flag it only if materially equivalent evidence and structural representation have genuinely been evaluated using different criteria.
+If you identify a remaining issue, provide:
+
+* exact case;
+* exact MKI/query/model element;
+* current value;
+* why it violates the frozen framework;
+* minimal correction required.
+
+If there is no remaining issue, say so explicitly.
+Finish with exactly:
+FINAL POST-CORRECTION VERDICT
+Choose one:
+
+* All six cases are materially harmonized and no further changes are needed
+* One or more minor local corrections still remain
+* Material cross-case inconsistencies still remain
+
+Then list the exact remaining items, if any.
+***
+Two of the three corrections are clean. The AndroidX correction is right in content, but re-saving the model broke the file so it no longer loads.
+
+**Re-sent files.** The Jakarta and Hibernate files you attached are byte-identical to the ones I checked last round. So Hibernate CBQ-03 / HIB-MKI-123 is still open. No Hibernate model was attached this time; the v6 model you sent earlier is identical to v5.
+
+## 1. Were all three corrections implemented correctly?
+
+**Jakarta: yes.**
+- The only record change is RA-P → RA-F on JAK-MKI-114 to 117, whose SE stays at `SRC:2;TGT:2;REL:2;COND:2`.
+- Recomputed RA is 66 F / 47 P / 1 T. The only flag is JAK-070, which was already accepted.
+- The model is unchanged and matches the hash stated in the Evidence Record.
+
+**Hibernate: the wording is correct; the answer set is not.**
+- All eight Core query texts match the frozen catalogue word for word.
+- But the restored CBQ-03 wording ("…before a migration step can proceed") does change the answer set. HIB-MKI-123 should now be in it (item 1 below). So "no semantic recomputation was required" does not hold for CBQ-03.
+
+**AndroidX: yes in content, but the model file is now defective.**
+- The only content changes are `mandatory="true"` on `_pmr0003`, `_pmr0005` and `_pmr0006`. Notes and conditions are unchanged.
+- The ANDX-MD-014 wording change is the only change in any record.
+- The flags and MD-014 now agree. A query for mandatory requirements in the model returns exactly the CBQ-03 answer set (071, 073, 117), and the non-mandatory `_pmr0001`/`_pmr0002` exclude 009, 015, 078 and 094, as the rationale says.
+- CBQ-03 is defensible under the common criterion (definite requirements in, even when tied to one path; recommendations out), and AQ-P is justified.
+
+## 2. Are the updated records internally consistent?
+
+Yes for all three cases.
+- Every Evidence Record table matches its attached CSV with no differences.
+- Every recomputed value matches the stated profile.
+  - **AndroidX:** RA 80/26; SE 257/30/5; CCR 2/12; Core QSB median 13.5; MDD 0.311.
+  - **Jakarta:** RA 66/47/1; SE 302/53/3; CCR 4/12; Core QSB median 8; MDD 0.211.
+  - **Hibernate:** RA 70/65; SE 357/69/4; CCR 9/12; Core QSB median 10; MDD 0.289.
+- Each model passes the structural check against the frozen metamodel.
+
+## 3. Does any correction introduce a new inconsistency?
+
+Yes, the AndroidX one (item 2 below).
+- The v5 model was rewritten by a different XML tool. The root element now declares its namespace only as `ns0`. The 146 type attributes (`xsi:type="smdsl_updated_updated_prefix:Transformation"` and similar) still use the old prefix, which is no longer declared anywhere in the file.
+- I loaded the models with pyecore, a Python implementation of EMF. The v4 model loads (329 objects). The v5 model fails while looking up the class for those type attributes.
+- With only the namespace declarations restored, it loads again with the same 329 objects.
+
+Checking every model the same way turned up the identical defect in the **Vue v8 model** (`408fc0e5…`). It is not new: every uploaded Vue model since v4 has it. I missed it in earlier rounds because my conformance script parses plain XML and does not resolve these type prefixes. The other four case models load cleanly.
+
+## 4. Any remaining material cross-case inconsistency?
+
+None. I found no case where materially equivalent evidence is judged by different criteria, other than HIB-MKI-123. Items 2 and 3 are file-validity defects, not differences in criteria, and they change no counts.
+
+**Remaining items**
+
+1. **Hibernate, CBQ-03** (Moderate, Medium–High confidence)
+   - **Current value:** the answer set is HIB-MKI-001 and 002; QSB 5.
+   - **Why it violates the framework:** HIB-MKI-123 ("Sybase ASE requires XML support to be enabled before using the new XML array mapping", from HIB-ESL-051) is a definite requirement that applies before a migration step. It is excluded only because of how it was modeled. Answer sets must be derived from the evidence, independently of the model. AndroidX includes the equivalent ANDX-MKI-117 and Jakarta includes JAK-MKI-052.
+   - **Minimal correction:**
+     - Add HIB-MKI-123 to the CBQ-03 answer set and HIB-ESL-051 to its sources.
+     - Change QSB from 5 to 6 and update the rationale.
+     - Update the Core QSB list in the profile to 11, 34, 6, 0, 6, 15, 54, 9 (median stays 10, AQ stays AQ-P).
+     - Correct the Evidence Record note that says no answer set changed.
+
+2. **AndroidX v5 model, root element and namespace declarations** (Moderate, High confidence)
+   - **Current value:** the file declares `xmlns:ns0` and `xmlns:ns1`, but the 146 type attributes use the undeclared `smdsl_updated_updated_prefix`.
+   - **Why it violates the framework:** the file cannot be loaded as an instance of the frozen metamodel.
+   - **Minimal correction:**
+     - Either re-apply the three `mandatory="true"` edits as text edits to the v4 file, or restore the `xmlns:smdsl_updated_updated_prefix` and `xmlns:xmi` declarations.
+     - Update the model SHA on line 9 of the Evidence Record.
+   - No evaluation value changes.
+
+3. **Vue v8 model, same defect** (Moderate, High confidence)
+   - It has the same undeclared prefix, which predates this round.
+   - The same repair applies; the repaired file loads with 531 objects. Update the model SHA in the Vue Evidence Record.
+   - No evaluation value changes.
+
+FINAL POST-CORRECTION VERDICT
+One or more minor local corrections still remain
+
+1. Hibernate, CBQ-03: add HIB-MKI-123 and HIB-ESL-051. QSB goes from 5 to 6; update the rationale, the Core QSB list in the profile, and the v6 note that no answer set changed.
+2. AndroidX v5 model: restore the `smdsl_updated_updated_prefix` (and `xmi`) namespace declarations so the 146 type attributes resolve, then update the model SHA in the Evidence Record.
+3. Vue v8 model: the same namespace-declaration repair and SHA update.
+***
+We have applied the three remaining corrections from your last review. Attached are the updated artifacts for:
+
+* Hibernate ORM 6.6 → 7.0 — `v7_final_cross_case_harmony`
+* Android Support 28 → AndroidX 1.0 — `v6_final_cross_case_harmony`
+* Vue 2 → Vue 3 — `v9_final_cross_case_harmony`
+
+This pass is for final technical closure only. Please do not reopen previously accepted modeling/evaluation decisions unless one of the updated artifacts contains a concrete defect.
+Changes applied
+1. Hibernate
+We accepted your CBQ-03 finding.
+`HIB-MKI-123` states:
+Sybase ASE requires XML support to be enabled before using the new XML array mapping.
+We therefore:
+
+* added `HIB-MKI-123` to CBQ-03;
+* added `HIB-ESL-051` to the contributing evidence;
+* changed CBQ-03 QSB from 5 → 6;
+* updated the rationale accordingly.
+
+CBQ-03 is now:
+`HIB-MKI-001;HIB-MKI-002;HIB-MKI-123`
+Core QSB is now:
+`11, 34, 6, 0, 6, 15, 54, 9`
+The median remains 10 and AQ remains AQ-P.
+No model, MKI, RA/SE, KC, concern, or Modeling Decision change was made.
+2. AndroidX
+We accepted your serialization finding.
+The previous v5 content was semantically correct, but XML reserialization caused `xsi:type` values to reference an undeclared `smdsl_updated_updated_prefix`.
+To avoid any further serialization side effects, we rebuilt the model from the previously valid v4 serialization and made exactly three literal semantic edits:
+
+* `_pmr0003`: `mandatory="false" → "true"`
+* `_pmr0005`: `mandatory="false" → "true"`
+* `_pmr0006`: `mandatory="false" → "true"`
+
+The original namespace declarations were therefore preserved, including:
+`xmlns:smdsl_updated_updated_prefix="smdsl_updated_updated_uri"`
+and
+`xmlns:xmi="http://www.omg.org/XMI"`
+The final model is semantically equivalent to the intended v5 model, with only those three accepted mandatory-flag changes relative to v4.
+CBQ-03 remains:
+`ANDX-MKI-071;ANDX-MKI-073;ANDX-MKI-117`
+with:
+
+* AQ = `AQ-P`
+* QSB = `4`
+
+No evaluation metric changed.
+Final repaired model SHA-256:
+`25da0e42bc66eafb096cb702e8c9255e0f3e4fb7c886c6b45ad065cb67286a17`
+3. Vue
+We accepted your serialization finding.
+The v8 model used `xsi:type="smdsl_updated_updated_prefix:..."` while that prefix was not declared on the root.
+We made a serialization-only repair:
+
+* added
+`xmlns:smdsl_updated_updated_prefix="smdsl_updated_updated_uri"`
+* added
+`xmlns:xmi="http://www.omg.org/XMI"`
+
+Nothing else in the model was changed.
+The repair:
+
+* changes only the root line;
+* preserves all 532 `xmi:id` values;
+* leaves every model element and attribute unchanged;
+* resolves all 211 `xsi:type` QName prefixes;
+* preserves all RA/SE/BQ/AQ/QSB/KC/MDD results.
+
+Final repaired Vue model SHA-256:
+`d10defe3f55edc62d03585b190ed4f8140cb1add64b50b0582f47e719f8b6d6d`
+The frozen Ecore remains:
+`373a9bd337ee8d1c6648434da6845f90a52d7691b35da52c8d9cd0628aa06797`
+Final verification task
+Please perform only these checks:
+
+1. Hibernate
+   * Is `HIB-MKI-123` now correctly included in CBQ-03?
+   * Is `HIB-ESL-051` correctly reflected in provenance?
+   * Does QSB correctly recompute to 6?
+   * Are the updated profile and rationale internally consistent?
+2. AndroidX
+   * Can the final model be loaded against the frozen Ecore using an EMF-compatible loader such as pyecore?
+   * Do all `xsi:type` prefixes resolve correctly?
+   * Are the only semantic differences from valid v4 exactly the three `mandatory=true` PMR changes?
+   * Are the model, MD-014, CBQ-03, and evaluation records mutually consistent?
+3. Vue
+   * Can the final model be loaded against the frozen Ecore using an EMF-compatible loader such as pyecore?
+   * Do all `xsi:type` prefixes resolve?
+   * Did the namespace repair leave the model semantics unchanged?
+   * Do the Evidence Record, model SHA, and validation report agree?
+4. Final six-case closure
+Considering the full history of your previous audits and these final corrections, is there now any remaining material cross-case inconsistency, artifact-integrity defect, or protocol violation across the six migration cases?
+
+Please do not start another open-ended redesign or re-normalization pass.
+Only report a problem if you can identify a concrete:
+
+* case,
+* artifact,
+* MKI/query/model element,
+* violated frozen rule,
+* and minimal required correction.
+
+If no such issue remains, say so explicitly.
+Finish with exactly:
+FINAL TECHNICAL CLOSURE VERDICT
+Choose one:
+
+* All six cases are technically valid, materially harmonized, and ready to freeze
+* Only minor non-evaluative artifact repairs remain
+* One or more substantive corrections still remain
+
+Then list the exact remaining items, if any.
+***
+All six cases now pass. Every correction you described checks out, and I found no remaining case where the same evidence was judged by different criteria.
+
+**Two files were missing from this upload.** I worked around both, so neither blocks closure:
+- **AndroidX v6 model:** not attached. I rebuilt it by applying your three literal edits to the valid v4 file. The result has exactly the SHA-256 you reported (`25da0e42…`), so its bytes are identical to your final model. Just make sure that file is the one you archive.
+- **Vue validation report:** no v9 report was attached; the newest one in uploads is v7. I checked the Evidence Record against the model instead.
+
+## 1. Hibernate (v7)
+- **CBQ-03 membership:** the answer set is now HIB-MKI-001, 002 and 123. That is the only Benchmark Query change. MKI, concern, Modeling Decision and source records are unchanged, and the model is byte-identical to v5/v6.
+- **Provenance:** HIB-ESL-051 is listed as a contributing source, with the entry `HIB-ESL-051: HIB-MKI-123`.
+- **QSB:** it recomputes to 6. Core QSB is 11, 34, 6, 0, 6, 15, 54, 9, so the median stays 10. AQ stays AQ-P.
+- **Records and narrative:**
+  - All other recomputed values match the profile: RA 70/65, SE 357/69/4, CCR 9/12, MDD 0.289.
+  - The new rationale cites `PRE:0;COND:1` as the reason AQ stays partial, which agrees with the MKI record. It also drops the earlier "by cross-case convention" wording.
+  - The Evidence Record tables match the CSVs, and the narrative (lines 3, 92–94, 112 and 453–459) matches the records.
+
+## 2. AndroidX (v6)
+- **Loading:** the model loads in pyecore against the frozen Ecore (329 objects).
+- **Prefixes:** all 146 `xsi:type` prefixes resolve.
+- **Changes from v4:** the only semantic differences are `mandatory="true"` on `_pmr0003`, `_pmr0005` and `_pmr0006`. Nothing else changed in the bytes.
+- **Records:** they are unchanged from v5, and the Evidence Record tables match the CSVs. The model, MD-014 and CBQ-03 (071, 073, 117; AQ-P; QSB 4) agree with one another. The recomputed profile matches: RA 80/26, SE 257/30/5, CCR 2/12, Core QSB median 13.5, MDD 0.311.
+- **Evidence Record:** it gives the correct final model hash (line 9) and records the superseded v5 hash.
+
+## 3. Vue (v9)
+- **Loading:** the model loads in pyecore (531 objects plus the root).
+- **Prefixes:** all 211 `xsi:type` prefixes resolve.
+- **Semantics unchanged:** only the root line changed compared with v8. Compared element by element, all 532 elements and their attributes are unchanged, and all 532 IDs are unique.
+- **SHA:** the model's SHA-256 (`d10defe3…`) matches the Evidence Record.
+- **Records:** they are unchanged from v8, the Evidence Record tables match the CSVs, and the recomputed profile matches: RA 59/72, SE 324/95/5, Core median 15.5, MDD 0.176.
+
+## 4. Six-case closure
+I found no remaining material cross-case inconsistency, artifact-integrity defect or protocol violation.
+- All six final models load against the frozen Ecore with every `xsi:type` prefix resolved.
+- For AngularJS, ASP.NET and Jakarta I re-ran the same load check on the final models from earlier rounds; those files are unchanged.
+- The eight Core query texts match the frozen catalogue word for word in every case.
+- CBQ-03 now uses the same test in every case: definite requirements are in, even when they apply only to one path or scope, and recommendations are out.
+- All issues accepted in earlier rounds stay closed, and no correction in this round introduced a new one.
+
+One cosmetic note: the Hibernate Evidence Record says "SUPERCEDING" (should be "superseding"). It needs no action.
+
+FINAL TECHNICAL CLOSURE VERDICT
+All six cases are technically valid, materially harmonized, and ready to freeze
+
+No remaining items.
+***

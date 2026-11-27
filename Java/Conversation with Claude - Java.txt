@@ -1,0 +1,1972 @@
+We are starting a new migration case: Java EE 8 → Jakarta EE 9
+The migration intent is to capture the knowledge required to migrate an existing Java EE 8 application to the Jakarta EE 9 generation, where the central platform transition includes the move from `javax.*` EE APIs to `jakarta.*`, together with the associated dependency, build, configuration, deployment-descriptor, runtime/container, library-compatibility, removed/deprecated technology, validation, and tooling implications. The case should capture not merely package renaming, but the broader migration knowledge needed to make an existing enterprise application operational on the Jakarta EE generation. This may include:
+-source-code namespace migration from applicable `javax.*` APIs to `jakarta.*`;
+-APIs/packages that must not be indiscriminately renamed;
+-dependency and artifact-coordinate changes;
+-XML namespace, schema, deployment-descriptor, property, and configuration changes;
+-application-server / servlet-container compatibility and runtime requirements;
+-third-party-library compatibility and dependency-chain constraints;
+-technologies or APIs that were removed, made optional, changed, or require alternatives;
+-preservation of functionality where the Jakarta counterpart is intended to remain semantically equivalent;
+-migration automation and transformation tooling;
+-distinctions between source migration and binary migration;
+-prerequisites, applicability conditions, limitations, manual follow-up, testing, verification, and cleanup;
+-migration strategies such as automated transformation followed by manual remediation, dependency modernization, runtime replacement, and staged validation.
+
+The frozen document corpus used for this case is:
+-IBM ApplinX — Migrating from Java EE to Jakarta EE: https://www.ibm.com/docs/en/applinx/12.1.0?topic=applinx-migrating-from-java-ee-jakarta-ee
+-Java EE to Jakarta EE 10 Recipes, Josh Juneau and Tarun Telang — attached book: `JavaEEtoJakartaEE10Recipes`
+-Baeldung — Migrate From Java EE to Jakarta EE: https://www.baeldung.com/java-jakarta-enterprise-edition-migration
+-OpenRewrite — Migrate to Jakarta EE 10.0: https://docs.openrewrite.org/running-recipes/popular-recipe-guides/migrate-to-jakarta-ee-10
+-Medium — How to Migrate a Java EE Application to Tomcat 10 and Jakarta EE 9+: https://medium.com/@sumanthmuttu524/how-to-migrate-a-java-ee-application-to-tomcat-10-and-jakarta-ee-9-915430d88c51
+
+The ESL / Source Register for this case is also attached.
+
+Use the same frozen SMDSL evaluation framework, definitions, Q1–Q8 clarifications, and methodological safeguards established during the Vue and ASP.NET cases.
+
+Important scope rule: the principal migration case is Java EE 8 → Jakarta EE 9. Some corpus material discusses Jakarta EE 10 or later migration tooling. Do not silently redefine the migration target as Jakarta EE 10. When analyzing such evidence, internally distinguish:
+-knowledge directly applicable to the Java EE 8 → Jakarta EE 9 transition;
+-knowledge describing the general Java EE → Jakarta namespace/platform migration mechanism;
+-knowledge that is specifically dependent on Jakarta EE 10 or a later target and therefore should not automatically be generalized to Jakarta EE 9.
+Likewise, distinguish platform-level Jakarta EE migration knowledge from vendor-, runtime-, or tool-specific knowledge such as IBM ApplinX, Tomcat 10, or OpenRewrite behavior. Do not broaden the corpus beyond the frozen documents listed above. This is a blind source-understanding stage. Before seeing any of our researcher-generated migration artifacts, independently analyze the complete frozen corpus and establish your own internal understanding of the migration. Internally form your own view of:
+-the important evidence/source locations and ESLs;
+-the migration knowledge items and their appropriate atomic granularity;
+-semantic facets represented by each important piece of migration knowledge;
+-an appropriate Migration Concern decomposition;
+-reference answers for the Core Benchmark Queries;
+-source and target concepts that would need to be distinguished;
+-mappings and correspondences between Java EE and Jakarta EE capabilities;
+-which changes represent direct correspondences, assisted transformations, or situations without a straightforward direct mapping;
+-prerequisites and applicability conditions;
+-dependency and runtime compatibility constraints;
+-automation/tooling capabilities and their actual boundaries;
+-migration strategies and ordered migration steps;
+-potential Bridges or transitional mechanisms;
+-Preservations where behavior or functionality is intended to remain equivalent despite representation changes;
+-SemanticEffects where a migration change has consequences beyond a syntactic rename;
+-removed, optional, replaced, or incompatible technologies;
+-manual remediation and cleanup obligations;
+-verification and post-migration testing requirements;
+-source conflicts, scope differences, version-dependent claims, or genuinely ambiguous interpretations;
+-places where apparently similar source statements should not be merged into one migration knowledge item;
+-and how you, as an independent modeler who understands SMDSL, would expect this migration knowledge to be represented later.
+In particular, independently reason about boundaries that could easily be oversimplified, such as:
+-namespace rename vs broader semantic/platform change;
+-`javax.*` APIs belonging to Java EE versus `javax.*` APIs that remain part of Java SE and therefore should not be mechanically renamed;
+-source-code transformation versus binary transformation;
+-automated transformation versus changes that still require developer review or remediation;
+-API namespace changes versus dependency-coordinate/version changes;
+-application migration versus runtime/container migration;
+-platform-wide migration rules versus specification/component-specific exceptions;
+-functional preservation versus technologies that were removed or changed;
+-Jakarta EE 9 migration knowledge versus later Jakarta EE 10-specific modernization.
+You should reach your own independent conclusions now so that, when our artifacts are provided later, you can compare them against an understanding that was not influenced by our modeling decisions.
+
+Independence requirement: do not use, infer from, or request our researcher-generated artifacts at this stage, including our:
+-MKI inventory;
+-Migration Concerns;
+-RAS;
+-Core Benchmark Query answers;
+-SMDSL model;
+-Modeling Decisions;
+-RA or SE coding;
+-KC calculations;
+-AQ/QSB results;
+-MJ/MDD analysis;
+-per-case evaluation profile.
+The attached ESL / Source Register may be used to identify and navigate the frozen evidence locations, but do not treat any later researcher classifications, interpretations, model-element assignments, or evaluation results as ground truth. Do not reveal your detailed source extraction, candidate MKIs, concern inventory, expected SMDSL model, candidate Modeling Decisions, benchmark answers, or evaluation results in this turn. Keep that independent understanding internally so that it can later serve as an adversarial cross-check against our researcher artifacts. If you encounter disagreements between sources, version-scope differences, or genuinely ambiguous migration statements, preserve them internally rather than resolving them merely to make the eventual model cleaner.
+Please respond only with:
+CORPUS REVIEWED: yes / blocker
+BLIND SOURCE UNDERSTANDING: established / incomplete
+IMPORTANT SOURCE AMBIGUITIES: none, or a very short note
+READY TO RECEIVE RESEARCHER ARTIFACTS FOR CROSS-CHECK: yes / no
+***
+CORPUS REVIEWED: **blocker.**
+- **Two of the five frozen documents could not be retrieved.** The IBM ApplinX page failed at the site under both URLs (the one in your message and the one in the Source Register). The Medium article also failed at the site; Medium was unreachable in the Vue case as well. Please attach PDF or HTML snapshots of both pages as they were at the freeze date.
+- **The Source Register is much wider than the corpus you listed.** You list five documents, but about 47 of the register's 60 ESLs come from other documents:
+  - the Jakarta EE Platform 9 specification (ESL-001 to 015);
+  - the Jakarta component specifications (ESL-016 to 036 and 054 to 060);
+  - the Jakarta EE 9 compatible-products page (ESL-037);
+  - the Eclipse Transformer README (ESL-038);
+  - the Tomcat 10 migration guide (ESL-039) and the Tomcat migration tool (ESL-040).
+
+  Please confirm which is the frozen evidence boundary, the five documents or the full 60-ESL register. Following rule 15, I have not reviewed those other documents yet.
+
+BLIND SOURCE UNDERSTANDING: **incomplete.**
+- **Book:** I searched the full text of all 719 pages for migration-relevant passages and read those passages: the Introduction, the Chapter 1 Servlet 5.0 note, the Chapter 10 Bean Validation 3.0 note, the deprecation of `@ManagedBean`, and the dependency, namespace and import usage in the examples. I did not read every page.
+- **Web pages:** Baeldung and OpenRewrite are reviewed.
+- **Missing:** IBM ApplinX, Medium, and the boundary decision above.
+
+IMPORTANT SOURCE AMBIGUITIES:
+- **Corpus boundary:** the five listed documents and the 60-ESL register disagree, and the IBM URL differs between your message (`topic=applinx-…`) and the register (`topic=installing-…`).
+- **Target version:** the book and OpenRewrite target Jakarta EE 10. Their Jakarta EE 9 content is limited to a few statements in the book (EE 9 is namespace-only, Servlet 5.0 and Bean Validation 3.0 are functionally unchanged) plus general mechanism.
+- **Book example inconsistencies:**
+  - Some imports still use `javax.servlet` (for example recipe 2-11).
+  - Faces taglibs still use the `xmlns.jcp.org` namespaces.
+  - Descriptor namespaces are mixed.
+  - Dependency versions such as `10.0.0-RC1` appear.
+  - EE 10 is described as working with Java SE 11, while the book's own examples use JDK 17.
+- **Baeldung's coverage:** it never names Jakarta EE 9. For the Java SE `javax` packages that must not be renamed, it points to an external list outside the corpus. It also warns against mixing `javax` and `jakarta` dependencies, and mentions transforming bytecode for legacy libraries.
+- **OpenRewrite live page:** the version I can fetch now appears to postdate the freeze; it refers to Code Genome Project artifacts and plugin version 6.66.0. Its before/after examples are incomplete, and it gives no EE 9-specific guidance.
+- **No freeze date:** the register gives no corpus freeze date.
+
+READY TO RECEIVE RESEARCHER ARTIFACTS FOR CROSS-CHECK: **no.** I need the IBM and Medium snapshots and a confirmation of the corpus boundary first.
+***
+Thank you. Your blocker was valid. I need to correct an error in my previous instructions before we proceed.
+
+Correction to the frozen corpus boundary: The five documents I listed in my previous message were only examples of documents in the corpus. I mistakenly presented them as if they were the complete frozen corpus. The authoritative and exhaustive evidence boundary for this migration case is the attached 60-entry Source Register.
+Therefore:
+Treat all 60 ESL entries in the attached Source Register as the frozen corpus for this Java EE 8 → Jakarta EE 9 evaluation case.
+
+This includes the Jakarta EE Platform 9 specification, relevant Jakarta component specifications, compatibility/runtime references, Eclipse Transformer, Tomcat migration documentation/tooling, IBM ApplinX, Baeldung, OpenRewrite, the Medium migration article, and Java EE to Jakarta EE 10 Recipes (attached and can be found at: https://doi.org/10.1007/978-1-4842-8079-9), exactly as identified by the Source Register. Do not add sources outside those 60 registered ESL locations. The Source Register defines the corpus boundary.
+
+Previously inaccessible sources: I have now attached frozen snapshots of:
+IBM ApplinX — Migrating from Java EE to Jakarta EE
+Medium — How to Migrate a Java EE Application to Tomcat 10 and Jakarta EE 9+
+Please use these attached snapshots rather than attempting to retrieve the live pages. For sources whose live versions may have changed since the corpus was assembled, use the registered source location/section as the evidence target and preserve any apparent version drift or uncertainty as an internal source-quality/scope observation rather than silently substituting newer knowledge.
+
+Restart the blind source-understanding stage: Please now restart the blind source-understanding stage using the complete 60-ESL corpus. The principal migration case remains:
+Java EE 8 → Jakarta EE 9
+The migration intent is to capture the knowledge required to migrate an existing Java EE 8 application toward the Jakarta EE 9 generation, including the `javax.*` → `jakarta.*` platform namespace transition and its consequences for source code, dependencies, configuration, descriptors, runtime/container compatibility, third-party libraries, removed or optional technologies, tooling, automation, validation, and migration strategy. The corpus also contains material that discusses Jakarta EE 10 or tooling capable of targeting Jakarta EE 10. Do not silently redefine the target migration as Jakarta EE 10.
+Internally distinguish:
+-Java EE 8 → Jakarta EE 9-specific knowledge;
+-general Java EE → Jakarta migration knowledge that also applies to the EE8→EE9 transition;
+-Jakarta EE 10-specific or later-version knowledge that should not automatically be generalized to Jakarta EE 9;
+-platform-level migration knowledge;
+-component/specification-specific migration knowledge;
+-runtime/vendor/tool-specific migration knowledge, such as Tomcat, IBM ApplinX, Eclipse Transformer, or OpenRewrite.
+Use the same frozen SMDSL evaluation framework, definitions, Q1–Q8 clarifications, and methodological safeguards established during the Vue and ASP.NET cases.
+
+Independent source understanding to establish internally: Before seeing any researcher-generated artifacts, independently analyze the complete registered corpus and form your own understanding of:
+-important ESLs and evidence locations;
+-migration knowledge items and their appropriate atomic granularity;
+-semantic facets;
+-Migration Concerns;
+-reference answers to the Core Benchmark Queries;
+-source and target concepts;
+-mappings and correspondences;
+-FullAutomation / OperatorHelp / NoDirectMapping-type situations;
+-prerequisites;
+-applicability conditions;
+-runtime and dependency constraints;
+-tooling and automation capabilities and their boundaries;
+-migration strategies and ordered steps;
+-Bridges and transitional mechanisms;
+-Preservations;
+-SemanticEffects;
+-removed, optional, replaced, incompatible, or substantially changed technologies;
+-manual remediation;
+-cleanup obligations;
+-validation and post-migration testing;
+-third-party library compatibility;
+-source-code versus binary transformation;
+-configuration, XML schema, descriptor, property, and artifact-coordinate changes;
+-source conflicts;
+-version-dependent claims;
+-genuinely ambiguous interpretations;
+-and how you, as an independent modeler who understands SMDSL, would expect this migration knowledge to be represented later.
+Please pay particular attention to distinctions that could easily be flattened incorrectly, including:
+-`javax.*` → `jakarta.*` migration versus `javax.*` APIs that remain Java SE APIs and should not be renamed;
+-platform-wide namespace migration versus component-specific changes;
+-syntactic namespace replacement versus semantic/runtime consequences;
+-functional preservation versus genuine removal or behavioral change;
+-source migration versus binary migration;
+-automatic transformation versus developer-assisted remediation;
+-application transformation versus dependency/library modernization;
+-application migration versus container/runtime migration;
+-Jakarta EE 9-specific changes versus later Jakarta EE 10 modernization;
+-direct migration mechanisms versus temporary/transitional mechanisms;
+-automated tooling capability versus what still requires validation or manual cleanup.
+If multiple registered sources disagree, vary by version, or describe different migration contexts, preserve those differences internally. Do not force them into a single interpretation merely to make the later SMDSL model cleaner. Similarly, do not merge apparently similar statements when their applicability, scope, automation level, version, runtime assumptions, or semantic consequences differ materially.
+
+Independence requirement: This remains a blind source-understanding stage. Do not request, inspect, or use any of our researcher-generated artifacts yet, including:
+-MKIs;
+-Migration Concerns;
+-RAS;
+-benchmark-query answers;
+-SMDSL model;
+-Modeling Decisions;
+-RA coding;
+-SE coding;
+-KC calculations;
+-AQ/QSB results;
+-MJ/MDD analysis;
+-or the per-case evaluation profile.
+The Source Register is an evidence-navigation artifact and may be used in full. However, any later researcher interpretations, classifications, model mappings, or evaluation results must remain unseen until this blind stage is complete. Please establish your own internal reference understanding first so that it can later serve as an independent adversarial cross-check against our artifacts.
+
+Important restart instruction: Because the previous blind review was performed under an incorrectly stated five-document boundary, treat that review as incomplete. Re-evaluate the case using the full 60-ESL corpus before declaring the blind baseline established. You may retain awareness of source-access or version-scope issues you already noticed, but your substantive migration understanding should now be based on the complete registered corpus.
+Do not reveal:
+-your detailed ESL analysis;
+-candidate MKIs;
+-concern inventory;
+-benchmark answers;
+-candidate SMDSL model;
+-expected correspondences;
+-Modeling Decisions;
+-or any provisional evaluation results.
+Keep those findings internal for the later cross-check. Please respond only with:
+CORPUS BOUNDARY: 60-ESL Source Register confirmed / blocker
+CORPUS REVIEWED: yes / blocker
+BLIND SOURCE UNDERSTANDING: established / incomplete
+IMPORTANT SOURCE AMBIGUITIES: none, or a very short note
+BLIND INDEPENDENCE PRESERVED: yes / no
+READY TO RECEIVE RESEARCHER ARTIFACTS FOR CROSS-CHECK: yes / no
+***
+Now the platform spec URL is surfaced; fetching key sections.
+
+CORPUS BOUNDARY: **60-ESL Source Register confirmed.**
+
+CORPUS REVIEWED: **yes, with three partial retrievals.**
+- **Fully used:** the IBM and Medium snapshots, the book (I searched the full text and read the passages that bear on migration), Baeldung, OpenRewrite, the Platform 9 specification (Ch. 2, 6.1, 12, Appendix A), the Eclipse Transformer README, the Tomcat 10 migration guide and migration tool, the compatible-products page, and the component specifications.
+- **Partly retrieved:**
+  - ESL-021/022 (JAX-RS 3.0, D.1 and 12.1): the HTML URL is blocked here and the PDF fetch failed.
+  - ESL-023 (Servlet 5.0, Appendix A body).
+  - ESL-059 (Tags 2.0, Appendix A).
+
+  Their namespace content is corroborated by other ESLs. Please send snapshots of these if they matter for the cross-check.
+
+BLIND SOURCE UNDERSTANDING: **established.** It is provisional only for the three locations above.
+
+IMPORTANT SOURCE AMBIGUITIES:
+- **Descriptor schemas: the sources conflict.**
+  - Platform §12.1.1.1 says descriptors must reference the new namespace.
+  - Platform Appendix A requires support for Jakarta EE 8 schemas and allows them to be mixed.
+  - The Tomcat tool says schemas need no migration.
+  - IBM says Java EE schemas are no longer supported.
+  - Persistence 3.0 dropped references to schemas older than 2.2.
+- **Which packages to rename:**
+  - IBM's wildcards (`javax.annotation.*`, `javax.transaction.*`) and Medium's "search and replace all `javax.*` imports" collide with Java SE `javax` packages.
+  - Baeldung and the Tomcat tool say only Java EE packages move, and Baeldung's exhaustive list lies outside the corpus.
+  - The book's own examples still carry stale `javax.servlet` imports.
+- **Removed vs optional in EE 9:**
+  - Removed: XML Registries, XML RPC, Deployment, Management, Distributed Interoperability, and some EJB methods.
+  - Optional: XML Binding, XML Web Services, SOAP, the EJB 2.x group, and CORBA.
+  - IBM nonetheless lists `javax.xml.bind` → `jakarta.xml.bind` as a standard rename.
+- **Target-version drift:**
+  - IBM pairs Java 21, Tomcat 10.1 and `jst.web` 6.0 (EE 10-level) with the `web-app_5_0` schema and the phrase "Jakarta EE 9 or later".
+  - OpenRewrite and the book target EE 10.
+  - Tomcat 10.0 is a servlet container for EE 9, not an EE 9 compatible product.
+  - The EE 9 baseline is Java SE 8.
+- **Binary migration and its scope:**
+  - Medium calls binary migration a temporary measure; this is the only cleanup-like obligation in the corpus.
+  - The Platform spec describes Transformer as binary-only, but the README also covers source and text files.
+  - The tool strips JAR signatures, and both tools raise third-party licensing caveats.
+- **Properties:** whether old `javax.*` property names are still honoured is implementation-specific.
+- **Thin and live sources:** most component pages hold only a release label and Maven coordinates. Live pages may have drifted (IBM was last updated 2026-08-27), and the register gives no freeze date.
+
+BLIND INDEPENDENCE PRESERVED: **yes.**
+
+READY TO RECEIVE RESEARCHER ARTIFACTS FOR CROSS-CHECK: **yes.**
+***
+Thank you. Before sending any researcher-generated artifacts, I want to close the remaining partial-retrieval gaps in the blind baseline. I have attached snapshots for the four evidence locations you could not fully retrieve:
+JAK-ESL-021/022 — Jakarta RESTful Web Services 3.0, Appendix D.1, Changes Since 2.1 Release AND Jakarta RESTful Web Services 3.0, §12.1, RuntimeDelegate Configuration
+JAK-ESL-023 — Jakarta Servlet 5.0, Appendix A, compatibility / namespace migration
+JAK-ESL-059 — Jakarta Standard Tag Library 2.0, Appendix A, compatibility & migration
+Please inspect these attached source locations and integrate them into the existing blind source understanding. There is no need to restart the full 60-ESL review unless one of these sources materially changes your current understanding.
+Please:
+-preserve your independence from our researcher-generated artifacts;
+-update any internal understanding of candidate migration knowledge, concerns, benchmark answers, expected SMDSL representation, or -source ambiguities if these sources warrant it;
+-preserve any conflict between these sources and the rest of the corpus rather than resolving it merely for consistency;
+-do not reveal your detailed internal findings yet.
+After reviewing them, respond only with:
+MISSING ESLs REVIEWED: yes / blocker
+BLIND SOURCE UNDERSTANDING: established / revised / incomplete
+MATERIAL CHANGE TO PRIOR UNDERSTANDING: none / yes — very short note only
+IMPORTANT SOURCE AMBIGUITIES: unchanged / revised — very short note only
+BLIND INDEPENDENCE PRESERVED: yes / no
+READY TO RECEIVE RESEARCHER ARTIFACTS FOR CROSS-CHECK: yes / no
+***
+MISSING ESLs REVIEWED: **yes.** All four locations are covered by the three snapshots: JAX-RS 3.0 §12.1 and Appendix D.1, Servlet 5.0 Appendix A and §14, and Tags 2.0 Appendix A.
+
+BLIND SOURCE UNDERSTANDING: **revised.**
+
+MATERIAL CHANGE TO PRIOR UNDERSTANDING: **yes.**
+- **JAX-RS 3.0:** the XML Binding (JAXB) API becomes optional, which is a semantic effect beyond renaming. Service-loader files and system-property names are also renamed (`jakarta.ws.rs.ext.RuntimeDelegate`), not only imports.
+- **Tags 2.0:** the package moves to `jakarta.servlet.jsp.jstl`, but the taglib URIs stay at `http://java.sun.com/jsp/jstl/*`. The tags are therefore not a full namespace rename in EE 9.
+
+IMPORTANT SOURCE AMBIGUITIES: **revised.**
+- **The descriptor-schema conflict widens.** Servlet 5.0 §14 says descriptors written to all earlier versions must still be supported. Platform Appendix A requires only Jakarta EE 8 schemas and makes earlier ones optional. Platform §12.1.1.1 says descriptors must reference the new namespace, and IBM says the old schema is no longer supported.
+- **Servlet A.1 oversimplifies the rename.** It says to replace `javax.*` with `jakarta.*`, while its own §14 and the Tags spec keep Java SE `javax.sql` and `javax.xml.transform` types.
+
+BLIND INDEPENDENCE PRESERVED: **yes.**
+
+READY TO RECEIVE RESEARCHER ARTIFACTS FOR CROSS-CHECK: **yes.**
+***
+You have now formed an independent blind understanding of the complete frozen Java EE 8 → Jakarta EE 9 corpus defined by the 60-ESL Source Register, including the supplemental snapshots provided for the previously inaccessible or partially retrieved source locations. I am now providing our researcher-created Java EE → Jakarta EE evaluation artifacts. From this point onward:
+Treat the frozen source corpus as the authoritative migration evidence, and treat our researcher artifacts as claims to audit against that evidence.
+
+Your blind source understanding must remain the independent reference point. Do not defer to our interpretations merely because they appear consistently across several researcher artifacts. Use the same frozen SMDSL evaluation framework, definitions, Q1–Q8 clarifications, coding rules, and methodological safeguards used for the final Vue and ASP.NET validation. The central audit question is:
+Did we correctly connect the source-grounded Java EE 8 → Jakarta EE 9 migration knowledge to SMDSL and to the resulting evaluation claims?
+
+Please audit the complete evidence-to-evaluation chain:
+Frozen Corpus / ESLs
+→ MKIs
+→ Semantic Facets
+→ Migration Concerns
+→ RAS / Benchmark Answers
+→ SMDSL Model + Modeling Decisions
+→ RA / SE
+→ KC / AQ / QSB
+→ MJ / MDD
+→ Per-case Evaluation Profile
+Do not evaluate these artifacts in isolation only. Pay particular attention to whether each transition between artifacts is justified by the preceding evidence.
+1. Corpus coverage and omitted migration knowledge
+Determine whether our artifact set captures the important migration knowledge contained in the frozen 60-ESL corpus. Identify:
+-important source-grounded migration knowledge that we omitted;
+-knowledge we included that is not adequately supported by the frozen corpus;
+-cases where evidence from different source contexts or versions was incorrectly merged;
+-cases where a later Jakarta EE 10-specific statement was incorrectly generalized to Java EE 8 → Jakarta EE 9;
+-cases where vendor-, runtime-, or tool-specific guidance was incorrectly represented as a platform-wide rule.
+Do not require exhaustive representation of irrelevant descriptive content. Focus on migration-relevant knowledge under the frozen evaluation protocol.
+
+2. MKI audit
+Audit every researcher-defined Migration Knowledge Item for:
+-source grounding;
+-factual accuracy;
+-completeness;
+-atomicity;
+-appropriate granularity;
+-duplication or artificial fragmentation;
+-inappropriate consolidation;
+-source/version applicability;
+-whether its Interpretation field adds unsupported meaning;
+-whether its cited ESLs genuinely support the entire MKI statement.
+In particular, detect cases where one MKI improperly combines knowledge with different:
+-applicability conditions;
+-versions;
+-automation levels;
+-runtime assumptions;
+-semantic consequences;
+-or migration strategies.
+Also identify important candidate MKIs from your blind understanding that are absent from ours.
+
+
+3. Semantic-facet audit
+Verify whether the assigned semantic facets correctly reflect what each MKI actually states. Check for:
+-missing facets;
+-unjustified facets;
+-facets inferred only from researcher interpretation;
+-inconsistent coding across similar MKIs;
+-facet assignments that overstate what is explicitly represented in the evidence.
+Use the established frozen facet definitions rather than inventing new categories.
+
+4. Migration Concern audit
+Audit the Migration Concern decomposition. Determine whether:
+-the concern boundaries are coherent;
+-MKIs are assigned to appropriate concerns;
+-concerns are neither artificially broad nor fragmented;
+-semantically distinct issues were improperly combined;
+-related knowledge was split without justification;
+-concern structure reflects the source-grounded migration problem rather than being optimized to improve KC or another metric.
+Pay particular attention to concerns involving:
+-namespace migration;
+-dependencies and artifact coordinates;
+-descriptors / XML / schema migration;
+-runtime/container migration;
+-third-party library compatibility;
+-removed versus optional technologies;
+-tooling / automation;
+-binary migration;
+-validation/testing;
+-version-specific or component-specific migration effects.
+
+
+5. RAS and benchmark-answer audit
+Audit the Reference Answer Set and Core Benchmark Query support. Verify:
+-completeness;
+-grounding in the frozen corpus;
+-whether each answer actually follows from the source evidence;
+-whether answers improperly resolve genuine source conflicts;
+-whether later-version knowledge is used to answer an EE9 question without qualification;
+-whether the RAS contains information unavailable from the frozen corpus;
+-whether important source-grounded qualifications are missing.
+Preserve ambiguity where the frozen corpus itself is ambiguous.
+
+6. Modeling Decision audit
+Audit every Modeling Decision. For each MD, determine whether it is:
+-genuinely required by source ambiguity, abstraction, consolidation, or SMDSL representation;
+-sufficiently documented;
+-supported by the corpus;
+-a defensible modeling choice;
+-an unacknowledged researcher assumption;
+-unnecessary routine encoding incorrectly counted as modeling judgment;
+-or evidence of an actual SMDSL limitation.
+Also identify important modeling judgments we made but failed to record as MDs. Do not reward or penalize the model merely for having more or fewer MDs.
+
+7. SMDSL model faithfulness and construct usage
+Audit whether the SMDSL model faithfully represents the migration knowledge. Check all relevant constructs, including where applicable:
+-Platforms;
+-Features;
+-Mappings;
+-Correspondences;
+-FullAutomation;
+-OperatorHelp;
+-NoDirectMapping;
+-Operators;
+-Transformations;
+-ApplicabilityConditions;
+-PreMigrationRequirements;
+-Strategies;
+-StrategySteps;
+-Bridges;
+-Preservations;
+-SemanticEffects;
+-cleanup or transitional obligations represented through available constructs.
+Verify both:
+-whether each model element is supported by source-grounded migration knowledge; and
+-whether important migration knowledge that should be representable in SMDSL is missing from the model.
+Pay particular attention to distinctions that were important in your blind review:
+-Java EE `javax.*` namespaces versus Java SE `javax.*` namespaces that remain unchanged;
+-package/import renaming versus properties, service-loader files, descriptors, XML namespaces and configuration;
+-namespace changes versus semantic/platform changes;
+-required versus optional versus removed technologies;
+-Jakarta EE 9 versus Jakarta EE 10;
+-source migration versus binary migration;
+-temporary binary transformation versus durable source migration;
+-automatic transformation versus operator-assisted remediation;
+-platform-level versus specification/component-specific migration;
+-application migration versus runtime/container migration;
+-functional preservation versus genuine semantic effect;
+-tag-library package rename versus unchanged JSTL URI values;
+-descriptor-schema compatibility conflicts;
+-third-party dependency and licensing limitations.
+Do not force contradictory source claims into one artificial model truth.
+
+8. `.ecore` / metamodel conformance
+Independently verify that the model conforms to the frozen SMDSL metamodel. Check:
+-valid containment;
+-reference types;
+-multiplicities;
+-abstract/concrete type usage;
+-required attributes/references;
+-enum values;
+-correspondence subtype usage;
+-operator references;
+-strategy-step structure;
+-model element typing;
+-dangling references;
+-duplicate IDs or illegal IDs;
+-any model structures that are syntactically accepted but semantically inconsistent with the metamodel.
+Clearly distinguish:
+-metamodel-conformance errors
+from
+-semantically questionable but conformant modeling choices.
+
+9. MKI → model traceability
+Verify every claimed MKI-to-model-element connection. Check for:
+-MKIs mapped to elements that do not actually represent them;
+-model elements unsupported by any MKI;
+-incomplete mappings;
+-incorrect element IDs;
+-many-to-one consolidation that loses important semantics;
+-one-to-many mappings that artificially inflate explicitness;
+-model elements used as evidence for information that exists only in descriptions or researcher interpretation.
+Traceability must reflect actual semantic representation, not merely thematic association.
+
+10. RA audit
+Recalculate or independently validate Representational Adequacy. For every MKI:
+-verify the assigned RA class;
+-ensure the class follows the frozen RA definition;
+-determine whether the model genuinely represents all material aspects required for that class;
+-detect cases where RA-F should be RA-P;
+-detect cases where RA-P should be RA-F;
+-detect genuinely unrepresented knowledge;
+-preserve cases where SMDSL itself cannot represent some source-grounded property.
+Do not reinterpret the source merely to increase RA.
+
+11. SE audit
+Audit Structural Explicitness coding facet by facet. Verify:
+-each facet-level SE value;
+-whether information is represented structurally, indirectly, textually, or not at all according to the frozen coding rules;
+-whether researcher-written descriptions were incorrectly treated as structural representation;
+-whether the same representation pattern receives consistent SE coding across MKIs.
+Recalculate any totals or derived SE results if necessary.
+
+12. KC audit
+Independently verify Knowledge Consolidation. For every Migration Concern:
+-determine whether the relevant fragmented knowledge is genuinely consolidated by the SMDSL model;
+-verify concern-level consolidation status;
+-identify false consolidation where materially different conditions or versions were collapsed;
+-identify genuine consolidation we failed to count.
+Recalculate:
+-concern counts;
+-consolidated concern counts;
+-CCR / KC percentages;
+-and any associated derived values.
+Do not count consolidation merely because several MKIs point to the same broad model area.
+13. AQ / QSB audit
+Independently test the Core Benchmark Queries and any approved exploratory benchmark queries against the model. For each query:
+-verify Direct / Partial / Not-answerable classification;
+-determine whether the answer can actually be derived from the model under the frozen protocol;
+-verify whether external researcher reasoning was improperly used;
+-verify all QSB calculations;
+-detect answers that depend on source knowledge not explicitly represented in the model;
+-preserve partiality where source ambiguity or SMDSL limitations prevent a direct answer.
+Recalculate:
+-Direct counts;
+-Partial counts;
+-Not-answerable counts;
+-AQ-D / AQ-P / AQ-N;
+-QSB values;
+-medians or other reported aggregates.
+Do not upgrade queryability simply because a human who knows the corpus could infer the answer.
+
+14. MJ / MDD audit
+Audit the Modeling Judgment analysis. Verify:
+-number of genuine Modeling Decisions;
+-which decisions represent substantive researcher judgment;
+-recurring decision categories/patterns;
+-whether some MDs are routine encoding rather than genuine judgment;
+-whether important implicit judgments were omitted;
+-MDD calculation;
+-all denominators and percentages.
+Distinguish between:
+-judgment caused by ambiguous or conflicting source material;
+-judgment caused by abstraction/consolidation;
+-judgment caused by SMDSL limitations;
+-judgment caused by researcher error.
+
+15. Arithmetic and internal-consistency audit
+Independently verify all reported identifiers, counts, totals, percentages and derived metrics. Check consistency across:
+-Source Register;
+-MKI table;
+-concern table;
+-RAS;
+-SMDSL model;
+-Modeling Decisions;
+-RA coding;
+-SE coding;
+-KC calculations;
+-AQ/QSB calculations;
+-MJ/MDD;
+-final case profile.
+Identify:
+-missing IDs;
+-duplicate IDs;
+-dangling references;
+-count mismatches;
+-arithmetic errors;
+-stale values left after earlier artifact revisions;
+-discrepancies between prose summaries and underlying tables.
+Do not trust reported totals without recomputing them where possible.
+
+Treatment of known corpus ambiguities: Your blind review already identified genuine source tensions, including:
+-descriptor/schema compatibility;
+-overbroad `javax.* → jakarta.*` statements;
+-Java SE `javax.*` exceptions;
+-removed versus optional technologies;
+-Jakarta EE 9 versus Jakarta EE 10 scope;
+-binary/source migration differences;
+-implementation-specific property compatibility;
+-tool/runtime/vendor scope;
+-thin or version-drifting live sources.
+Use those findings when auditing our artifacts. A researcher artifact should not automatically be marked wrong merely because the frozen sources conflict. Instead determine whether we:
+-faithfully preserved the ambiguity;
+-made a defensible and documented Modeling Decision;
+-silently selected one interpretation without justification;
+-incorrectly generalized one source;
+-or misrepresented the evidence.
+
+Required classification of findings: For every substantive issue you report, clearly classify it as one of:
+-Researcher / modeling error
+—The artifacts misread, omit, overstate, contradict, or incorrectly encode source-grounded migration knowledge.
+-Defensible alternative interpretation
+—Our representation is reasonable, but another interpretation is also supported by the frozen evidence.
+-Genuine SMDSL limitation
+—The source-grounded knowledge is valid, but the frozen SMDSL does not provide an adequate construct or structural mechanism to represent it fully.
+-Evaluation-protocol limitation
+—The issue arises from the frozen evaluation definitions, measurements, coding procedures, evidence protocol, or benchmark design rather than from the migration model itself.
+Do not recommend changes merely to improve SMDSL's evaluation results. If the evidence exposes a genuine weakness of SMDSL, leave that weakness visible. Likewise, do not “repair” corpus ambiguity by importing external knowledge outside the frozen 60-ESL evidence boundary.
+
+Output style: Keep the audit concise, adversarial, and issue-focused. Prioritize material issues that could change:
+-the source-grounded interpretation;
+-MKI inventory;
+-concern structure;
+-model;
+-Modeling Decisions;
+-RA / SE coding;
+-KC;
+-AQ / QSB;
+-MJ / MDD;
+-or the final conclusions.
+Do not spend substantial space on stylistic improvements or inconsequential wording differences. For each issue, identify the relevant:
+-ESL(s);
+-MKI(s);
+-model element(s);
+-metric/coding entry;
+-or artifact section
+where applicable.
+If a reported metric is wrong, provide the corrected value and explain the cause briefly. At the end, provide:
+OVERALL VERDICT:
+Choose exactly one:
+Validated with no material reservations
+Validated with minor/localized corrections
+Validated with moderate qualifications
+Material rework required
+Then answer explicitly:
+Are these Java EE 8 → Jakarta EE 9 artifacts sufficiently faithful, reproducible, internally consistent, source-grounded, and SMDSL-conformant to freeze after any identified corrections?
+
+Answer:
+FREEZE STATUS: yes / yes after corrections / no
+Finally, provide a short:
+REQUIRED CORRECTIONS BEFORE FREEZE
+containing only corrections that are actually necessary before we freeze this migration case.
+***
+I'll audit the full chain against my blind baseline, starting with the model file and evidence record, then running the conformance and recount scripts.
+
+Conformance is clean and the inventory matches. Now a readable dump of every correspondence.
+
+Now a full recomputation script: MD-vs-CSV, traceability, facet/SE/RA totals, KC, QSB, MDD.
+
+# Java EE 8 → Jakarta EE 9: independent audit of the researcher artifacts (v1_pre_claude_audit)
+
+**Verdict: validated with moderate qualifications, and the case can be frozen once the corrections at the end are made.** The model conforms to the metamodel and the reported counts mostly recompute. The problems are in a few places where conflicting sources were quietly settled, some knowledge the corpus contains is missing, and some coding is either generous or inconsistent.
+
+**How I checked.**
+- I used my blind baseline as the reference throughout. I also re-checked three sources at their registered locations:
+  - Platform 9 §12.1.1.1 and Appendix A.
+  - The Medium snapshot.
+  - The Tomcat migration tool README. GitHub was blocked, so I read the Apache-hosted copy of the same README instead.
+- I re-ran metamodel conformance against the frozen ecore (SHA 373a9bd3…) and recomputed every count from the underlying records.
+
+## What held up
+
+These checks are clean. Each one is a real check that passed, not something I skipped.
+
+- **Metamodel conformance:** 0 errors. All 322 IDs are unique, nothing points to a missing element, and the reported inventory matches the model exactly. The model's hash matches the one the Evidence Record states (0f1580c9…).
+- **Markdown vs CSV:** the Evidence Record's tables and the five CSVs match cell for cell.
+- **Recomputed values that match:** N_MKI 115, RA 69 F / 45 P / 1 T, SE 321 / 28 / 14 (363 facet codings), SE-0 split (1 PRES, 13 EFFECT), all 12 source-dispersion values (median 6, max 30), all 16 query QSB values, the Core median of 7.5, and MDD 0.217.
+- **Faithful on the main distinctions:**
+  - Removed, optional and vendor-extension technologies are kept separate.
+  - The renamed JAX-RS RuntimeDelegate service-loader file and property keys are captured, and so is JAX-RS making JAXB optional.
+  - Persistence and Bean Validation XML namespace changes are captured.
+  - The IBM product settings (Java 21, Tomcat 10.1) are scoped to IBM. OpenRewrite and the Recipes book are kept from leaking Jakarta EE 10 content into the case.
+  - No Bridge is forced anywhere. I agree with that.
+  - The IBM `web.xml` tension is handled by a recorded decision (MD-022), not settled silently.
+
+**A correction to my own blind stage.** Two of the conflicts I reported earlier come from sections that are *not* registered locations:
+- Servlet 5.0 §14 (descriptors of all earlier versions must still be supported).
+- Tags 2.0 §1.2 (taglib URIs stay `http://java.sun.com/jsp/jstl/*`).
+
+The registered locations are Appendix A of each spec, so leaving these out is **not a researcher error**. At most it is a gap in the Source Register itself. I'm not requiring a change before freeze, and I'd keep it as a stated limitation, because the unchanged taglib URIs are relevant to an EE 9 migration.
+
+## Issues found (most severe first)
+
+**JAK-A01 · Conflict about which `javax` packages move was settled silently · Moderate · High confidence · Researcher error**
+- **Evidence.** Four sources state the rename as blanket or wildcard:
+  - Servlet A.1 (ESL-023): "requires the replacement of the namespace javax.* with jakarta.*".
+  - IBM (ESL-041): wildcards `javax.annotation.*` and `javax.transaction.*`, and lists `javax.xml.bind.*` as a standard rename.
+  - Medium (ESL-050): "Search and replace all javax.* imports".
+  - Against these, Baeldung (ESL-045) and the Tomcat tool (ESL-040) say the rename is selective.
+- **What the artifacts do.**
+  - MKI-010, MD-003 and the Evidence Record's ambiguity list give only the selective view, and do not record the conflict at all.
+  - MKI-107 reverses what Medium says, stating "rather than treating the package rename as an isolated search-and-replace".
+- **Fix.**
+  - Add the conflict to the Evidence Record's ambiguity list, MKI-010's Interpretation and MD-003.
+  - Reword MKI-107 to Medium's actual steps: build system, search and replace, dependencies, testing.
+  - Note IBM's overbroad wildcards in MKI-096.
+- **Metric impact:** none.
+
+**JAK-A02 · Deployment-descriptor schemas: part of the conflict was omitted or smoothed over · Moderate · High confidence · Researcher error, plus a defensible reading**
+- **Evidence.**
+  - §12.1.1.1 (ESL-005) itself says both that descriptors "will need to be updated to reference these updated namespaces" and that EE 9 "only requires past schema support to … Jakarta EE 8".
+  - Appendix A (ESL-006) says support for schemas older than Jakarta EE 8 is optional.
+  - The Tomcat README (ESL-040) says EE 9 "will continue to support the use of schemas from Java EE 8 and earlier".
+- **What the artifacts do.**
+  - MKI-034 drops the "will need to be updated" modality.
+  - MKI-035 omits the clause that pre-EE 8 support is optional.
+  - MKI-090 adopts Tomcat's claim and cites ESL-006 as backing, which it does not fully give.
+- **Assessment.** Reading §12.1.1.1 as describing only the target-native form (MD-005) is defensible. Dropping the source's modality and the pre-EE 8 clause is not.
+- **Fix.**
+  - Restore the modality in MKI-034.
+  - Add a new MKI: pre-Jakarta EE 8 descriptor support is optional (ESL-005/006).
+  - Record the Tomcat "EE 8 and earlier" claim as conflicting rather than supported.
+  - Recode MKI-090 to AUTO:1 and RA-P; this is counted in JAK-A05.
+- **Metric impact:** N_MKI goes up by 1 (into concern MC-03, which stays consolidated if modeled in its mapping, _map0003). CBQ-06 and EBQ-05 gain a reference item.
+
+**JAK-A03 · Binary migration: the "temporary" qualifier and its ordered procedure are missing · Moderate (MKI part) / Uncertain (CBQ-05 part) · High / Medium confidence**
+- **Evidence (Medium, ESL-049/050).**
+  - Binary migration is "suitable … as a temporary solution", and "for complex applications, you will eventually need to" refactor the source and update dependencies.
+  - The binary path is a numbered procedure (download, convert, deploy, check the logs for remaining `javax` references).
+- **What the artifacts do.**
+  - MKI-104 has no "temporary" qualifier and no STEP facet. The validation step "check the logs" appears nowhere.
+  - The CBQ-05 reference answer set (temporary compatibility mechanisms) is empty and scored AQ-D.
+- **Fix.**
+  - Add the temporary qualifier and the conditional "eventually transition" obligation.
+  - Add the binary procedure as STEP knowledge, which feeds CBQ-08.
+- **Needs adjudication.** Whether binary migration, or Tomcat's deployment-time conversion (ESL-039), counts as a "temporary compatibility mechanism" for CBQ-05. I agree it is not a Bridge. But an empty reference answer set when the corpus explicitly says "temporary" deserves a recorded ruling.
+- **Metric impact if the CBQ-05 answer set becomes non-empty:** Core AQ goes from 2 Direct / 6 Partial to 1 / 7, CBQ-05 QSB from 0 to about 2–3, and the Core median moves.
+
+**JAK-A04 · Duplicate and non-atomic MKIs in concern MC-08 · Moderate · High confidence · Researcher error**
+- **Duplicates.**
+  - MKI-079 = MKI-017 + MKI-033 (same source ESL-018, same model elements _c0011 and _c0028).
+  - MKI-080 = MKI-019 + MKI-039 (same source ESL-020, same elements _c0013 and _c0033).
+- **Non-atomic.** These each fuse a rename that is already its own MKI with a residual fact:
+  - MKI-077: Servlet rename + functional equivalence.
+  - MKI-081: JAX-RS rename + JAXB becomes optional.
+  - MKI-082: Transactions rename + no removals.
+- **Fix.** Retire MKI-079 and MKI-080, and cut MKI-077, 081 and 082 down to their residual facts.
+- **Metric impact.** N_MKI 115 → 113, RA-F −2, SE-2 −6, MC-08 source dispersion 8 → 6. CCR and the query reference sets are unchanged.
+
+**JAK-A05 · Overstated RA-F or COND:2 codings · Moderate · High confidence · Researcher error**
+- **COND overstated.** The frozen SE-1 example is a condition whose meaning lives in `expression` text. Three MKIs have exactly that but are coded COND:2:
+  - MKI-032: its own Interpretation says "predicate … remains textual".
+  - MKI-050: the "no compatible release exists" predicate is text, and the sibling MKI-049 is already coded COND:1.
+  - MKI-104: _cond0015 is "acceptable interim strategy", i.e. text.
+- **RA-F overstated.**
+  - MKI-090: that the tool does *not* rewrite schemas is not modeled.
+  - MKI-076: the JAX-RS entity-provider requirement is not modeled. _c0061 only covers the XML Binding namespace move.
+- **Fix.** Recode all five to COND:1 (or AUTO:1/TGT:1 as above) and RA-P.
+- **Metric impact:** RA-F −5, RA-P +5, SE-2 −5, SE-1 +5.
+
+**JAK-A06 · RA and SE disagree for MKI-083 to MKI-089 · Moderate · High confidence · Researcher error (protocol consistency)**
+- **What the artifacts do.** All seven are RA-P with every facet at SE-2. The updated specification says "RA follows from SE".
+- **Fix.**
+  - Where the typed automation degree captures the claim, use RA-F: MKI-083 and MKI-087.
+  - Where the claim itself is a coverage list, recursion, a CLI rule set or an input/output shape, recode AUTO:1 and keep RA-P: MKI-084, 085, 086, 088, 089.
+- **Metric impact:** RA-F +2, RA-P −2, SE-2 −5, SE-1 +5.
+
+**JAK-A07 · A model element with no source behind it · Moderate · High confidence · Researcher error**
+- **What the model says.** _f0100 "JMX-based management support" is set as the `possibleApproximation` for the removed Java EE Management (_ad0037).
+- **What the evidence supports.** Platform 9 mentions JMX only in §6.1.1's list of Java SE APIs, never as an alternative to Management. No MKI cites it, so this is imported knowledge.
+- **Fix.** Remove the approximation, or ground it in a source.
+- **Metric impact:** none on scores. It does affect what the model returns for CBQ-01.
+
+**JAK-A08 · Runtime and dependency prerequisites over-generalized · Moderate · Medium confidence · Researcher error**
+- **Runtime.**
+  - MKI-008 and the requirement _pmr0001 (mandatory) say the target must be a "Jakarta EE 9 compatible runtime/product".
+  - Yet the corpus's own Tomcat path (ESL-039/040/049, MKI-052/094) targets Tomcat 10. Tomcat 10 implements selected EE 9 specifications and is not a certified compatible product (ESL-037).
+- **Dependencies.**
+  - The requirement _pmr0002 (mandatory) says "update/replace" dependencies. The model's own _c0039 (transform a legacy dependency) contradicts that.
+  - MKI-047 merges IBM's mandatory wording with Baeldung's alternatives.
+- **Fix.**
+  - Reword both requirements so the Tomcat and certification distinction stays visible.
+  - Make the transformation alternative visible in _pmr0002.
+- **Metric impact:** the CBQ-03 reference set is possibly unchanged, but the wording of its items changes.
+
+**JAK-A09 · The source-migration procedure is synthesized, not taken from a source · Moderate · Medium confidence · Researcher error / missing MD**
+- **What the model says.** Strategy _st0002 has three steps in the order imports → dependencies → deploy/validate.
+- **What the evidence supports.** No single source gives that order:
+  - Medium starts with the build system and has four steps.
+  - IBM has a different sequence again.
+- **Why it matters.** MKI-048, 103, 105 and 107 are coded STEP:2 on the basis of this sequence.
+- **Fix.** Model each source's order as stated, or record a decision for the synthesis and code STEP:1 where the order is not faithful.
+
+**JAK-A10 · Automation degree inconsistent for identical knowledge · Moderate · High confidence · Researcher error**
+- **What the model says.**
+  - The package renames _c0005–_c0024 are OperatorHelp MIX, but the renames added later, _c0076–_c0081, are MANUAL.
+  - The schema/property transformations _c0026–_c0035 are MIX, but the Persistence XML ones, _c0082/_c0083, are MANUAL.
+- **Why it matters.** The difference looks like a stale leftover from adding MKIs later. It changes what the model returns for CBQ-04.
+- **Fix.** Pick one kind, justify it under MD-014, and apply it uniformly.
+- **Metric impact:** none on scores.
+
+**JAK-A11 · Optional-technology effects coded SE-0 while a typed construct is used elsewhere · Moderate · Medium confidence · Defensible alternative / partial SMDSL limitation**
+- **Inconsistency.** RISK_INTRODUCED is used for the compatibility breaks and the mixed-dependency risk (MKI-002/003/051). It is not used for the explicit "portable applications cannot assume" risks in MKI-067 and 071–075 (or for 064, 065, 081). Those are coded EFFECT:0.
+- **Trace gap.** MKI-059's vendor-continuation wording sits in the rationale of the SUPPORT_REMOVED effect (_c0042 onward), but the MKI traces only to _map0005.
+- **Genuine SMDSL limitation.** SMDSL has no OPTIONAL support status, so SE-2 is impossible here. SE-1 is reachable.
+- **Fix.** Either model these effects or record a decision explaining the difference.
+- **Metric impact:** up to 10 EFFECT codings move from SE-0 to SE-1.
+
+**JAK-A12 · Prerequisites coded SE-1 although the frozen SE-2 definition names PreMigrationRequirement · Uncertain · Medium confidence · Evaluation-protocol consistency**
+- **What the artifacts do.** All six PRE codings are SE-1.
+- **The tension.** The typed requirement kinds RUNTIME_BASELINE and DEPENDENCY_UPDATE arguably capture the essential meaning for MKI-008, 046, 047 and 048.
+- **Fix.** Align with the rule actually applied in the Vue and ASP.NET cases.
+- **Metric impact if aligned to SE-2:** SE-2 +4, and up to 3 MKIs move from RA-P to RA-F.
+
+**JAK-A13 · Model-region counts are wrong · Minor · High confidence · Arithmetic / stale values**
+- **What the artifact says vs the corrected count.** Counting top-level Mappings reached by each concern's own trace:
+
+  | Concern | Reported | Corrected |
+  |---|---|---|
+  | MC-01 | 2 | 3 |
+  | MC-04 | 2 | 4 |
+  | MC-08 | 3 | 5 |
+  | MC-09 | 2 | 3 |
+  | MC-10 | 2 | 4 |
+
+- **Also.** MC-01 and MC-04 also reach top-level requirement elements that sit outside every Mapping.
+- **Metric impact:** the consolidated flags and **CCR 4/12 are unchanged**. The validation file's region summary line also needs correcting.
+
+**JAK-A14 · Modeling Decision inventory · Moderate · Medium confidence**
+- **Not representational choices** under the MD definition ("more than one SMDSL representation could reasonably be considered"):
+  - MD-001: case boundary.
+  - MD-002: source authority.
+  - MD-014: a coding rule.
+  - MD-020: corpus scope.
+- **Judgements made but not recorded:**
+  - The strategy synthesis (JAK-A09).
+  - The automation-degree kind (JAK-A10).
+  - The requirement-vs-transform-alternative conflict (JAK-A08).
+- **Not routine.** These remaining decisions are genuine, mostly caused by SMDSL limitations or source conflicts:
+  - MD-003–013, MD-015–019, MD-021–025.
+  - MD-008 overlaps MD-007/021 but is acceptable.
+- **Fix.** Apply the same inclusion rule as Vue and ASP.NET. If those cases excluded scope decisions, drop these four and add the three missing ones.
+- **Corrected MDD:** 24/113 = **0.212**. If the scope decisions were counted in the other cases, it is 28/113 = 0.248.
+
+**JAK-A15 · Citation and trace errors · Minor · High confidence**
+- **MKI-012 (JSP)** cites ESL-036, which is the Jakarta Authentication page.
+- **MKI-102** mixes an IBM-only condition with a general Medium citation (ESL-050). MKI-103 already covers the general point. Removing it changes no metric.
+- **MKI-006** traces to _c0072, which does not represent vendor backward-compatibility capabilities. Its TGT:2 is overstated.
+- **_c0001 and _cond0001** are not traced from any MKI.
+- **Whole-Mapping trace targets** (MKI-007, 059, 060, 107) are thematic links, not representation.
+
+**JAK-A16 · EBQ-01 answer set incomplete · Minor · High confidence**
+- **What's missing.** MKI-114 to MKI-117 (`javax.xml.bind`, `xml.ws`, `jws`, `xml.soap` moving to `jakarta`) are left out.
+- **Metric impact:** EBQ-01 QSB 30 → 32.
+
+**JAK-A17 · A tool modeled as a Feature · Minor · Medium confidence · Inconsistent with MD-013/017**
+- **What the model says.** _c0070's target includes _f0109 "Tomcat deployment-time conversion facility".
+- **Why it matters.** MD-013 says tool identity stays textual.
+- **Fix.** Reconcile the model with MD-013, or amend the decision.
+
+**Protocol-level limitations (no change required, but should be reported):**
+- An empty answer set scored AQ-D, with QSB 0 included in the median. Excluding it, the Core median would be 8.
+- Requirements sit outside every Mapping, so they can never be part of a single model region.
+- MKI-070 is RA-T while all its facets are SE-2. That reflects the facet vocabulary having no dependency facet, which MD-012 records.
+
+## Recomputed profile
+
+This applies only the corrections whose arithmetic is certain (JAK-A04, A05, A06, A13). Adjudicated additions (A02, A03, A11, A12) would shift it further.
+
+| Measure | Reported | Recomputed |
+|---|---|---|
+| N_MKI | 115 | **113** |
+| RA | 69 F / 45 P / 1 T / 0 U | **64 F (56.6%) / 48 P (42.5%) / 1 T (0.9%) / 0 U** |
+| SE | 321 / 28 / 14 (363) | **305 (85.4%) / 38 (10.6%) / 14 (3.9%)**, total 357 |
+| KC | CCR 4/12 | **CCR 4/12 = 33.3%**; median source dispersion 6, max 30 |
+| Core AQ | 2 Direct / 6 Partial / 0 Not answerable | Unchanged, pending the CBQ-05 ruling |
+| Core QSB | 4, 22, 7, 8, 0, 12, 16, 5 | Unchanged; median 7.5 |
+| Extended AQ | 0 / 8 / 0 | Unchanged |
+| Extended QSB | EBQ-01 = 30 | EBQ-01 = 32 |
+| MJ | 25 MDs, MDD 0.217 | **0.212** (or 0.248, per JAK-A14) |
+
+The validation file's header says "v2_pre_claude_hardening" while the other files are labelled v1; align them.
+
+## Overall verdict
+
+**OVERALL VERDICT:** Validated with moderate qualifications
+
+Are these artifacts sufficiently faithful, reproducible, internally consistent, source-grounded and SMDSL-conformant to freeze after correction? They are conformant and reproducible now. They are faithful and source-grounded once the source conflicts are written into the records instead of being settled, and the over-generous codings are corrected.
+
+**FREEZE STATUS:** yes after corrections
+
+## Required corrections before freeze
+
+1. Record the package-scope conflict and correct MKI-107 (A01).
+2. Restore the §12.1.1.1 modality in MKI-034, add the MKI on optional pre-EE 8 descriptor support, and mark Tomcat's "EE 8 and earlier" claim as conflicting (A02).
+3. Add Medium's "temporary" qualifier and the binary procedure to MKI-104, and adjudicate the CBQ-05 answer set (A03).
+4. Retire MKI-079 and MKI-080, and make MKI-077, 081 and 082 atomic (A04).
+5. Recode MKI-032, 050, 104, 090, 076 and 083–089 (A05, A06).
+6. Remove or ground the JMX approximation _f0100 (A07).
+7. Reword requirements _pmr0001 and _pmr0002 and MKI-008/047 (A08).
+8. Fix or record the decision behind the synthesized step order in _st0002 (A09), and make the automation degree uniform (A10).
+9. Decide and record the optional-effect and PRE coding rules, consistently with Vue and ASP.NET (A11, A12).
+10. Correct the model-region column, the decision inventory and MDD, the MKI-012/102 citations, and the EBQ-01 answer set. Then regenerate the profile (A13–A16).
+***
+We have now applied the corrections arising from your first independent audit of the Java EE 8 → Jakarta EE 9 case. Attached, I am providing the complete corrected artifact set. Please perform a second independent audit against the same blind source-understanding baseline you established before seeing our researcher artifacts. The purpose of this round is not merely to confirm that we edited the places you identified. Please determine independently whether:
+-each first-round issue JAK-A01 through JAK-A17 is actually closed;
+-our adjudications are methodologically defensible under the frozen SMDSL evaluation protocol;
+-the corrections introduced any new source-grounding, modeling, traceability, RA/SE, KC/AQ/MJ, arithmetic, or metamodel problems;
+-all corrected artifacts remain mutually consistent;
+-the case is now sufficiently faithful and stable to freeze.
+Treat the frozen 60-ESL corpus as authoritative migration evidence and the corrected artifacts as researcher claims to audit. Do not accept any correction merely because we describe it below as having been addressed.
+
+What we changed after the first audit: Below is a short account of how we attempted to address each of your original findings.
+
+JAK-A01 — `javax` package-scope conflict
+We now explicitly preserve the conflict between blanket/wildcard `javax → jakarta` wording and selective Jakarta-owned namespace migration.
+-MKI-010 now says that the selective rule is the portable interpretation, while explicitly recording that Servlet Appendix A.1, IBM, and -Medium use broader wording.
+-MD-003 now treats this as an explicit source conflict rather than presenting the corpus as unanimous.
+-MKI-096 now records IBM's wildcard wording as vendor-scoped, not a universal platform rule.
+-MKI-107 was rewritten to reflect Medium's actual long-term procedure rather than reversing its search-and-replace wording.
+Please verify whether this now faithfully preserves the source conflict without incorrectly privileging or generalizing one source.
+
+
+JAK-A02 — Deployment-descriptor/schema conflict
+We split the previously smoothed-over claims.
+-MKI-034 restores the Platform's “will need to be updated” modality for the target-native Jakarta schema.
+-MKI-035 retains mandatory Java EE 8/Jakarta EE 8 descriptor compatibility.
+-New MKI-120 records that support for pre-Java-EE-8 schemas is optional.
+-MD-005 now explicitly separates:
+—target-native update guidance;
+—mandatory EE8/Jakarta EE8 compatibility;
+—optional pre-EE8 compatibility;
+—Tomcat-specific broader compatibility;
+—IBM's stricter product-specific migration guidance.
+-MKI-090 is now explicitly scoped as a Tomcat tool/runtime claim, is RA-P, and no longer treats Appendix A as fully supporting “EE8 and earlier”.
+Please verify both the evidence interpretation and the revised RA/SE treatment.
+
+JAK-A03 — Temporary binary migration and missing ordered procedure
+-MKI-104 now explicitly says binary/resource transformation is a temporary path and that complex applications should eventually migrate owned source and dependencies.
+-Its temporary/cleanup-like obligation remains textual because we still do not classify this as an SMDSL Bridge.
+-New MKI-121 captures Medium's explicit ordered binary procedure:
+—obtain/download the migration tool;
+—convert the artifact;
+—deploy it;
+—inspect logs for remaining `javax` references.
+-A separate source-faithful Strategy (`_st0003`) represents this procedure.
+-We adjudicated CBQ-05 as non-empty: MKI-104 is now part of the RAS.
+-CBQ-05 is now AQ-P, not AQ-D, with QSB = 3.
+Please verify whether treating the explicitly temporary binary conversion as a CBQ-05 answer while not classifying it as a Bridge is defensible.
+
+JAK-A04 — Duplicate and non-atomic MKIs
+-MKI-079 and MKI-080 were retired as duplicates.
+-MKI-077 now contains only the Servlet functional-preservation fact; the namespace rename remains in its separate MKI.
+-MKI-081 now contains only the JAXB becomes optional fact.
+-MKI-082 now contains only the Transactions no additional semantic/removal change fact.
+Two new source-grounded MKIs were added elsewhere (MKI-120 and MKI-121), so the final scored MKI count returns to 115, despite retiring 079/080. Please check that the resulting MKI inventory is genuinely atomic and that we did not introduce new duplication.
+
+
+JAK-A05 — Overstated RA-F / COND:2 coding
+The relevant codings were made more conservative. In particular:
+-MKI-032: COND → SE-1, RA-P.
+-MKI-050: COND → SE-1, RA-P.
+-MKI-104: temporary/applicability semantics remain textual → COND:1, RA-P.
+-MKI-076: the specific JAX-RS entity-provider requirement remains textual → RA-P, COND:1.
+-MKI-090: tool/schema claim is only partially represented → RA-P with conservative TGT/PRES/AUTO coding.
+Please independently verify these revised RA/SE classifications.
+
+JAK-A06 — RA/SE mismatch for tooling MKIs 083–089
+-MKI-083 and MKI-087 are now RA-F because the typed automation degree captures the essential automation claim.
+-MKI-084, 085, 086, 088, and 089 remain RA-P, but their detailed tooling-coverage AUTO facet is now SE-1 rather than SE-2 because coverage lists, recursion, CLI rule-set identity, and input/output shape remain textual.
+Please verify that RA now follows the frozen SE logic consistently.
+
+JAK-A07 — Unsupported JMX approximation
+The unsupported “JMX-based management support” approximation and `_f0100` were removed entirely from the model. No replacement knowledge was imported from outside the frozen corpus. Please verify that the removed Java EE Management capability is now modeled without unsupported approximation.
+
+JAK-A08 — Over-generalized runtime and dependency prerequisites
+-MKI-008 and `_pmr0001` now require a runtime/container that implements the capabilities actually required by the application, rather than universally requiring a fully certified Jakarta EE 9 product.
+-The certified-compatible-product path remains represented separately.
+-Tomcat 10 is allowed to remain a runtime-specific subset-capability path.
+-MKI-047 and `_pmr0002` now express dependency review / selection of a viable path, including:
+—upgrade to a Jakarta-compatible release;
+—replacement;
+—transformation of a legacy dependency where appropriate and legally permitted.
+-New MD-026 records this representational judgment.
+Please verify that these changes avoid both over-generalization and under-specification.
+
+JAK-A09 — Synthesized source-migration procedure
+We did not pretend that the shared source-migration Strategy `_st0002` came verbatim from a single source.
+-New MD-027 explicitly identifies `_st0002` as a modeler-synthesized cross-source consolidation workflow.
+-MKIs whose STEP semantics depend on that synthesis are coded STEP:1 where appropriate.
+-Medium's explicitly documented binary sequence is represented separately as source-faithful `_st0003` with STEP:2.
+Please assess whether retaining a synthesized consolidation Strategy with explicit MD documentation and SE-1 is methodologically acceptable, or whether it should still be represented differently.
+
+JAK-A10 — Inconsistent automation degree
+New MD-028 establishes one rule for comparable mechanical namespace/property/schema transformations:
+OperatorHelp MIX
+
+This was applied consistently to the comparable rename/property/schema correspondences rather than leaving older ones as MIX and later additions as MANUAL. We deliberately did not promote these to FullAutomation because tooling support is broad but not proven item-by-item. Please verify that this automation-degree adjudication is evidence-grounded and consistently applied.
+
+JAK-A11 — Optional-technology effects and traceability
+-Optional-support portability consequences are no longer mostly EFFECT:0.
+-Where the target capability and applicability condition are structured but the OPTIONAL support status itself lacks a first-class SMDSL enum, EFFECT is now generally SE-1.
+-MD-009 and MD-021 explicitly document this treatment.
+-MKI-059 now traces to the concrete removed-support SemanticEffects rather than only to a whole Mapping.
+-Similar optional-support MKIs were aligned to the same conservative rule.
+We still regard the absence of an explicit OPTIONAL support-status construct as a genuine SMDSL limitation. Please verify whether SE-1 is the appropriate treatment and whether any remaining optional-effect coding is inconsistent.
+
+
+JAK-A12 — PRE coding
+This required a protocol adjudication rather than a straightforward artifact correction. We checked the convention used in the other migration cases and retained:
+PRE = SE-1 when the typed PreMigrationRequirement identifies the prerequisite category but the essential detailed meaning remains textual.
+
+Therefore PRE was not automatically raised to SE-2 merely because a PreMigrationRequirement object exists. This is intentionally the same conservative convention used in the Vue/ASP.NET evaluation work. Please independently check this decision against the frozen protocol and cross-case treatment. If you still believe it creates a protocol inconsistency, identify the exact rule that should govern all cases rather than changing Java/Jakarta alone.
+
+JAK-A13 — Model-region counts
+Model-region counts were recomputed from the corrected traces rather than carrying forward stale values. The validation now reports the actual multi-region concerns, including corrected counts for MC-01, MC-04, MC-08, MC-09, and MC-10. CCR remains 4/12 = 33.3%. Please recompute the ModelRegionIDs, ModelRegionCount and Consolidated status independently.
+
+JAK-A14 — Modeling Decision inventory
+We applied the strict MD definition:
+a Modeling Decision is a non-trivial representational choice for which more than one SMDSL representation could reasonably have been chosen.
+
+Accordingly, we removed the previous entries that were not representational MDs:
+-old MD-001 — case boundary;
+-old MD-002 — source authority;
+-old MD-014 — AUTO coding rule;
+-old MD-020 — corpus/EE10 scope.
+We added the previously implicit representational decisions:
+-MD-026: prerequisite representation when runtime/dependency alternatives exist;
+-MD-027: synthesized versus source-faithful procedure representation;
+-MD-028: automation-degree representation for mechanically renameable transformations.
+The corrected inventory contains 24 MDs. Because two duplicate MKIs were retired but two new evidence MKIs were added, N_MKI = 115, giving:
+MDD = 24 / 115 = 0.209
+Please verify that all 24 retained entries satisfy the strict MD definition and that no substantive representational judgment remains missing.
+
+
+JAK-A15 — Citation and trace errors
+The identified citation/trace problems were corrected, including:
+-MKI-012 no longer cites the unrelated Jakarta Authentication ESL;
+-MKI-102 now uses the IBM evidence for its IBM-specific ordered validation step rather than mixing that condition with the general Medium source;
+-MKI-006 no longer claims overly strong structural target representation;
+-previously untraced `_c0001` / `_cond0001` are now tied to the runtime-requirement knowledge where appropriate;
+-thematic whole-Mapping traces were replaced with concrete representing elements where the Mapping itself did not encode the MKI.
+Please re-run traceability independently rather than assuming these edits are sufficient.
+
+JAK-A16 — EBQ-01 incomplete RAS
+MKI-114 through MKI-117 were added to EBQ-01's RAS:
+-`javax.xml.bind → jakarta.xml.bind`
+-`javax.xml.ws → jakarta.xml.ws`
+-`javax.jws → jakarta.jws`
+-`javax.xml.soap → jakarta.xml.soap`
+The recalculated EBQ-01 QSB is 32. Please verify the full RAS and QSB from the evidence rather than accepting the reported value.
+
+JAK-A17 — Tool represented as Feature / inconsistency with MD-013
+We chose to clarify the distinction rather than simply delete the target Feature. MD-013 now says:
+-migration tools themselves are not modeled as Features;
+-automation attaches to the actual application/artifact Transformation;
+-however, a runtime-provided deployment-time conversion facility may be represented as a target capability Feature when that capability belongs to the runtime migration path.
+Thus the Tomcat deployment-time conversion target capability is intended to represent a runtime facility, not the Tomcat migration tool as a Tool object. Please determine whether this distinction is semantically defensible under the frozen SMDSL metamodel. If not, identify the exact model change required.
+
+Corrected profile we currently obtain
+Our post-correction validation reports:
+ESLs: 60
+MKI count: 115
+Migration Concerns: 12
+Benchmark Queries: 16
+Modeling Decisions: 24
+RA: 62 F / 52 P / 1 T / 0 U
+SE: 299 SE-2 / 56 SE-1 / 4 SE-0 = 359 facet occurrences
+KC: 4/12 consolidated = 33.3%
+Core AQ: 1 Direct / 7 Partial / 0 Not-answerable
+Core QSB: 4, 23, 8, 8, 3, 13, 16, 5 — median 8.0
+Extended AQ: 0 Direct / 8 Partial / 0 Not-answerable
+Extended QSB: 32, 10, 9, 8, 5, 4, 14, 7
+MJ: 24 MDs
+MDD: 0.209
+The corrected model inventory reports:
+132 Features
+11 top-level Mappings
+65 Transformations
+0 Bridges
+7 Preservations
+12 SemanticEffects
+4 FullAutomation
+53 OperatorHelp: 13 MANUAL / 40 MIX
+8 NoDirectMapping
+17 ApplicabilityConditions
+3 PreMigrationRequirements
+3 Strategies
+11 Steps
+330 unique XMI IDs
+These are claims to verify, not expected answers. Please independently recompute all values from the corrected underlying artifacts.
+Required second-round audit Please perform three levels of checking.
+1. Closure audit of JAK-A01–A17
+For each original issue, report:
+Issue | Status | Short justification
+Use exactly one of:
+CLOSED
+PARTIALLY CLOSED
+NOT CLOSED
+SUPERSEDED BY A BETTER ADJUDICATION
+If an issue remains open, state the minimum concrete correction required. Do not reopen an issue simply because a different representation is possible; distinguish a genuine error from a defensible modeling alternative.
+2. Regression / new-issue audit
+After checking A01–A17, audit the corrected artifacts as a whole for new problems introduced by the corrections. In particular, independently check:
+-source grounding;
+-MKI completeness, atomicity and duplication;
+-semantic-facet assignments;
+-Concern membership/boundaries;
+-Modeling Decisions;
+-model faithfulness;
+-`.ecore` conformance;
+-MKI → model traceability;
+-unsupported model elements;
+-RA;
+-SE;
+-KC / model-region counts;
+-AQ classifications;
+-RAS completeness;
+-QSB calculations;
+-MJ/MDD;
+-identifiers, references, counts and percentages;
+-consistency between CSVs, Evidence Record, concrete model and validation report.
+Classify any new substantive finding as:
+A. Researcher/modeling error
+B. Defensible alternative interpretation
+C. Genuine SMDSL limitation
+D. Evaluation-protocol limitation
+Please do not recommend a change merely because it would improve SMDSL's scores.
+3. Freeze audit
+Finally determine whether another correction round is genuinely necessary.
+Please provide:
+-FIRST-AUDIT CLOSURE
+—Number CLOSED
+—Number PARTIALLY CLOSED
+—Number NOT CLOSED
+—Number SUPERSEDED BY A BETTER ADJUDICATION
+-NEW MATERIAL ISSUES
+—List only issues that would materially affect source faithfulness, model validity, evaluation coding, metrics, or reproducibility.
+-RECOMPUTED FINAL PROFILE
+—Give your independently recomputed:
+N_MKI
+RA distribution
+SE distribution
+KC / CCR
+Core AQ
+Core QSBs and median
+Extended AQ
+Extended QSBs
+MD count
+MDD
+relevant model inventory / conformance result
+-OVERALL VERDICT (Choose exactly one)
+—Validated with no material reservations
+—Validated with minor/localized corrections
+—Validated with moderate qualifications
+—Material rework required
+Then answer:
+Are the corrected Java EE 8 → Jakarta EE 9 artifacts now sufficiently faithful, reproducible, internally consistent, source-grounded, and SMDSL-conformant to freeze?
+
+FREEZE STATUS:
+yes
+yes after minor corrections
+no
+If the answer is not an unconditional yes, end with:
+REQUIRED CORRECTIONS BEFORE FREEZE
+Include only genuinely necessary remaining corrections, not optional refinements. If all material first-round issues are closed and you find no new material error, say so explicitly rather than proposing further changes merely for additional polish.
+***
+# Java EE 8 → Jakarta EE 9: second-round audit of the corrected artifacts
+
+**Verdict: validated with minor, localized corrections, and the case can be frozen after a short set of one-line fixes.**
+- Of the 17 first-round issues, 11 are closed, 5 are partly closed and 1 is superseded by your adjudication.
+- Every remaining fix is small and local.
+- None of them changes CCR or Core AQ. Two shift the RA/SE totals and median dispersion slightly; the recomputed profile below shows the effect.
+
+**How I checked.**
+- I used my blind baseline as the reference throughout.
+- I re-ran metamodel conformance against the frozen ecore (SHA 373a9bd3…) and diffed the v1 and v2 models element by element.
+- I recomputed every count from the underlying records and compared the Evidence Record's tables with the CSVs.
+- I checked each reference answer set against the facet that defines its query.
+- I compared your PRE coding against my stored final Vue and ASP.NET records.
+
+## 1. Did each first-round issue close?
+
+| Issue | Status | Short justification |
+|---|---|---|
+| A01 `javax` package-scope conflict | **CLOSED** | MKI-010, MD-003, MKI-096 and the Evidence Record's ambiguity list now keep the blanket vs selective conflict. MKI-107 now states Medium's procedure faithfully. Neither side is generalized. |
+| A02 Descriptor schemas | **CLOSED** | MKI-034 has its modality back. MKI-120 and _c0084 add optional pre-EE 8 support, grounded in ESL-005/006. MKI-090 is scoped to Tomcat and RA-P. A wording nit is in the notes below. |
+| A03 Binary migration as temporary | **PARTIALLY CLOSED** | MKI-104, MKI-121 and the new step sequence _st0003 are good. Putting MKI-104 in the CBQ-05 answer set without calling it a Bridge is defensible. But that answer depends on a transition obligation that MKI-104 does not code as a facet: the facet check finds MKI-104 in CBQ-05 with no CLEANUP facet. **Fix:** add CLEANUP to MKI-104. Medium states it explicitly ("will eventually need to"). Code it SE-0, because no cleanup construct holds it; it survives only in the text of _c0075 and _cond0015. |
+| A04 Duplicates and atomicity | **CLOSED** | MKI-079 and MKI-080 are retired. MKI-077, 081 and 082 are now atomic. Splitting MKI-081 exposed an older problem with MKI-076 (N1 below). |
+| A05 Overstated RA-F / COND:2 | **CLOSED** | MKI-032, 050 and 104 are now COND:1 and RA-P. MKI-076 and MKI-090 are now RA-P. |
+| A06 RA/SE mismatch for tools | **CLOSED** | No RA-P MKI has all facets at SE-2, and no RA-F MKI has any facet below SE-2. RA now follows SE everywhere. |
+| A07 JMX approximation | **CLOSED** | _f0100 and the approximation are gone. Removed Management is now a plain NoDirectMapping. Nothing outside the corpus was added in its place. |
+| A08 Runtime and dependency prerequisites | **PARTIALLY CLOSED** | The texts of MKI-008, _pmr0001, _cond0001, MKI-047 and _pmr0002 are fixed, and MD-026 records the decision. But the structural target is still _f0058, named "Jakarta EE 9 compatible runtime/product", and _c0072 still says "→ Jakarta EE 9 compatible product". MKI-008 claims the model "distinguishes required capabilities from the separate certified-product reference", but no separate element exists. **Fix:** rename _f0058 (and _c0072's name and relation) to "runtime providing the required Jakarta EE 9 capabilities", or add a distinct certified-product Feature. |
+| A09 Synthesized procedure | **CLOSED** | Keeping a synthesized consolidation strategy is acceptable under the protocol. It is now labeled in _c0074's relation, recorded in MD-027 and coded STEP:1. The source-faithful sequence _st0003 is STEP:2. |
+| A10 Automation degree | **PARTIALLY CLOSED** | MD-028 now covers the package, property and schema renames uniformly. But _c0061–_c0064 (`javax.xml.bind`, `xml.ws`, `jws` and `xml.soap` moving to `jakarta`) are still MANUAL. They are the same mechanical rename class, and MD-028 gives no reason for excluding them. **Fix:** set them to MIX, or state in MD-028 why optional-technology moves are excluded. No metric impact. |
+| A11 Optional-technology effects | **PARTIALLY CLOSED** | The optional-support MKIs are now consistently EFFECT:1. Two MKIs break your own declared rule: <br>• MKI-060 traces to the same SUPPORT_REMOVED rationales as MKI-059 ("vendor may still offer it as an extension…"). It is EFFECT:0 while MKI-059 is EFFECT:1. <br>• MKI-106 is EFFECT:0, but its consequence is in _cond0015's text ("third-party dependencies may still require separate attention"). <br>**Fix:** recode both to EFFECT:1, or justify the difference. MKI-069 at SE-0 is correct, since that text appears nowhere in the model. |
+| A12 PRE coding | **SUPERSEDED BY A BETTER ADJUDICATION** | I checked the stored final records: Vue codes PRE as SE-1 in 9 of 9 cases and ASP.NET in 26 of 26. Jakarta matches. One protocol-level note remains: the frozen SE-2 definition names PreMigrationRequirement as an SE-2 example. The protocol text should state the convention actually applied in all cases ("PRE is SE-2 only when the requirement kind plus its affected features capture the requirement; otherwise SE-1"). No Jakarta-only change. |
+| A13 Model-region counts | **CLOSED** | My independent recomputation of every concern's regions matches yours. CCR is 4/12. |
+| A14 Decision inventory | **CLOSED** | All 24 entries are representational choices. The three judgements that were missing are now recorded. MD-008's alternatives are worded as an interpretation question ("Yes / No") rather than as representations; this is a non-blocking wording issue. |
+| A15 Citation and trace errors | **PARTIALLY CLOSED** | MKI-012, MKI-102, _c0001/_cond0001 and MKI-007/059/060 are fixed. But MKI-006 (Platform: vendors may deliver migration and backward-compatibility capabilities) now traces to _c0073, the IBM ApplinX project migration with its ApplinX-only condition. That is neither a runtime vendor's compatibility capability nor the condition MKI-006 describes. **Fix:** retrace MKI-006 to _c0070 and its condition _cond0013 (Tomcat's runtime-provided conversion). MC-01's region count then becomes 4; CCR is unchanged. |
+| A16 EBQ-01 answer set | **CLOSED** | MKI-114 to 117 are added. QSB recomputes to 32. |
+| A17 Tool as Feature | **CLOSED** | The revised MD-013 is defensible. A deployment-time conversion facility is an application-visible capability of the target runtime (ESL-039 says "Tomcat can convert … at deployment time"), and a target-platform Feature is a legitimate SMDSL use. The tool itself is not modeled. |
+
+## 2. Regressions and new issues
+
+**N1 · MKI-076 relies on a section outside the registered source location, and now duplicates MKI-081 · Category A · Moderate · High confidence**
+- **The problem.** ESL-021's registered location is Appendix D.1, which says only "Jakarta XML Binding: JAXB API is now optional". MKI-076's entity-provider wording ("requirements apply only in products that support … XML Binding") comes from §11.2.8, outside the frozen boundary.
+- **Why it surfaced now.** Once MKI-081 was made atomic, MKI-076 is left as a restatement of the same D.1 line plus that out-of-boundary detail.
+- **My miss.** I should have caught this in round 1. It follows the same boundary rule I applied to Servlet §14 and Tags §1.2.
+- **Fix.**
+  - Retire MKI-076.
+  - Move its answer-set memberships (CBQ-02, EBQ-02) to MKI-081, and remove it from EBQ-07, where MKI-081 is already present.
+  - Update MD-009's MKI list.
+- **Metric impact.**
+  - N_MKI 115 → 114. MC-07's source dispersion goes from 6 to 5, which moves the median from 5.5 to 5.0.
+  - All QSB values are unchanged, because MKI-081 also cites ESL-021.
+
+**N2 · MKI-081 has a COND facet but is not in the CBQ-02 answer set · Category A · Minor · High confidence**
+- **The problem.** This is a regression from the A04 split. It was found by the facet-vs-answer-set check.
+- **Fix.** Fixing N1 fixes this too. CBQ-02 QSB stays at 23.
+
+**N3 · MKI-070 is classed RA-T, but its claim appears nowhere in the model · Category A · Minor · High confidence (carried over from v1)**
+- **The problem.** RA-T requires the assertion to be retained in free text. No model string mentions the client/service independence, and _map0007 has only a name. As modeled, the RA-T claim is false.
+- **Fix.** Put the independence statement into _c0060's relation text. RA-T then holds and no metric changes. The alternative is to reclassify it RA-U.
+
+**N4 · The validation report miscounts steps · Minor**
+- **The problem.** The validation file says "Steps (including nested): 1". The model has 11, which the Evidence Record and your message report correctly.
+
+**Non-blocking wording notes (no required change):**
+- MKI-090 paraphrases the Tomcat README as "its migration path continues to accept". The README actually says "Jakarta EE 9 will continue to support … Java EE 8 and earlier". The scoping in the Interpretation and MD-005 still preserves the conflict correctly.
+- _step0011 adds "and remediate them", which Medium does not say.
+
+**Checked and found consistent:**
+- Metamodel conformance is clean: 0 errors and 330 unique IDs, with no reference to a missing element.
+- The inventory matches the claimed counts:
+
+  | Element | Count |
+  |---|---|
+  | Features | 132 |
+  | Top-level Mappings | 11 |
+  | Transformations | 65 |
+  | Bridges | 0 |
+  | Preservations | 7 |
+  | SemanticEffects | 12 |
+  | FullAutomation | 4 |
+  | OperatorHelp (MANUAL / MIX) | 53 (13 / 40) |
+  | NoDirectMapping | 8 |
+  | ApplicabilityConditions | 17 |
+  | PreMigrationRequirements | 3 |
+  | Strategies | 3 |
+  | Steps | 11 |
+
+- The model hash matches the Evidence Record (2c75ce21…).
+- The Source Register is identical to v1.
+- The Evidence Record's tables match all five CSVs with zero cell differences.
+- Every source-dispersion value, model-region value and QSB recomputes. Every answer set's contributing sources match its MKIs' citations.
+
+## 3. Freeze audit
+
+**FIRST-AUDIT CLOSURE**
+- Closed: **11**
+- Partially closed: **5** (A03, A08, A10, A11, A15)
+- Not closed: **0**
+- Superseded by a better adjudication: **1** (A12)
+
+**NEW MATERIAL ISSUES:** only N1 (with N2 as part of it).
+
+**RECOMPUTED FINAL PROFILE**
+
+| Measure | As submitted (verified correct) | After the required corrections below |
+|---|---|---|
+| N_MKI | 115 | **114** |
+| RA | 62 F / 52 P / 1 T / 0 U | **62 F (54.4%) / 51 P (44.7%) / 1 T (0.9%) / 0 U** |
+| SE | 299 / 56 / 4 (359) | **298 (83.2%) / 57 (15.9%) / 3 (0.8%)**, total 358 |
+| KC | CCR 4/12, median dispersion 5.5, max 30 | **CCR 4/12 = 33.3%**; median dispersion **5.0**, max 30 |
+| Core AQ | 1 Direct / 7 Partial / 0 Not answerable | **1 / 7 / 0** |
+| Core QSB | 4, 23, 8, 8, 3, 13, 16, 5; median 8.0 | **Unchanged; median 8.0** |
+| Extended AQ | 0 / 8 / 0 | **0 / 8 / 0** |
+| Extended QSB | 32, 10, 9, 8, 5, 4, 14, 7 | **Unchanged** |
+| Modeling Decisions | 24 | **24** |
+| MDD | 0.209 | **24/114 = 0.211** |
+| Model | Conformant | Conformant; MC-01 region count 3 → 4 after the MKI-006 retrace |
+
+How the corrected SE totals arise:
+- Retiring MKI-076 removes two codings, one SE-2 and one SE-1.
+- Adding CLEANUP to MKI-104 adds one SE-0.
+- Recoding MKI-060 and MKI-106 moves two codings from SE-0 to SE-1.
+
+**OVERALL VERDICT:** Validated with minor/localized corrections
+
+Are the corrected artifacts now sufficiently faithful, reproducible, internally consistent, source-grounded and SMDSL-conformant to freeze? Yes, once the localized fixes below are made. None of them needs another full audit round, only a check that the recomputed values above are reproduced.
+
+**FREEZE STATUS:** yes after minor corrections
+
+## Required corrections before freeze
+
+1. **N1/N2:** retire MKI-076, which relies on JAX-RS §11.2.8 outside the registered D.1. Move its CBQ-02 and EBQ-02 memberships to MKI-081, remove it from EBQ-07 and MD-009, and update the MC-07 source list (dispersion 5).
+2. **A03:** add CLEANUP (SE-0) to MKI-104, since CBQ-05's answer depends on that transition obligation.
+3. **A11:** recode MKI-060 and MKI-106 to EFFECT:1 under your own declared rule, or record why they differ.
+4. **A15:** retrace MKI-006 from _c0073 (IBM ApplinX) to _c0070/_cond0013 (Tomcat's runtime-provided conversion), and update MC-01's regions to 4.
+5. **A08:** rename _f0058 and _c0072 so the structural target says "runtime providing the required capabilities" rather than "compatible product", or add the separate certified-product Feature that MKI-008 claims exists.
+6. **A10:** set _c0061–_c0064 to MIX, or state in MD-028 why optional-technology namespace moves are excluded.
+7. **N3:** put the client/service independence statement into _c0060's relation text so MKI-070's RA-T classification is true.
+8. **N4:** correct the validation report's step count to 11, then regenerate the profile and the Evidence Record header to the values above.
+***
+We have now applied the localized corrections from your second-round audit and are providing the resulting artifact set (find them attached). This should be treated as the final freeze candidate for the Java EE 8 → Jakarta EE 9 case. Please perform a focused final freeze verification. Continue to use:
+-your original blind source-understanding baseline;
+-the frozen 60-ESL corpus boundary;
+-the frozen SMDSL metamodel;
+-the same RA/SE/KC/AQ/MJ definitions and methodological safeguards;
+-and your previous first- and second-round audit findings.
+Do not broaden the corpus or introduce new migration evidence outside the registered ESL locations.
+
+Corrections applied after your second-round audit: Please verify each of the following independently rather than accepting our description as proof.
+1. N1/N2 — Retire MKI-076 and repair answer sets
+You found that JAK-MKI-076 depended on JAX-RS §11.2.8, which is outside the registered ESL-021 location (Appendix D.1), and became redundant with the atomic MKI-081. We therefore:
+-retired JAK-MKI-076;
+-retained JAK-MKI-081 as the source-grounded statement that RESTful Web Services 3.0 makes JAXB/XML Binding optional;
+-moved the relevant CBQ-02 membership to MKI-081;
+-moved the relevant EBQ-02 membership to MKI-081;
+-removed MKI-076 from EBQ-07;
+-removed MKI-076 from MD-009;
+-removed MKI-076 from MC-07;
+-removed ESL-021 from MC-07's source list where it was present only because of MKI-076.
+Expected consequences:
+-N_MKI: 115 → 114
+-MC-07 source dispersion: 6 → 5
+-overall median source dispersion: 5.5 → 5.0
+-QSB values should remain unchanged because MKI-081 already cites ESL-021 where relevant.
+Please verify that there is no remaining reference to retired MKI-076 in any scored artifact.
+
+
+2. A03 — CLEANUP facet for temporary binary migration
+You found that CBQ-05 depends on the eventual transition/exit obligation in MKI-104, but MKI-104 did not contain the CLEANUP facet. We therefore added:
+CLEANUP
+to JAK-MKI-104, with:
+CLEANUP:0
+because the eventual source/dependency transition is source-grounded but remains textual; there is no corresponding cleanup construct in the frozen SMDSL representation. The temporary binary Transformation remains not a Bridge. Please verify:
+-that CLEANUP belongs in the MKI;
+-that SE-0 is appropriate under the frozen rules;
+-that CBQ-05 remains AQ-P;
+-and that this does not require introducing a Bridge.
+
+3. A11 — Optional/support consequence SE consistency
+You identified two remaining inconsistencies with our declared treatment of textual support/risk consequences. We therefore changed:
+-JAK-MKI-060: EFFECT:0 → EFFECT:1
+-JAK-MKI-106: EFFECT:0 → EFFECT:1
+For MKI-060, the vendor-extension consequence is retained in the SUPPORT_REMOVED rationale text. For MKI-106, the third-party dependency consequence is retained in the condition/textual representation of the temporary binary path. MKI-069 remains EFFECT:0 because its comparative qualitative effect is not present anywhere in the model. Please verify that this now applies the SE rule consistently.
+
+4. A15 — Retrace MKI-006
+You found that MKI-006 incorrectly traced to the IBM ApplinX migration correspondence `_c0073`. We therefore retraced MKI-006 to:
+-`_c0070` — Tomcat runtime-provided deployment-time conversion;
+-`_cond0013` — its runtime-specific applicability condition.
+The interpretation now explicitly treats this as a concrete source-grounded example of a vendor/runtime migration capability rather than a standardized portable mechanism. Please verify the trace semantically, not only syntactically. Expected consequence:
+-MC-01 ModelRegionCount: 3 → 4
+-CCR remains unchanged.
+
+
+5. A08 — Runtime target wording
+You found that although the prerequisite text had been corrected, the structural target still said:
+“Jakarta EE 9 compatible runtime/product”
+
+which incorrectly suggested full certification was universally required. We therefore renamed/reworded:
+-`_f0058`
+-`_c0072`
+so that the structural target now means:
+runtime/container providing the Jakarta EE 9 capabilities required by the application
+
+rather than universally requiring a certified Jakarta EE 9 product. The relation now explicitly states that certification is one possible portability path, not a universal prerequisite. MKI-008's Interpretation was correspondingly revised so it no longer claims that a separate certified-product Feature exists in the model. Please verify that the structural model and MKI wording are now aligned and that Tomcat's subset-capability path remains possible.
+
+6. A10 — Automation degree for optional XML/SOAP namespace moves
+You found that `_c0061–_c0064` remained MANUAL even though they represent the same mechanical namespace-migration class covered by MD-028. We therefore changed:
+`_c0061`
+`_c0062`
+`_c0063`
+`_c0064`
+to:
+OperatorHelp MIX
+and extended MD-028 to explicitly include:
+-MKI-114
+-MKI-115
+-MKI-116
+-MKI-117
+The rationale now states that optional target availability changes applicability, not the mechanical character of the namespace transformation. Please verify that the automation representation is now internally consistent. Expected model inventory:
+-OperatorHelp total: 53
+-MANUAL: 9
+-MIX: 44
+
+7. N3 — Make MKI-070 genuinely RA-T
+You found that MKI-070 was classified RA-T even though its key assertion—client/service migration independence—did not appear in model text. We therefore:
+-inserted the client/service migration-independence statement into the relation text of `_c0060`;
+-changed MKI-070's trace to `_c0060`.
+The statement now records that client-side and service-side migrations can proceed independently because both technologies use the same interoperability standards. MKI-070 remains:
+RA-T
+because the independence/dependency relation is retained textually but has no first-class frozen-SMDSL construct/facet. Please verify that RA-T is now justified.
+
+8. N4 — Step count and final regeneration
+The validation report previously incorrectly said there was only one Step. We corrected the inventory to:
+11 Steps
+which matches the actual model. We also regenerated:
+-the MKI Record;
+-Migration Concern Record;
+-Benchmark Query Record;
+-Modeling Decision Record;
+-Evidence Record;
+-validation report;
+-and the final model/profile values.
+As a small source-faithfulness cleanup, `_step0011` now says only:
+“Check runtime logs for remaining javax references”
+
+rather than adding the unsupported phrase “and remediate them”.
+
+Claimed final profile
+Our regenerated artifacts currently report:
+Corpus / records
+ESLs: 60
+Scored MKIs: 114
+Migration Concerns: 12
+Benchmark Queries: 16 (8 Core + 8 Extended)
+Modeling Decisions: 24
+RA
+RA-F: 62 = 54.4%
+RA-P: 51 = 44.7%
+RA-T: 1 = 0.9%
+RA-U: 0
+SE
+SE-2: 298 = 83.2%
+SE-1: 57 = 15.9%
+SE-0: 3 = 0.8%
+Total facet occurrences: 358
+SE-0 distribution:
+PRES: 1
+EFFECT: 1
+CLEANUP: 1
+KC
+CCR: 4/12 = 33.3%
+median Source Dispersion: 5.0
+maximum Source Dispersion: 30
+Multi-region concerns currently reported:
+MC-01 = 4
+MC-04 = 4
+MC-07 = 2
+MC-08 = 5
+MC-09 = 3
+MC-10 = 4
+MC-11 = 2
+MC-12 = 2
+Core AQ
+1 Direct
+7 Partial
+0 Not-answerable
+Core QSB:
+4, 23, 8, 8, 3, 13, 16, 5
+Median:
+8.0
+Extended AQ
+0 Direct
+8 Partial
+0 Not-answerable
+Extended QSB:
+32, 10, 9, 8, 5, 4, 14, 7
+Modeling Judgment
+24 Modeling Decisions
+MDD = 24 / 114 = 0.211
+Model inventory
+132 Features
+11 top-level Mappings
+65 Transformations
+0 Bridges
+7 Preservations
+12 SemanticEffects
+4 FullAutomation
+53 OperatorHelp
+9 MANUAL
+44 MIX
+8 NoDirectMapping
+17 ApplicabilityConditions
+3 PreMigrationRequirements
+3 Strategies
+11 Steps
+330 unique XMI IDs
+
+
+These values are claims to verify, not expected answers.
+
+Please perform the following focused checks.
+A. Verify the eight corrections
+For each correction above, respond with:
+| Correction | Status | Brief justification |
+Use exactly:
+VERIFIED
+NOT FULLY VERIFIED
+FAILED
+If anything is not fully verified, identify the exact artifact, ID, and minimal correction required.
+B. Recompute the final profile
+Independently recompute from the underlying corrected artifacts:
+-N_MKI;
+-RA distribution;
+-SE distribution;
+-SE-0 facet distribution;
+-concern Source Dispersion;
+-ModelRegionCount;
+-CCR;
+-Core AQ;
+-Core QSB values and median;
+-Extended AQ;
+-Extended QSB values;
+-MD count;
+-MDD;
+-complete model inventory.
+Do not rely on the Evidence Record or validation report totals without checking the underlying records.
+C. Integrity and conformance check
+Please verify:
+-`.ecore` conformance;
+-unique IDs;
+-absence of dangling references;
+-MKI → model traces;
+-concern → MKI references;
+-query → MKI references;
+-MD → MKI references;
+-RAS/ESL contribution consistency;
+-CSV ↔️ Evidence Record consistency;
+-model hash ↔️ Evidence Record consistency;
+-validation-report consistency.
+This should be an integrity/freeze check, not another attempt to redesign the model.
+D. Detect only material regressions
+If one of our localized corrections introduced a new material error, report it. A new issue should block freezing only if it materially affects:
+-source faithfulness;
+-corpus compliance;
+-model validity;
+-traceability;
+-RA/SE/KC/AQ/MJ correctness;
+-arithmetic;
+-or reproducibility.
+
+Required final output
+Please finish with exactly these sections:
+-CORRECTION VERIFICATION
+—A compact table for the eight corrections.
+-INDEPENDENTLY RECOMPUTED PROFILE
+—Report the final values you obtain.
+-INTEGRITY / CONFORMANCE
+—State whether all cross-artifact and metamodel checks pass.
+-MATERIAL REMAINING ISSUES
+—Either list only genuinely freeze-blocking issues, or state:
+None.
+OVERALL VERDICT
+Choose exactly one:
+Validated and ready to freeze
+Validated; one or more minor corrections still required before freeze
+Further material correction required
+Then answer:
+FREEZE STATUS: yes / yes after minor correction / no
+If FREEZE STATUS: yes, explicitly state:
+The Java EE 8 → Jakarta EE 9 case can now be frozen. No further audit round is required.
+
+If the status is not yes, provide only the minimum required corrections before freeze.
+***
+## CORRECTION VERIFICATION
+
+All eight corrections hold up when checked against the underlying records, not just the described changes.
+
+**How I checked:**
+- Conformance re-run against the frozen ecore (SHA 373a9bd3…).
+- An element-by-element diff of the v2 and v3 models.
+- A full recomputation of every count from the CSVs.
+- A search for every remaining reference to MKI-076.
+- A check that each Core reference answer set matches the facet that defines it.
+
+| Correction | Status | Brief justification |
+|---|---|---|
+| 1. N1/N2: retire MKI-076 | **VERIFIED** | MKI-076 no longer appears in the MKI, concern, query or decision records, including MD-009. In the Evidence Record it appears only in the retired-ID list and in the note on sections outside the registered locations. MKI-081 now sits in CBQ-02, EBQ-02 and EBQ-07. MC-07 now has 12 MKIs and a source dispersion of 5. All QSB values are unchanged. Every MKI with a COND facet is now in CBQ-02. |
+| 2. A03: CLEANUP on MKI-104 | **VERIFIED** | The facet belongs there: Medium explicitly says complex applications "will eventually need to" migrate source and dependencies (ESL-050). SE-0 is correct, because no cleanup construct holds the obligation; it survives only in the text of _c0075 and _cond0015. No Bridge was introduced. CBQ-05 stays AQ-P, and its answer set now matches its facet. |
+| 3. A11: MKI-060 and MKI-106 recoded EFFECT:1 | **VERIFIED** | MKI-060 traces to the same SUPPORT_REMOVED rationales as MKI-059. MKI-106's consequence is in _cond0015's text. MKI-069 correctly stays SE-0, since no model text carries its comparison. The rule is now applied consistently, and the only EFFECT:0 left is MKI-069. |
+| 4. A15: retrace MKI-006 | **VERIFIED** | MKI-006 now traces to _c0070 and its condition _cond0013. That is a runtime-provided conversion facility, a valid concrete example of the vendor capability ESL-001 permits. TGT:1 and COND:1 are appropriately conservative. MC-01 now spans 4 model regions; CCR is unchanged. |
+| 5. A08: runtime target wording | **VERIFIED** | _f0058 is now "Runtime providing required Jakarta EE 9 capabilities". _c0072's name and relation, _cond0001 and _pmr0001 all agree with it, and the Tomcat subset path remains expressible. MKI-008's Interpretation no longer claims a separate certified-product Feature. |
+| 6. A10: automation degree | **VERIFIED** | _ad0046–_ad0049, the automation degrees of _c0061–_c0064, are now MIX. MD-028 covers MKI-114–117 and gives a reason. The remaining 9 MANUAL items are non-mechanical: module metadata, libraries, the optional EJB and Enterprise Web Services items, entity-bean and JAX-RPC modernization, and the runtime and IBM transformations. |
+| 7. N3: MKI-070 now genuinely RA-T | **VERIFIED** | _c0060's relation now contains the client/service independence statement, and MKI-070 traces to _c0060. The assertion now exists only as free text, which is exactly what RA-T means. |
+| 8. N4: step count and regeneration | **VERIFIED** | The model has 11 steps and the validation report says 11. _step0011 now reads only "Check runtime logs for remaining javax references". The model hash (aaacf779…) matches the one stated in the Evidence Record. |
+
+## INDEPENDENTLY RECOMPUTED PROFILE
+
+**Records**
+
+| Measure | Value |
+|---|---|
+| Source locations (ESLs) | 60 (register identical to v1) |
+| Scored MKIs | **114** |
+| Migration Concerns | 12 |
+| Benchmark Queries | 16 (8 Core + 8 Extended) |
+
+**RA:** 62 F (54.4%) / 51 P (44.7%) / 1 T (0.9%) / 0 U.
+
+**SE:** 298 SE-2 (83.2%) / 57 SE-1 (15.9%) / 3 SE-0 (0.8%), across 358 facet occurrences. The three SE-0 codings are one each for PRES, EFFECT and CLEANUP.
+
+**KC.** Source dispersion per concern:
+
+| Concern | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Source dispersion | 7 | 30 | 9 | 5 | 2 | 5 | 5 | 6 | 5 | 5 | 3 | 6 |
+
+- Median dispersion **5.0**, maximum 30.
+- Concerns spanning more than one model region: MC-01 = 4, MC-04 = 4, MC-07 = 2, MC-08 = 5, MC-09 = 3, MC-10 = 4, MC-11 = 2, MC-12 = 2.
+- **CCR 4/12 = 33.3%**. The consolidated concerns are MC-02, 03, 05 and 06.
+
+**Core AQ:** 1 Direct / 7 Partial / 0 Not answerable. **Core QSB:** 4, 23, 8, 8, 3, 13, 16, 5, median **8.0**.
+
+**Extended AQ:** 0 / 8 / 0. **Extended QSB:** 32, 10, 9, 8, 5, 4, 14, 7.
+
+**MJ:** 24 Modeling Decisions; **MDD = 24/114 = 0.211**.
+
+**Model inventory**
+
+| Element | Count |
+|---|---|
+| Features | 132 |
+| Top-level Mappings | 11 |
+| Transformations | 65 |
+| Bridges | 0 |
+| Preservations | 7 |
+| SemanticEffects | 12 |
+| FullAutomation | 4 |
+| OperatorHelp (MANUAL / MIX) | 53 (9 / 44) |
+| NoDirectMapping | 8 |
+| ApplicabilityConditions | 17 |
+| PreMigrationRequirements | 3 |
+| Strategies | 3 |
+| Steps | 11 |
+| Unique XMI IDs | 330 |
+
+Every value matches what you reported.
+
+## INTEGRITY / CONFORMANCE
+
+All checks pass.
+- **Metamodel conformance:** 0 errors. All 330 IDs are unique and nothing references a missing element.
+- **MKI → model traces:** every trace resolves. RA follows SE in every MKI: no RA-F MKI has a facet below SE-2, and no RA-P MKI has all facets at SE-2.
+- **Records referencing MKIs:** every concern, query and decision record points only at MKIs that exist. Each MKI belongs to exactly one concern.
+- **Model regions and dispersion:** every concern's reported region list and source dispersion match what its MKIs' traces and citations give.
+- **Answer sets:** every query's listed contributing sources equal the union of its MKIs' citations. Every Core answer set matches its facet. The only exception is MKI-053, deliberately left out of CBQ-03 because its requirement is non-mandatory.
+- **Evidence Record:** its tables match the CSVs (Source Register, MKI, concern, query and decision tables), with zero cell differences.
+- **Model hash and validation report:** the model hash matches the Evidence Record, and the validation report's profile and inventory match the recomputed values.
+
+## MATERIAL REMAINING ISSUES
+
+None.
+
+**OVERALL VERDICT:** Validated and ready to freeze
+
+**FREEZE STATUS:** yes
+
+The Java EE 8 → Jakarta EE 9 case can now be frozen. No further audit round is required.
+***
+We have now frozen the corrected Java EE 8 → Jakarta EE 9 evaluation case. You previously:
+-independently learned the SMDSL evaluation framework and its frozen definitions;
+-independently reviewed the complete frozen 60-ESL Java EE → Jakarta EE corpus before seeing our researcher-created artifacts;
+-formed your own blind understanding of the migration knowledge, concerns, expected mappings, conditions, tooling support, strategies, semantic effects, and likely SMDSL representation;
+-independently learned and used the frozen SMDSL metamodel;
+-audited our extracted MKIs, semantic facets, Migration Concerns, RASs, Modeling Decisions, concrete SMDSL model, and evaluation results;
+-challenged our interpretations across multiple audit rounds;
+-identified source-boundary, source-conflict, MKI-granularity, traceability, modeling, automation, RA/SE, KC/AQ, cleanup, procedure, and arithmetic issues;
+-rechecked the corrected artifacts after our adjudications;
+-and finally confirmed that the final artifact set is faithful to the frozen corpus, internally consistent, reproducible, source-grounded, and conformant to the frozen SMDSL metamodel, with no material remaining issues.
+Your final freeze verification concluded:
+OVERALL VERDICT: Validated and ready to freeze
+FREEZE STATUS: yes
+
+We are not performing another correctness audit or a broader corpus-completeness audit. The evaluation remains explicitly scoped to the frozen Source Register and registered evidence locations. Please now provide a concise final independent validation report for the frozen Java EE 8 → Jakarta EE 9 case. The goal is to synthesize your final judgement after the blind review and subsequent audit rounds, rather than to repeat the detailed audits.
+1. Framework understanding
+In one short paragraph, state whether the final evaluation procedure and its principal units are sufficiently clear and coherent for this case:
+-Migration Knowledge Item (MKI);
+semantic facet;
+-Migration Concern;
+-Reference Answer Set (RAS);
+-Modeling Decision;
+-Representational Adequacy (RA);
+-Structural Explicitness (SE);
+-Knowledge Consolidation (KC);
+-Analytical Queryability (AQ);
+-Modeling Judgement (MJ).
+Comment only on whether the framework was sufficiently operational to perform this Java EE → Jakarta EE evaluation consistently.
+
+2. Within-corpus migration understanding
+State whether the final frozen artifacts substantially reflect the migration knowledge contained in the frozen 60-ESL Java EE 8 → Jakarta EE 9 corpus. Briefly comment on whether any material:
+-within-corpus migration knowledge remains omitted;
+-factual inaccuracies remain;
+-unsupported interpretations remain;
+-source-version mistakes remain;
+-source-scope mistakes remain;
+-unresolved source ambiguities or conflicts materially undermine the final representation.
+Do not broaden the corpus beyond the frozen Source Register and registered locations. In particular, consider whether the final case appropriately preserves the important distinctions that emerged during your blind review, including:
+-selective Jakarta-owned `javax → jakarta` migration versus overly broad wildcard wording;
+-Java SE/non-Jakarta `javax` namespaces that should remain unchanged;
+-Java EE 8 → Jakarta EE 9 versus Jakarta EE 10-specific evidence;
+-target-native descriptor migration versus backward schema compatibility;
+-required, optional, removed, and vendor-extension technology status;
+-certified Jakarta EE products versus runtime-specific/subset-capability paths such as Tomcat;
+-source migration versus binary transformation;
+-temporary binary migration versus long-term source/dependency modernization;
+-platform-level versus vendor/runtime/tool-specific guidance.
+
+3. MKIs and Migration Concerns
+State whether:
+-the final 114 MKIs are substantially complete for the frozen corpus;
+-their granularity is reasonable and sufficiently atomic for this evaluation;
+-their semantic facets are applied coherently;
+-the 12 Migration Concerns follow their intended source/domain-driven definition rather than being created merely around SMDSL constructs.
+Do not reopen minor defensible alternatives unless they materially affect the final conclusion. Also state briefly whether the final extraction avoids the two opposite risks:
+-artificially splitting evidence to improve evaluation results;
+-over-consolidating distinct source statements with materially different scope, applicability, version, or semantic consequences.
+
+4. Evidence → SMDSL model connection
+This is the central question:
+Did the final frozen artifacts correctly connect the source-grounded Java EE 8 → Jakarta EE 9 migration knowledge to the concrete SMDSL representation?
+Comment briefly on:
+-faithfulness of the concrete SMDSL model;
+-appropriateness of the main SMDSL constructs used;
+-correctness of the distinction among Transformation, Preservation, NoDirectMapping, SemanticEffect, ApplicabilityCondition, PreMigrationRequirement, Strategy/Step, and automation degree;
+-whether the decision to use no Bridges is reasonable for this corpus;
+-whether source evidence and researcher/modeler interpretation remain properly separated;
+-whether Modeling Decisions make non-trivial representational choices sufficiently explicit;
+-traceability from MKIs to model elements;
+-whether conflicting sources remain visible rather than being silently normalized;
+-whether genuine weaknesses of SMDSL remain visible instead of being hidden through favorable modeling choices.
+Please also state whether the final model reflects your blind pre-artifact understanding of the migration.
+
+5. Evaluation results
+State whether the final RA, SE, KC, AQ and MJ results are reproducible and defensible under the frozen evaluation protocol. Use the following frozen profile:
+Evidence and model size
+ESLs = 60
+N_MKI = 114
+Migration Concerns = 12
+Benchmark Queries = 16
+Modeling Decisions = 24
+Representational Adequacy
+RA = 62 F / 51 P / 1 T / 0 U
+54.4% Fully represented
+44.7% Partially represented
+0.9% Textually represented
+0% Unrepresented
+Structural Explicitness
+SE = 298 SE-2 / 57 SE-1 / 3 SE-0
+358 facet occurrences
+SE-0 by facet:
+PRES = 1
+EFFECT = 1
+CLEANUP = 1
+Knowledge Consolidation
+CCR = 4/12 = 33.3%
+median Source Dispersion = 5.0
+maximum Source Dispersion = 30
+Core Analytical Queryability
+Core AQ = 1 Direct / 7 Partial / 0 Not-answerable
+Core QSB:
+4
+23
+8
+8
+3
+13
+16
+5
+median Core QSB = 8.0
+Extended Analytical Queryability
+Extended AQ = 0 Direct / 8 Partial / 0 Not-answerable
+Extended QSB:
+32
+10
+9
+8
+5
+4
+14
+7
+Modeling Judgement
+24 Modeling Decisions
+MDD = 24/114 = 0.211
+Final model inventory
+132 Features
+11 top-level Mappings
+65 Transformations
+0 Bridges
+7 Preservations
+12 SemanticEffects
+4 FullAutomation
+53 OperatorHelp
+9 MANUAL
+44 MIX
+8 NoDirectMapping
+17 ApplicabilityConditions
+3 PreMigrationRequirements
+3 Strategies
+11 Steps
+Briefly state whether these values accurately characterize the final case and whether the relatively low KC and largely Partial AQ results should be interpreted as genuine empirical findings rather than evaluation failures.
+
+6. Genuine SMDSL limitations observed
+Briefly identify the most important limitations that remain visible after all corrections. Distinguish clearly among:
+A. Limitations of SMDSL itself
+Consider where relevant:
+-OPTIONAL / REQUIRED / REMOVED / vendor-extension support lifecycle is not represented by a first-class support-status concept;
+-alternative migration paths and decision structures are not first-class;
+-source-specific versus synthesized strategy alternatives cannot be captured particularly richly;
+-dependency or independence relations such as independent client/service migration are not first-class;
+-tool identity, tool version, and tool coverage are not first-class;
+-detailed automation coverage such as recursive archive handling, supported artifact types, or CLI rule sets remains partly textual;
+-runtime certification versus “runtime provides the capabilities required by this application” is not a first-class distinction;
+-detailed applicability predicates remain textual even when an ApplicabilityCondition exists;
+-detailed prerequisite meaning can remain textual even when a PreMigrationRequirement exists;
+-cleanup/exit obligations outside Bridge semantics are not first-class;
+-semantic-effect categories capture broad effect types but detailed consequences can remain textual;
+-model-level representation of source authority, version scope, and conflicting documentation is limited;
+-support for expressing explicit alternative migration strategies or choice among upgrade/replace/transform paths is limited.
+Mention only limitations actually supported by this case.
+B. Modeler errors or modeling omissions
+State whether any material modeler errors remain after correction. Do not classify known language limitations as modeler errors.
+C. Evaluation-protocol limitations
+Briefly identify limitations that remain in the evaluation method, such as where applicable:
+-reliance on one primary researcher/modeler plus LLM auditing rather than independent human inter-rater coding;
+-the LLM auditor is not an independent human participant;
+-QSB is a provenance/breadth proxy rather than directly measured cognitive or query effort;
+-QSB depends on how evidence locations are defined and registered;
+-Extended BQs are exploratory because original pre-model freeze timing cannot necessarily be independently established;
+-Modeling Decisions are researcher-recorded and therefore depend on the completeness of the researcher's decision logging;
+-semantic-sufficiency judgements such as SE-1 versus SE-2 still require interpretation;
+-corpus-bound conclusions depend on the completeness and granularity of the frozen Source Register;
+-evidence outside a registered source location is deliberately excluded even when it occurs elsewhere in the same document.
+Focus only on limitations that remain after the final corrections.
+
+7. Independent modeler judgement
+Answer this explicitly:
+If you were an experienced modeler who understood both the Java EE 8 → Jakarta EE 9 migration and SMDSL, and you were independently given the same frozen 60-ESL corpus, would the final frozen model be a reasonable concrete SMDSL model that you could have produced yourself?
+
+Choose exactly one:
+Yes, substantially the same model
+Yes, with some defensible alternative modeling choices
+Partly; I would model significant parts differently
+No; the model is materially inconsistent with my understanding
+Explain in no more than one short paragraph. Your answer should consider semantic equivalence rather than exact XMI identity. Different element decomposition, names, ordering, or other defensible modeling choices do not by themselves imply lack of reproducibility.
+Then answer explicitly:
+Is the final model broadly consistent with the independent understanding of Java EE 8 → Jakarta EE 9 that you formed during the blind source-understanding stage, before seeing our artifacts?
+
+Answer:
+YES or NO
+followed by at most two sentences.
+
+8. Reproducibility judgement
+Please separately answer:
+Given the frozen corpus, frozen evaluation protocol, frozen SMDSL metamodel, Source Register, MKI/facet definitions, and Modeling Decision rules, is the path from evidence → MKIs → concerns → model → RA/SE/KC/AQ/MJ sufficiently explicit that another competent modeler could reproduce a substantially comparable evaluation?
+
+Choose exactly one:
+Yes, highly reproducible at the level expected for this qualitative/model-based evaluation
+Yes, reasonably reproducible, although some modeling judgement would lead to defensible variation
+Only partly reproducible because major choices remain underspecified
+No, substantial reconstruction would depend on undocumented researcher judgement
+Explain briefly.
+Do not interpret reproducibility as requiring another modeler to produce exactly the same number of model elements or exactly identical XMI.
+The question is whether the evidence chain, methodology, decisions, and final representation are sufficiently explicit to support a substantially comparable independent reconstruction.
+
+9. Final independent verdict
+Choose exactly one:
+Strongly validated
+Validated with minor qualifications
+Validated with moderate qualifications
+Material concerns remain
+Then provide no more than two short paragraphs explaining the verdict. Your verdict should explicitly distinguish among:
+correctness and faithfulness of the frozen Java EE → Jakarta EE case;
+genuine weaknesses exposed in SMDSL;
+limitations of the evaluation protocol itself.
+***
+# Final independent validation report: Java EE 8 → Jakarta EE 9 (frozen case)
+
+The artifacts you attached are byte-identical to the set I verified in the freeze round. The model hash is aaacf779…, and the other seven files match exactly. This report therefore covers exactly the frozen case.
+
+## 1. Framework understanding
+
+The framework was operational enough to run this evaluation consistently.
+- **MKIs and facets** gave a stable unit of extraction and coding.
+- **Migration Concerns** gave a source-driven unit for KC.
+- **Reference answer sets** fixed the expected answers before the model was scored.
+- **The RA/SE split** worked as intended: "can SMDSL hold this?" was answered separately from "how structured is it?", and the rule that RA follows SE could be checked mechanically.
+- **KC, AQ/QSB and MJ** could all be recomputed exactly from the records.
+
+Two places needed clarification during the audits, and both were settled consistently:
+- PRE coding (now SE-1 across all three cases).
+- How the registered ESL boundary applies to other sections of a registered document.
+
+## 2. Within-corpus migration understanding
+
+The frozen artifacts substantially reflect the migration knowledge in the 60-ESL corpus.
+- No material omission, factual error, unsupported interpretation, or version or scope mistake remains.
+- The one boundary breach found (MKI-076, which relied on JAX-RS §11.2.8) was retired.
+- The unsupported JMX approximation was removed.
+
+All the distinctions from my blind review are preserved:
+- Selective migration of Jakarta-owned `javax` packages is the portable rule, and the blanket wording of Servlet A.1, IBM and Medium is recorded as conflicting evidence.
+- Java SE `javax` namespaces stay unchanged.
+- Jakarta EE 10 material (OpenRewrite, IBM's Tomcat 10.1/Java 21 settings, the Recipes book) is kept to its stated scope.
+- The descriptor-schema conflict is kept as separate scoped claims, none suppressed:
+  - target-native update guidance;
+  - required EE 8 support;
+  - optional pre-EE 8 support;
+  - Tomcat's broader claim;
+  - IBM's stricter one.
+- Required, optional, removed and vendor-extension status are distinct.
+- A certified product and a runtime-specific subset path such as Tomcat are distinct.
+- Binary transformation is temporary, and source/dependency modernization is long-term.
+- Platform rules and vendor, runtime or tool guidance are distinct.
+
+The remaining source conflicts are made visible, not resolved, so they don't undermine the representation.
+
+## 3. MKIs and Migration Concerns
+
+**The 114 MKIs are substantially complete for the registered locations.** After the A04 corrections their granularity is reasonably atomic, and facets are applied coherently: every Core reference answer set matches its defining facet. The only exception is MKI-053, left out of CBQ-03 on purpose.
+
+**The 12 concerns are domain-driven, not construct-driven.** They cover namespace migration, metadata, dependencies, removed technologies, the EJB legacy APIs, the web-services stack, component semantics, tooling, runtime/vendor facilities, validation, and strategy choice. Eight of the 12 span more than one model region, which shows the concerns were not shaped to fit the model.
+
+**The extraction avoids both risks.**
+- *Artificial splitting:* the duplicates MKI-079/080 and MKI-076 were retired.
+- *Over-consolidation:* fused statements (MKI-077/081/082, MKI-047, MKI-104) were separated by scope, applicability or consequence.
+
+## 4. Evidence → SMDSL model connection
+
+**Yes: the frozen artifacts correctly connect the source-grounded knowledge to the concrete SMDSL model.** The main constructs are used as their semantics intend:
+- **Transformation** for renames, modernization paths and tool-driven conversions.
+- **Preservation** for behavior equivalence, retained Java SE namespaces and descriptor compatibility.
+- **NoDirectMapping** with no target for removed technologies and removed EJB methods.
+- **SemanticEffect** for compatibility breaks, removed support, mixed-dependency risk and signature stripping.
+- **ApplicabilityCondition** for optional, vendor and runtime scope.
+- **PreMigrationRequirement** for prerequisites based on runtime capability and dependency review.
+- **Strategy/Step**, with source-faithful IBM and Medium procedures kept apart from one labeled synthesized consolidation.
+- **Automation degree** under one uniform rule (MD-028).
+
+**Using no Bridges is correct for this corpus.** Nothing in it describes old/new coexistence. The temporary binary path is a Transformation with a text-only CLEANUP obligation.
+
+**Separation, decisions, traceability and visibility all hold.**
+- Source evidence and modeler interpretation are kept apart in the MKI Interpretation fields and the 24 decision records.
+- Every trace resolves to an element that actually represents the knowledge.
+- Conflicting sources stay visible.
+- SMDSL weaknesses are not hidden: the SE-1 and SE-0 codings and the RA-T case are stated plainly.
+
+**The model matches my blind pre-artifact understanding.**
+
+## 5. Evaluation results
+
+I recomputed every value in the frozen profile from the underlying records. All of them are reproducible and defensible under the frozen protocol, and they characterize the case accurately.
+
+**The low KC result (CCR 4/12) is a genuine empirical finding, not an evaluation failure.** Runtime, tooling, strategy and component concerns legitimately cut across mappings organized by technology.
+
+**The mostly-Partial AQ result (1 D / 7 P) is also genuine.** Most queries depend on support status, predicates, tool coverage or step content that remains textual. Partial is the accurate class.
+
+## 6. Genuine SMDSL limitations observed
+
+**A. Limitations of SMDSL itself**
+
+These are the limitations this case actually supports:
+- **Support lifecycle:** there is no first-class support status (required, optional, removed, vendor extension). This drives the EFFECT:1 codings and the Partial AQ answers.
+- **Alternatives and choice:** alternative paths and the choice among them are not first-class. This covers binary vs source migration and upgrade vs replace vs transform.
+- **Dependency relations:** independence between migration sides is not first-class. MKI-070 is the RA-T case.
+- **Tools:** tool identity, version and coverage are not first-class (artifact types, recursion, CLI rule sets).
+- **Certification:** "certified product" vs "runtime that provides the required capabilities" is not a structural distinction.
+- **Text inside typed elements:** applicability predicates and prerequisite details stay textual even inside ApplicabilityCondition and PreMigrationRequirement.
+- **Cleanup outside Bridges:** cleanup or exit obligations that do not involve a Bridge cannot be expressed.
+- **EffectKind granularity:** EffectKind captures only broad categories.
+- **Provenance:** source authority, version scope and conflicting documentation can be represented only through scoping conditions and text.
+
+**B. Modeler errors**
+
+No material modeler errors remain after the corrections.
+
+**C. Evaluation-protocol limitations**
+
+- **Coder independence:** there is one primary researcher/modeler, and the auditor is an LLM, not an independent human coder. No inter-rater agreement was measured.
+- **What QSB measures:** QSB is a provenance/breadth proxy, and its values depend on how the ESLs are registered and how granular they are.
+- **Extended queries:** they are exploratory, since their pre-model timing cannot be independently established.
+- **Decision logging:** the MD count depends on how completely the researcher logged decisions.
+- **Coding judgement:** SE-1 vs SE-2 and SE-0 vs SE-1 calls still require judgement. They are now consistent across cases but not mechanically determined.
+- **Corpus boundary:** conclusions are bounded by the Source Register. Evidence elsewhere in the same document is deliberately excluded, which affects Servlet 5.0 §14, Tags 2.0 §1.2 (unchanged taglib URIs) and JAX-RS §11.2.8.
+
+## 7. Independent modeler judgement
+
+**Yes, with some defensible alternative modeling choices.** I would have produced a semantically equivalent model. I might have differed in a few places:
+- the granularity of the tooling MKIs;
+- whether to keep a synthesized source-migration Strategy at all;
+- possibly using a SemanticEffect rather than condition text for optional-technology portability risk.
+
+None of these changes the represented semantics or the evaluation conclusions.
+
+**Is the final model broadly consistent with my blind pre-artifact understanding?**
+
+YES. Every major distinction I formed blind (selective namespace scope, the descriptor-schema conflict, optional vs removed status, binary vs source migration, and Tomcat's runtime-specific path) is represented and correctly scoped. The audit rounds mainly corrected coding and traceability, not my understanding of the migration.
+
+## 8. Reproducibility judgement
+
+**Yes, reasonably reproducible, although some modeling judgement would lead to defensible variation.** The full evidence chain is explicit and checkable:
+- every MKI cites registered ESLs;
+- every facet is coded;
+- every model trace resolves;
+- 24 decisions document the non-trivial choices;
+- all metrics recompute exactly.
+
+Variation would come from MKI granularity, the SE-1/SE-0 calls, and strategy representation. It would not come from undocumented decisions.
+
+## 9. Final independent verdict
+
+**Validated with minor qualifications.**
+
+The frozen Java EE 8 → Jakarta EE 9 case is correct and faithful to its registered corpus. It conforms to the frozen metamodel, is internally consistent, and every reported metric reproduces. Source conflicts are kept visible rather than normalized, and the issues found across three audit rounds are closed.
+
+The qualifications are not about the case's correctness:
+- The results expose real SMDSL weaknesses: support lifecycle, alternative paths, tool and coverage identity, dependency relations, and cleanup outside Bridges. These should be reported as findings, and they explain the low CCR and mostly-Partial AQ.
+- The protocol has its own limits: a single modeler with an LLM auditor, QSB as a proxy, exploratory Extended queries, judgement-dependent SE boundaries, and a strict ESL boundary that knowingly excludes some migration-relevant text in registered documents.
+***

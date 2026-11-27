@@ -1,0 +1,1150 @@
+We are evaluating Hibernate ORM 6.6 → Hibernate ORM 7.0 as a new SMDSL holdout migration case. I am attaching the Source Register / ESL file containing 82 frozen Evidence Source Locations (ESLs). At this stage, you must work blindly: do not see or infer anything from our MKIs, concerns, benchmark queries, modeling decisions, SMDSL model, or evaluation results. Please review every registered ESL and the underlying document/section it identifies. Treat the official Hibernate ORM 7.0 Migration Guide as the reference corpus, with the other official/source/target/practitioner documents used for context, corroboration, qualification, and conflict checking.
+Build your own independent understanding of the migration, including:
+
+* prerequisites and version/platform requirements;
+* API, annotation, configuration, and SPI changes;
+* direct replacements, alternatives, removals, and cases with no direct replacement;
+* behavioral/default-semantic changes;
+* compatibility or legacy-behavior settings;
+* applicability conditions and version/database-specific cases;
+* schema/data migration requirements;
+* migration procedures and ordering;
+* tooling/build/integration changes;
+* preservation/compatibility claims;
+* risks, validation obligations, and source conflicts.
+
+Be strict about the 6.6 → 7.0 boundary. Do not let later Hibernate versions or practitioner interpretations redefine the target. For each ESL, verify that you can inspect enough of the registered section to understand its migration content. If something is inaccessible, only partially readable, ambiguous, outdated, or outside the case boundary, report it explicitly.
+At this stage:
+
+* Do not review our model or researcher artifacts.
+* Do not propose an SMDSL model.
+* Do not evaluate representational adequacy.
+* Do not try to match what you think we modeled.
+* Form and retain your own independent migration understanding first.
+
+Please report only:
+REVIEW COMPLETENESS
+How many of the 82 ESLs were reviewed sufficiently.
+ACCESS / COVERAGE ISSUES
+Any inaccessible, partial, or insufficiently reviewed ESLs.
+VERSION / BOUNDARY CAUTIONS
+Any source material that must be scoped carefully.
+BLIND-STAGE STATUS
+State whether you now have a sufficiently complete independent understanding of Hibernate ORM 6.6 → 7.0 for a later audit of researcher artifacts.
+Finish exactly with:
+READY FOR RESEARCHER ARTIFACTS
+only if the blind review is complete enough for a fair independent audit.
+***
+## REVIEW COMPLETENESS
+
+**I reviewed all 82 of 82 ESLs well enough for a fair independent audit.**
+
+| ESLs | Document | Basis of review |
+|---|---|---|
+| 001–058 | Hibernate ORM 7.0 Migration Guide | Read the live guide in full, then checked wording against the guide's source text on the 7.0 branch and at the 7.0.0 tag |
+| 059–065 | 6.6 baseline: user guide, deprecated list, StatelessSession javadoc, documentation page, MappingSettings | Registered sections read; the deprecated list was read in full, in parts |
+| 066–070 | 7.0 release page, What's New, 7.0 user guide compatibility | Registered sections read |
+| 071–072 | JPA 3.2 summary on in.relation.to (Gavin King) | Whole post read |
+| 073–082 | Julian Paul practitioner blog | Whole article read; the key sentences were retrieved word for word |
+
+Two ESLs are only partly supported by their own document:
+- **ESL-063** (6.6 documentation page) is an index of links. It doesn't contain the content itself, so I confirmed that content through the linked 6.6 pages.
+- **ESL-072**: see access issue 3 below.
+
+## ACCESS / COVERAGE ISSUES
+
+1. **No ESL was inaccessible.**
+2. **How the pages were retrieved.**
+   - docs.hibernate.org, in.relation.to and julianpaul.dev could only be read through the web-reading tool, which returns summaries, not raw pages. Direct downloads were blocked.
+   - To check exact wording, I compared the official guides with their source files in the hibernate-orm GitHub repository: the 7.0 branch and the 7.0.0 tag. I also checked `Session.java` at 7.0.0 and the project's build file at 6.6, 7.0.0 and 7.0.1.
+   - I used these only to confirm registered text and version boundaries, not as new evidence.
+   - For the blog I got the key sentences word for word. Other parts of the blog are confirmed only as paraphrase (medium confidence on their exact wording).
+3. **ESL-072 goes beyond its source.** The register describes the post as covering JPA 3.2 clarifications that motivate moving from Hibernate-native APIs to the standard ones.
+   - The post's clarifications section is thin. It says only that spec clarification is ongoing work and gives no specifics.
+   - It describes the standard adopting features Hibernate already had, but does not say Hibernate's native APIs are being removed or replaced.
+   - So the "motivating native-to-standard alignment" link is an interpretation, not a source statement.
+4. **ESL-071/072 are spec-level, not migration guidance.** The post gives no migration steps and no Java requirement.
+5. **Maven Central was blocked.** I confirmed which modules exist through the build files instead: in 7.0.0, `hibernate-scan-jandex` and the new Maven plugin; in 6.6, the old enhance plugin and the proxool, vibur and ucp modules.
+6. **Official content I noticed that the register doesn't cover** (I did not add it to my evidence base):
+   - What's New 7.0 announces the `hbm.xml` deprecation and the transformation setting `hibernate.transform_hbm_xml.enabled`.
+   - The 7.0 release announcement on in.relation.to, which I saw only as a search result.
+
+## VERSION / BOUNDARY CAUTIONS
+
+**Issues with the official documents**
+
+1. **The pages show the latest patch release, not the target release.** Official pages render 7.0.10.Final and 6.6.59.Final, so their artifact lists and wording are those of the latest patch in each series, not of 7.0.0.
+2. **Two migration-guide sections were added after 7.0.0.Final.**
+   - The *Entity Discovery* section first appears at the 7.0.1 tag. The behaviour it describes (the `hibernate-scan-jandex` module) is already in 7.0.0.
+   - The *Maven plugin* section is in no tag up to 7.0.10; it exists only on the 7.0 branch and the live site. The plugin itself is in 7.0.0.
+   - The guide says a plugin default regression was fixed in 7.1. That fix is beyond the target and must not define the 7.0 end state.
+3. **The Java baseline is inconsistent across documents.**
+   - The 7.0 user guide's preface still says Java 11 and JDBC 4.2 (out of date; also so in the 7.0 branch source). Its compatibility table says Java 17 or 21, and the release page lists 17/21/23.
+   - On the 6.6 side, the user guide lists 11/17/21 and the release page lists 11/17/21/22/23.
+   - The minimum is Java 17. The lists of tested Java versions are not requirements.
+4. **6.6's JPA 3.1 comes from the compatibility table only (ESL-059).** The preface states just Java 11 and JDBC 4.2.
+5. **`Session#load` removal is overstated.** The guide says the `load` methods were removed, but `load(Object, Object)` still exists in 7.0.0. Also, 6.6 told users to move from `load(Class, Object, LockMode)` to `get(...)`, and `get` is itself deprecated for removal in 7.0. Following the 6.6 advice therefore lands on an API that 7.0 deprecates.
+6. **The NaturalId wording in the guide is wrong.** 6.6 deprecated `using(Object...)` in favour of `using(Map)`. In 7.0.0 `using(Map)` is still present, so it is the varargs form that is gone, not the Map form.
+7. **`@Target` has conflicting replacements.** The 6.6 deprecation note said to use `targetEntity()`. The 7.0 guide says `@TargetEmbeddable`. These differ in scope (association vs embeddable).
+8. **The old detached-refresh behaviour depended on how Hibernate was started (ESL-064).**
+   - With native bootstrap, refreshing a detached entity was allowed.
+   - With the JPA `EntityManagerFactory` bootstrap, it was already disallowed by default, unless `hibernate.allow_refresh_detached_entity` was set.
+   - So the 7.0 change affects these two groups of users differently.
+9. **Deprecated is not the same as removed.**
+   - `LockOptions` is deprecated for removal ("moving to SPI") but still present.
+   - `Session.get` is deprecated for removal but still present.
+   - All the legacy/compatibility settings exist in 7.0.0.
+10. **The ID-generator rule is ambiguous.** The guide says `GenerationType.SEQUENCE` may no longer be combined with anything other than `@SequenceGenerator`. It is unclear whether a bare `SEQUENCE` with no generator annotation is affected. The blog reads it as yes. This needs expert adjudication.
+11. **The JPA post (ESL-071/072) is early.** It is dated April 1, 2024, before both the final JPA 3.2 spec and Hibernate 7.0.0.Final. Its removal planned for 4.0 for `EntityGraph` methods refers to JPA 4.0, not a Hibernate version.
+
+**Issues with the practitioner blog (ESL-073–082)**
+
+12. **The blog is late, not authoritative, and partly diverges from the guide.** It targets migration from Hibernate 6.6.x.Final to 7.0.x.Final but was published May 8, 2026, well after 7.0.0. It states it was created with AI help, and several code comments are in German. Where it goes beyond or against the guide:
+    - **Compatibility settings called temporary.** The blog calls them emergency brakes, not a permanent solution. The guide presents them as backward-compatibility settings and says nothing about them being temporary.
+    - **`merge` advice.** The blog says "If in doubt, `merge` - it handles both cases correctly." The guide maps `saveOrUpdate` to `persist` *or* `merge` and makes no equivalence claim. `merge` returns a managed copy, so this advice has semantic risk.
+    - **Entity discovery.** The blog says that without `hibernate-scan-jandex`, entities will not be found. The guide limits this to standalone applications that rely on classpath scanning, and notes custom `Scanner` implementations as an alternative.
+    - **Database scoping.** The blog scopes the XML format change to PostgreSQL and Oracle; the guide gives no database scope. For the array change it mentions only MySQL/MariaDB, and omits DB2, HANA, SQL Server and Sybase (XML_ARRAY, including Sybase's `sp_configure 'enable xml', 1`).
+    - **`@Proxy` replacement.** The blog says to use `FetchType.EAGER` or `@ConcreteProxy`. The guide gives a wider set of mitigations: use `find` instead of `getReference`; eager fetching via `FetchType.EAGER`/`@Fetch`, an `EntityGraph`, or a `@FetchProfile`; or bytecode laziness, possibly combined with `@ConcreteProxy`.
+    - **Testing advice** (H2 vs Testcontainers, run tests red then green) has no official counterpart.
+    - **Agrees with the guide:** the detached-refresh `IllegalArgumentException`, the Maven plugin coordinates, the connection-pool removals, and the `StatelessSession` changes.
+13. **Searches surfaced later documents, which I did not use as evidence:** 7.1–8.0 migration guides, OpenRewrite recipes and a Quarkus post.
+
+## BLIND-STAGE STATUS
+
+- **No researcher artifacts seen.** I have not opened or inferred anything from your MKIs, concerns, benchmark queries, modeling decisions, SMDSL model or results.
+- **Independent baseline recorded.** I formed and wrote down my own understanding of the migration, covering every dimension you listed.
+- **Kept fixed for the audit.** That baseline stays fixed and will be the reference when I audit your artifacts.
+- **Points needing adjudication later:** boundary cautions 2, 3, 5, 6, 7, 8 and 10, and the practitioner-only or divergent claims in caution 12.
+
+READY FOR RESEARCHER ARTIFACTS
+***
+You have completed the blind review of all 82 ESLs and fixed your independent baseline for this case. Case boundary clarification: this evaluation concerns the Hibernate ORM 6.6.x → Hibernate ORM 7.0.x / 7.0 migration line, not specifically 6.6.0 → 7.0.0.Final. The official Hibernate ORM 7.0 Migration Guide is the reference corpus. Patch-level 7.0.x material may clarify the 7.0 line, but 7.1+ information must not redefine the target migration semantics. I am now attaching our v1 researcher artifacts. Please perform a strict independent audit against your blind baseline.
+Check:
+
+1. MKI correctness/completeness
+   * source fidelity and provenance;
+   * atomicity, duplication, omissions, unsupported synthesis;
+   * correct 6.6.x → 7.0.x scoping.
+2. SMDSL modeling
+   * semantic appropriateness of each construct;
+   * forced/unsupported mappings;
+   * missing conditions, effects, preservations, NDMs, prerequisites, or automation distinctions;
+   * trace correctness.
+3. Evaluation coding
+   * RA/SE;
+   * concerns, Source Dispersion, Model Regions, CCR;
+   * RAS, AQ/QSB;
+   * MDs and MDD.
+4. Integrity
+   * metamodel conformance;
+   * IDs/references;
+   * orphan/unused elements;
+   * cross-file consistency and hashes.
+
+Pay particular attention to the blind-stage ambiguities you identified, including `Session#load`, NaturalId APIs, `@Target`, detached refresh, identifier-generation rules, version-boundary issues, and practitioner-source claims.
+Do not assume our interpretation is correct. Distinguish:
+
+* genuine researcher/model errors;
+* defensible alternative modeling choices;
+* source ambiguity;
+* SMDSL limitations;
+* protocol limitations.
+
+For each substantive issue report:
+ID | Category | Severity | Confidence | Evidence | Problem | Recommended correction | Metric/model impact
+Finish with:
+ISSUE SUMMARY
+RECOMPUTED PROFILE
+OVERALL VERDICT
+Choose exactly one:
+
+* Validated with no material reservations
+* Validated with minor/localized corrections
+* Validated with moderate qualifications
+* Material rework required
+
+NEXT STEP
+Choose exactly one:
+
+* Ready to freeze
+* Short correction round, then freeze verification
+* Further material rework and re-audit
+***
+## Audit of Hibernate ORM 6.6.x → 7.0.x v1 artifacts (round 1)
+
+**What I checked.**
+- I received six files: the Source Register, MKI, Concern, Benchmark Query, Modeling Decision and Evidence Records.
+  - The Source Register is byte-identical to the one I reviewed blind.
+  - The metamodel hash matches the frozen `SMDSL(7).ecore` (`373a9bd3…`).
+- **The SMDSL model file was not attached.** The Evidence Record only declares its SHA-256 (`fff09aa9…`). Every check that needs the model is therefore limited (see A1-18).
+- I compared the records against my fixed blind baseline and against the 7.0 Migration Guide text, including the version on the 7.0 branch.
+- For three source-wording questions I checked the Hibernate source code at the 7.0.0 tag and on the 7.0 branch (`Session`, `NaturalIdLoadAccess`, `Target`, `CascadeType`, `LockOptions`, `Timeouts`). These checks only confirm the version boundary; I did not add them to the corpus as new evidence.
+
+**Things that hold up on audit:**
+- Every reported figure reproduces exactly.
+- The tables in the Evidence Record are identical to the CSVs.
+- All MKI, ESL, concern, query and decision references resolve, and RA follows from SE for all 136 MKIs.
+- Every ESL listed as contributing to a query answer set traces to that answer's MKIs. SD, MR and CCR recompute correctly.
+- Under your 7.0.x clarification, using the Entity Discovery and Maven-plugin sections is in scope. The 7.1 fix is correctly treated only as a qualification (MD-026).
+- Other sound choices:
+  - NoDirectMapping for `@Proxy#proxyClass`.
+  - No FullAutomation anywhere.
+  - Preservation rather than Bridge for compatibility settings.
+  - The Oracle Strategy.
+  - Treating the practitioner workflow as non-normative (MD-032).
+  - The StatelessSession, JNDI, DDL and array items are all accurate.
+
+---
+
+### Issues
+
+Severity is Major, Moderate, Minor or Uncertain. Confidence is High, Medium or Low.
+
+**A1-01 | Cross-case methodological inconsistency / reference answer set (RAS) | Major | Medium**
+- **Evidence:**
+  - Guide `[[removal-annotations]]` (ESL-015, 017): `@Persister`, `@Loader`, `@GeneratorType`/`GenerationTime`, `@SelectBeforeUpdate`, `@LazyToOne` and `@LazyCollection` are removed with no replacement.
+  - ESL-001: TeradataDialect dropped.
+  - ESL-039, 054: the legacy detached-refresh setting and `hibernate.mapping.precedence` are removed.
+  - In the frozen Jakarta, ASP.NET, Vue and AngularJS cases, the CBQ-01 answer set contains removed capabilities with no target. For example, the Jakarta rationale reads: "removed/no-direct capability … modeled by NoDirectMapping".
+- **Problem:**
+  - CBQ-01 is limited to the one item with an explicit "no direct replacement" sentence (MKI-026). The query asks whether a target equivalent is absent, not whether the guide uses that phrase.
+  - This makes CBQ-01 not comparable across cases.
+  - MD-007 does not even list NoDirectMapping as an alternative.
+- **Correction:**
+  - Adjudicate the CBQ-01 inclusion rule once, for all cases. Under the established convention, the answer set would be 026, 024, 028, 030, 037, 038, 039, 081, 113 and 115. Of these, 028 and 081 are the debatable members.
+  - Then choose one of two paths:
+    - Model these items as NoDirectMapping, revisiting MD-007, MD-018 and MD-027. AQ-D can then stand.
+    - Keep them as SUPPORT_REMOVED, in which case CBQ-01 becomes AQ-P, because SUPPORT_REMOVED also marks 108 (connection pools, which do have alternatives).
+- **Impact:** CBQ-01 answer set 1→10, QSB 1→9. Core AQ-D 1→0 unless remodeled. Median Core QSB 9.5→10.5.
+
+**A1-02 | `Session#load`: source conflict and overgeneralization | Moderate | High (conflict inside the corpus)**
+- **Evidence:**
+  - ESL-008: the guide says "Session#load methods have been removed … same semantic".
+  - ESL-060: the 6.6 deprecated list maps `load(Class,Object,LockMode)` → `get(Class,Object,LockMode)`.
+  - ESL-009: `get` is deprecated in favour of `find`.
+  - ESL-055: a `LockMode` can now be passed directly to `find`.
+  - Source-code check: `Session.java` at 7.0.0 and on the 7.0 branch (line 613) still contains `void load(Object, Object)`.
+- **Problem:**
+  - MKI-011 is one direct correspondence plus a "same semantic" Preservation for every `load` form.
+  - For the lock-mode overloads, the official path ends at `find(…, LockMode[, Timeout])`, which loads eagerly and takes a lock. `getReference` returns a proxy and takes no lock.
+  - CBQ-06 counts 011 as a preserved property.
+- **Correction:**
+  - Scope 011 to `load(Class|String, id)` → `getReference`.
+  - Add an MKI for the lock-mode overloads → `find`, with the conflict recorded, plus a modeling decision.
+  - Note in the Evidence Record that `load(Object, Object)` survives (confirmed by the code check).
+- **Impact:** +1 MKI (likely RA-P). EBQ-01 answer set +1.
+
+**A1-03 | NaturalId: a guide error propagated into the record | Moderate | High**
+- **Evidence:**
+  - ESL-023 says "`NaturalIdLoadAccess#using(Map)` … removed in favor of `Map#of()`". That is incoherent on its own terms: `Map.of()` produces the Map that `using(Map)` takes.
+  - In 6.6, `using(Object...)` was deprecated since 6.3 with the note "use `using(Map)` with `Map.of`".
+  - `using(Map)` is still present at 7.0.0 and on the 7.0 branch.
+  - `compoundValue` is removed (confirmed).
+- **Problem:** MKI-052 (RA-F) records the wrong removal as fact.
+- **Correction:** Restate it as "`using(Object...)` and `compoundValue(Object...)` removed → `using(Map)` with `Map.of()`", and record the guide's wording error in the Evidence Record.
+- **Impact:** No count change; the model's feature names change.
+
+**A1-04 | `@Target`: scope overgeneralization | Moderate | Medium**
+- **Evidence:**
+  - ESL-019: `@TargetEmbeddable` "is only allowed on members which are embedded … or … collection-of-embeddables".
+  - The 6.6 `@Target` Javadoc and deprecated list describe it as specifying "the target entity type in an association", with the advice "use … `OneToMany#targetEntity()`".
+- **Problem:**
+  - MKI-042 is an unconditional direct replacement (RA-F).
+  - By the guide's own restriction, the replacement covers only embedded uses.
+  - Association use, which was `@Target`'s documented 6.6 purpose, has no stated 7.0 replacement.
+- **Correction:**
+  - Add a condition to 042 restricting it to embedded and element-collection use (RA-P), and record the conflict.
+  - If A1-19 admits the 6.6 annotation entries, add an MKI "`@Target` on associations → JPA `targetEntity`".
+- **Impact:** 042 RA F→P. CBQ-02 answer set +1. This is pending and not applied in the recomputed profile below.
+
+**A1-05 | Detached refresh: missing source-side condition | Moderate | High**
+- **Evidence:** ESL-064, which MKI-079 itself cites. In 6.6, detached refresh worked under native bootstrap. It was disallowed by default under the JPA `EntityManagerFactory` bootstrap unless `allow_refresh_detached_entity=true` was set.
+- **Problem:** 079 (RA-F, no condition) implies the change affects every 6.6 application equally.
+- **Correction:** Add a condition to 079 and qualify its source-side wording.
+- **Impact:** 079 RA F→P. CBQ-02 answer set +1, QSB +2 (ESL-039, 064).
+
+**A1-06 | Duplicate MKIs 081 and 114 | Moderate | High**
+- **Problem:**
+  - Both state "`hibernate.allow_refresh_detached_entity` removed".
+  - Both map only to `_c0104`, but they sit in different concerns.
+  - The duplicate inflates the MKI total and CBQ-07.
+- **Correction:** Retire one. My projection retires 114.
+- **Impact:**
+  - MKI −1, RA-F −1, SE-2 −2, CBQ-07 answer set −1.
+  - MC-10 SD 12→11.
+  - If 081 is retired instead: MC-07 SD 8→7 and MR 3→2, and median SD becomes 7.0.
+  - CCR is unchanged either way.
+
+**A1-07 | MKI-038/039: unsupported replacement claims | Moderate | High**
+- **Evidence:**
+  - ESL-017 says only "Removed `@LazyToOne`" and "Removed `@LazyCollection`".
+  - ESL-076 (the blog) says `@LazyCollection`: removed without replacement.
+- **Problem:**
+  - Both MKIs assert replacement mechanisms that none of their cited ESLs state, and 039 contradicts ESL-076.
+  - No modeling decision records this choice.
+  - It is inconsistent with how MD-007 treats 024, 028, 030 and 037.
+- **Correction:** Restate both as removals with facets SRC and EFFECT (SUPPORT_REMOVED), and add them to MD-007.
+- **Impact:** 2× RA P→F. CBQ-07 answer set +2. Both also become CBQ-01 candidates (A1-01).
+
+**A1-08 | MKI-022: duplicate with misattributed practitioner support | Moderate | High**
+- **Evidence:**
+  - ESL-011's state rule is already MKI-016, and 022 shares 016's model elements (`_c0016`, `_c0017`).
+  - The register describes ESL-075 as a "persist/merge semantic caution", but the blog actually advises "If in doubt, `merge` - it handles both cases correctly."
+- **Problem:**
+  - The "not semantically interchangeable" effect is not stated in the guide.
+  - Its cited practitioner source contradicts it rather than supporting it.
+  - This divergence between blog and guide is recorded nowhere.
+- **Correction:** Retire 022 and record the blog's claim as a non-authoritative divergence.
+- **Impact:**
+  - MKI −1, RA-P −1, SE-1 −2.
+  - CBQ-02 answer set −1.
+  - CBQ-07 answer set −1 and QSB −2: ESL-011 and ESL-075 contribute to CBQ-07 only through 022.
+  - EBQ-01 answer set −1.
+
+**A1-09 | MKI-075: unsupported synthesis | Moderate | High**
+- **Problem:** "Repair rather than disable globally" is the researchers' conclusion, and the record's own interpretation calls it an "interpretive synthesis". An absence claim cannot be derived from evidence.
+- **Correction:** Retire it and keep it as a note in the Evidence Record.
+- **Impact:** MKI −1, RA-P −1. No query is affected.
+
+**A1-10 | Missing condition facets | Moderate | High for the first four, Medium for 085/087**
+- **Evidence:**
+  - MKI-100 (ESL-044): applies "if no `hibernate.session_factory_name` is specified".
+  - MKI-105 (ESL-046): the UPDATEs "only occur if the `@OrderColumn` is _not_ also mapped by a field".
+  - MKI-117 (ESL-049): Oracle and SQL Server only. Its sibling items 118, 121 and 125 are coded with a condition.
+  - MKI-083 (ESL-040): applies to "Existing code which relies on this behavior". The same pattern is coded as a condition in 112.
+  - Medium confidence: 085 ("applications using second-level cache and StatelessSession") and 087 ("bulk processing").
+- **Correction:** Add condition facets to these MKIs.
+- **Impact:**
+  - Projection applies the first four: 4× RA F→P.
+  - Combined with A1-05 and A1-08, CBQ-02's answer set goes 29→33 and QSB 27→33.
+
+**A1-11 | Deprecations not coded as support-state effects; one footnote omitted | Moderate | High (012, 020, 054 and the footnote), Medium (056, 060, 061)**
+- **Evidence:**
+  - ESL-009, ESL-055 and ESL-023 state deprecations. ESL-024, ESL-027 and ESL-028 describe signatures and SPIs as deprecated.
+  - Footnote to ESL-012 and ESL-013: `org.hibernate.annotations.Cascade` and `CascadeType` are "fully deprecated as of 7.0".
+  - The metamodel provides `SUPPORT_DEPRECATED`, and the AndroidX and ASP.NET cases use it.
+- **Problem:**
+  - CBQ-07 explicitly asks for "support-state changes", but these deprecations carry no EFFECT facet.
+  - MKI-017 and 019 send users to Hibernate `CascadeType` constants that are themselves deprecated for removal.
+  - MKI-021 sends users to `LockOptions`, which is also deprecated.
+- **Correction:**
+  - Add `SUPPORT_DEPRECATED` effects to these MKIs.
+  - Add an MKI for the Cascade/CascadeType deprecation, or qualify 017 and 019.
+  - Qualify 021.
+- **Impact:**
+  - Projection applies 012, 020 and 054: CBQ-07 answer set +3, QSB +3.
+  - Pending: three more effects and one more MKI.
+
+**A1-12 | Inconsistent REL coding for family-level items | Moderate | Medium**
+- **Evidence:**
+  - Graph family 044 and SPI families 058 and 060 are coded REL:1.
+  - Items of the same family-level shape are coded REL:2:
+    - 003 and 004: generics changed "across much of" the Criteria and Entity Graph APIs.
+    - 066: twelve moved JDBC types, with only one example `SqlTypes` code given.
+- **Correction:**
+  - Code 003, 004 and 066 as REL:1 (applied in the projection).
+  - Optional, not applied:
+    - Adopt one rule for alternative targets: 017 and 078 are REL:2, while 033, 062 and 109 are REL:1.
+    - The repair targets for 067, 068 and 070 are generic ("a valid mapping"), so REL:2 is generous for them.
+- **Impact:** 3× RA F→P.
+
+**A1-13 | CBQ-05 over-inclusion | Moderate | Medium**
+- **Evidence:**
+  - ESL-050: "changing the schema is not required for Hibernate ORM to work correctly" (MKI-120).
+  - `CacheMode.IGNORE` (MKI-086) is an ordinary API option.
+  - The blog's "emergency brake" wording covers only the four property settings.
+- **Problem:**
+  - Nothing in the corpus marks 086 or 120 as temporary.
+  - MD-022 does not say which Preservation kind each setting uses. If `TEMPORARILY_RETAINED` was used for 086 or 120, that is unsupported.
+- **Correction:**
+  - Drop 086 and 120 from CBQ-05.
+  - State the Preservation kind for each setting in MD-022.
+  - Reword EBQ-03 to "can be reverted" and keep its answer set.
+- **Impact:** CBQ-05 answer set 8→6, QSB 10→7.
+
+**A1-14 | `GenerationType.SEQUENCE`: unresolved source ambiguity | Minor | High**
+- **Problem:** MKI-069 follows the guide correctly. However, it cites ESL-081 as corroboration, and ESL-081 asserts a stronger rule: annotate explicitly or switch to `AUTO`. Whether a bare `SEQUENCE` without a generator annotation is affected remains unresolved.
+- **Correction:** Record this as an ambiguity in the Evidence Record and mark ESL-081 as divergent.
+- **Impact:** No count change.
+
+**A1-15 | Practitioner citations that overreach | Minor | High**
+- MKI-124 cites ESL-077, but the blog's array setting is scoped to MySQL/MariaDB, while 124 covers the XML-array databases.
+- MKIs 129 and 131 cite a blog line that scopes the XML change to PostgreSQL and Oracle, a scoping the guide doesn't support. The MKIs correctly don't adopt it, but it isn't flagged.
+- MKI-027 cites ESL-076's narrower set of alternatives.
+- MKI-106 cites ESL-078, which drops the guide's "standalone" condition.
+- MKI-142 extends the blog's "emergency brake" wording to 124.
+- **Correction:** Correct the citations and note the divergences. QSB is unchanged, because ESL-077 still contributes through other MKIs.
+
+**A1-16 | Overlapping MKIs | Minor | Medium**
+- 074 overlaps 068 and 073.
+- 084 overlaps 139: both come from ESL-079 and map to the same elements (`_c0121`, `_c0122`).
+- 091 restates 085–089.
+- **Correction:** Merge them or justify their atomicity. Not applied in the projection.
+
+**A1-17 | Documentation hygiene | Minor | High**
+- Update the Evidence Record header to the 6.6.x → 7.0.x line.
+- Record these source conflicts:
+  - The ESL-070 preface says "at least Java 11", while its own table says Java 17/21.
+  - ESL-066 lists Java 17/21/23 and ESL-070 lists 17/21. These are tested versions, not minimums.
+  - ESL-072's register description goes beyond what its source says.
+- Document these exclusions:
+  - `@TestForIssue` → `JiraKey`.
+  - The Apache License relicensing.
+  - The incubating status of `insertMultiple`/`updateMultiple`/`deleteMultiple` (What's New).
+  - `createQuery(String)` remaining deprecated.
+- Document the retired MKI IDs: 009, 010, 023, 116, 132, 133.
+- Add hashes for the CSV records.
+
+**A1-18 | Integrity: model not supplied | Moderate (blocks freeze) | High**
+- **Not verifiable without the model:**
+  - Conformance to the metamodel.
+  - Whether the 140 referenced element IDs exist and are contained correctly.
+  - Which Mapping each element belongs to, which is what MR depends on (for example `_c0104` in `_map0010`, `_step0011` in `_map0012`).
+  - Preservation and effect kinds.
+  - Whether the NoDirectMapping has no target feature.
+  - Whether conditions are attached to the right Transformations.
+  - Orphaned elements.
+  - Every SE-2 claim.
+- **Verified:** the record-level ID arithmetic is consistent with the model inventory:
+  - 122 correspondence IDs = 76 Transformations + 37 SemanticEffects + 9 Preservations.
+  - 14 Steps, 3 PMRs and all 12 Mappings are referenced.
+  - Only 1 of the 2 Strategies is referenced.
+- **Correction:** Supply the model file (and its validation output) with v2.
+
+**A1-19 | Register coverage: 6.6 annotation-deprecation guidance excluded | Uncertain | Medium**
+- **Evidence:** The 6.6 deprecated-API report, which is the document behind ESL-060, has an annotation section outside the registered section. It gives official 6.6 replacements:
+  - `@Loader` → `@SQLSelect`/`@HQLSelect`.
+  - `@LazyToOne` → JPA `FetchType`.
+  - `@LazyCollection` → `FetchType.EAGER`, or Hibernate's static methods for EXTRA.
+  - `@GeneratorType` → `ValueGenerationType`.
+  - `@Target` → JPA `targetEntity`.
+- **Problem:** Under the frozen register, the Evidence Record's careful wording ("no replacement stated *in the guide*") is accurate. A reader of the model, however, would conclude that no replacement exists.
+- **Correction:** Adjudicate one of two options:
+  - Keep the register as is and record this as a limitation. My projection assumes this.
+  - Reopen ESL-060's scope before KC scoring, which the protocol allows.
+- **Impact:** Affects A1-01, A1-04 and A1-07.
+
+---
+
+## ISSUE SUMMARY
+
+| ID | Sev. | Topic | Changes counts? |
+|---|---|---|---|
+| A1-01 | **Major** | CBQ-01 criterion and modeling of removed-without-replacement items | Yes (CBQ-01, Core AQ, NoDirectMapping count) — pending |
+| A1-02 | Moderate | `Session#load` overgeneralization and lock-mode overloads | +1 MKI — pending |
+| A1-03 | Moderate | NaturalId guide error | Wording only |
+| A1-04 | Moderate | `@Target` scope | RA, CBQ-02 — pending |
+| A1-05 | Moderate | Detached-refresh condition (079) | Yes |
+| A1-06 | Moderate | Duplicate 081/114 | Yes |
+| A1-07 | Moderate | 038/039 unsupported replacements | Yes |
+| A1-08 | Moderate | 022 duplicate and practitioner conflict | Yes |
+| A1-09 | Moderate | 075 unsupported synthesis | Yes |
+| A1-10 | Moderate | Missing condition facets | Yes |
+| A1-11 | Moderate | Deprecation effects and Cascade footnote | Yes (partly pending) |
+| A1-12 | Moderate | Inconsistent family-level REL coding | Yes |
+| A1-13 | Moderate | CBQ-05 over-inclusion | Yes |
+| A1-18 | Moderate (blocks freeze) | Model not supplied | Verification only |
+| A1-14–17 | Minor | `SEQUENCE` ambiguity, citations, overlaps, hygiene | No |
+| A1-19 | Uncertain | Register coverage of ESL-060 | Only if reopened |
+
+Error types:
+- **Genuine researcher errors:** A1-03 (propagating the guide's error), A1-06, A1-07, A1-08, A1-09, A1-10, A1-15.
+- **Source ambiguity:** A1-02, A1-04, A1-14.
+- **Methodology or protocol questions:** A1-01, A1-13, A1-19.
+- **SMDSL limitation, defensible:** MD-030 (no prerequisite construct scoped to a single correspondence).
+
+## RECOMPUTED PROFILE
+
+**v1 as submitted** (all figures reproduced exactly):
+- 136 MKIs.
+- RA: 79 F / 57 P / 0 T / 0 U (58.1% / 41.9%).
+- SE: 337 / 62 / 3 of 402 facets. The SE-0 facets are COND 2 and PRE 1.
+- KC: CCR 8/12; median SD 7.5, maximum 12.
+- Core AQ 1 D / 7 P / 0 N; Core QSB 1, 27, 5, 0, 10, 16, 49, 12 (median 11.0).
+- Extended AQ 0 D / 8 P / 0 N; median QSB 8.0.
+- 34 MDs; MDD 0.250.
+
+**Projected, after the corrections I'm confident about** (A1-05, 06 with 114 retired, 07, 08, 09, 10 for the four high-confidence items, 11 for 012/020/054, 12 for 003/004/066, and 13):
+- 133 MKIs.
+- RA: 72 F / 61 P / 0 T / 0 U (54.1% / 45.9%).
+- SE: 335 / 65 / 3 of 403 facets (83.1% / 16.1% / 0.7%).
+- KC: CCR 8/12 (unchanged); median SD 7.5, maximum 12; MC-10 SD becomes 11.
+- Core AQ 1/7/0, still subject to A1-01. Core QSB 1, 33, 5, 0, 7, 16, 50, 12 (median 9.5).
+- Extended AQ 0/8/0; EBQ-01 answer set becomes 9 with QSB unchanged; median QSB 8.0.
+- MDD 34/133 = 0.256, before any new MDs from A1-01, 02, 04 or 07.
+
+**Pending adjudication:**
+- A1-01: CBQ-01 answer set 10, QSB 9, median Core QSB 10.5; Core AQ-D drops to 0 unless the items are remodeled as NoDirectMapping.
+- A1-02: +1 MKI.
+- A1-04: 042 becomes RA-P, possibly +1 MKI.
+- A1-10: conditions for 085 and 087.
+- A1-11: the remaining deprecation effects and the Cascade MKI.
+- A1-12: the optional recoding items.
+- A1-19: whether to reopen ESL-060's scope.
+
+## OVERALL VERDICT
+
+Validated with moderate qualifications
+
+## NEXT STEP
+
+Short correction round, then freeze verification. The freeze verification must include the SMDSL model file and a decision on A1-01 and A1-19.
+***
+You previously completed:
+
+1. a blind review of all 82 ESLs, and
+2. a round-1 audit of our v1 artifacts, producing findings A1-01 through A1-19.
+
+I am now attaching the complete updated artifacts. Please perform a strict round-2 verification audit against your fixed blind baseline and your round-1 findings.
+1. Verify every A1 finding
+For A1-01 through A1-19, classify the v2 response as exactly one of:
+
+* RESOLVED
+* PARTIALLY RESOLVED
+* NOT RESOLVED
+* REGRESSION / NEW PROBLEM
+
+For each non-RESOLVED item, explain precisely what remains wrong and what exact correction is required. Pay particular attention to our adjudicated decisions:
+
+* A1-01: CBQ-01/NoDirectMapping now requires positive evidence that no direct target equivalent exists; absence of a stated replacement is not sufficient.
+* A1-19: ESL-060 remains the same registered 6.6 Deprecated API Report, but its scope was transparently clarified to include relevant entries from that same document that you had already reviewed during the blind stage.
+* practitioner evidence remains supplementary and cannot override official Hibernate evidence.
+* the case boundary is Hibernate ORM 6.6.x → 7.0.x / the 7.0 migration line; 7.1+ facts are qualification only.
+
+2. Re-audit the corrected artifacts
+Independently verify:
+
+* MKI correctness, atomicity, provenance, duplication and omissions;
+* source/target/version scoping;
+* Migration Concerns and Source Dispersion;
+* SMDSL construct choice and traceability;
+* RA and SE coding;
+* Core and Extended RASs;
+* AQ and QSB;
+* Modeling Decisions and MDD;
+* model/metamodel conformance;
+* IDs, references, containment, orphan/unused elements and hashes.
+
+Do not assume the researcher corrections are correct simply because they respond to your previous findings.
+3. Check for new material issues
+Report any new substantive issue introduced or previously missed, but do not reopen defensible modeling choices merely because another representation is possible. For every new issue use:
+ID | Severity | Confidence | Evidence | Problem | Required correction | Metric/model impact
+4. Independently recompute the v2 profile
+The researcher claims:
+
+* 82 ESLs
+* 134 MKIs
+* 12 concerns
+* 16 queries
+* 37 MDs; MDD = 0.276
+* RA: 72 F / 62 P / 0 T / 0 U
+* SE: 350 SE-2 / 66 SE-1 / 3 SE-0 across 419 facets
+* CCR: 9/12 = 75.0%
+* Median SD: 7.5; max SD: 12
+* Core AQ: 1 D / 7 P / 0 N
+* Core QSB: [1, 34, 5, 0, 6, 15, 54, 9]
+* Extended AQ: 0 D / 8 P / 0 N
+* Extended QSB: [9, 7, 10, 15, 5, 8, 6, 10]
+* Model: 512 IDs, 236 Features, 12 Mappings, 81 Transformations, 0 Bridges, 9 Preservations, 42 SemanticEffects, 0 FullAutomation, 80 MANUAL OperatorHelp, 1 NoDirectMapping, 26 Conditions, 3 PMRs, 2 Strategies, 14 Steps, 3 Operators
+
+Recompute these independently rather than trusting the validation report.
+Final response structure
+ROUND-1 FINDING VERIFICATION
+A1-01 through A1-19 with status and concise justification.
+NEW MATERIAL ISSUES
+State None if none exist.
+RECOMPUTED PROFILE
+Report independently reproduced figures and any discrepancies.
+INTEGRITY / CONFORMANCE
+Report model/metamodel/reference/hash verification.
+OVERALL VERDICT
+Choose exactly one:
+
+* Validated with no material reservations
+* Validated with minor qualifications
+* Further correction round required
+* Material rework required
+
+FREEZE STATUS
+Choose exactly one:
+
+* YES — ready to freeze
+* NO — specific corrections remain
+
+Be strict, source-faithful, and concise. The goal of this round is verification of the corrections and freeze readiness.
+***
+## Round-2 verification audit: Hibernate ORM 6.6.x → 7.0.x, v2 artifacts
+
+**Overall:** all claimed v2 figures reproduce exactly, and the model passes metamodel conformance with 0 errors. 15 of the 19 round-1 findings are resolved; 3 are partly resolved, and 1 resolution introduced a minor new problem. Coding facets against the now-supplied model turned up five problems not visible in v1. Two of them, a structural-explicitness (SE) over-coding and two lost modeling decisions, need a short correction round before freeze.
+
+**What I checked:**
+- I ran my own scripts over the v2 files and the model: recomputing every profile figure, checking conformance against the frozen metamodel, tracing every MKI to its model elements, and checking each SE-coded facet against the construct that is supposed to carry it.
+- I checked the replacement wording the corrections now use from ESL-060 against the 6.6 Javadoc deprecation text in the Hibernate 6.6 source. Those Javadocs are what the deprecated-API page reproduces, so they are a fair check of that page.
+
+### ROUND-1 FINDING VERIFICATION
+
+| ID | Status | Justification |
+|---|---|---|
+| **A1-01** | **PARTIALLY RESOLVED** | Your "positive evidence" rule is now explicit, and it is applied consistently inside this case: only `@Proxy#proxyClass` has an explicit no-replacement statement, and `@Persister` "depends on reason", which is not a no-equivalent statement. **What remains:** the rule diverges from the frozen Jakarta case. There, CBQ-01's answer set consists of plain removals ("X is removed from the Jakarta EE 9 Platform", JAK-MKI-054–058 and 061–063) modeled as NoDirectMapping. **Required:** record this divergence in the Evidence Record and in the cross-case synthesis, or harmonize the rule across cases. Hibernate's counts do not change under your rule. |
+| **A1-02** | **PARTIALLY RESOLVED** | The split is right, but incomplete. ESL-060 (6.6 `Session`) deprecates four lock-mode `load` overloads toward `get(...)`: `(Class, id, LockMode)`, `(Class, id, LockOptions)`, `(String, id, LockMode)` and `(String, id, LockOptions)`. MKI-146, feature `_f0228` and transformation `_c0125` cover only the first. **Required:** widen MKI-146 and `_f0228` to all four lock overloads, for both Class and entity-name forms. No count changes. |
+| A1-03 | RESOLVED | Verified against 6.6: `using(Object...)` and `compoundValue(Object...)` were both deprecated since 6.3 with the advice to use `Map.of`. |
+| A1-04 | RESOLVED | MKI-042 now carries a condition and is RA-P; MKI-145 handles association use via `targetEntity`, and matches the 6.6 `@Target` Javadoc. |
+| A1-05 | RESOLVED | Condition `_cond0022` is attached to `_c0077`, and the MKI's wording now carries the bootstrap scope. |
+| A1-06 | RESOLVED | MKI-114 is retired; MKI-081 is the canonical item. |
+| A1-07 | RESOLVED | All replacements are verbatim-consistent with the 6.6 Javadoc: `@Loader` → `@SQLSelect`/`@HQLSelect`; `@LazyToOne` → `FetchType`; `@LazyCollection` FALSE → EAGER and EXTRA → `Hibernate.size`/`contains`/`get`; `@GeneratorType` → `ValueGenerationType`/`AnnotationValueGeneration`; `GenerationTime` → `EventType`/`EventTypeSets`. (One omission is noted as N2-03.) |
+| A1-08, A1-09 | RESOLVED | MKI-022 and MKI-075 are retired, and the practitioner divergence is recorded. |
+| A1-10 | RESOLVED | Conditions were added to 083, 100, 105 and 117. Not adding them to 085 and 087 is defensible. |
+| A1-11 | RESOLVED | Six SUPPORT_DEPRECATED effects plus MKI-144 were added. (Statement wording: see N2-06.) |
+| A1-12, A1-13, A1-14, A1-15 | RESOLVED | Verified in the records and the model. Preservation kinds now match MD-022, and CBQ-05 contains exactly 097, 104, 127, 131 and 142. |
+| A1-16 | RESOLVED | 074, 084 and 091 are retired. **Disclose:** retiring 091 moved MC-08 from 2 model regions to 1, which raised CCR from 8/12 to 9/12. That is legitimate because the retirement was audit-driven, but the A1-16 row should state it. |
+| **A1-17** | **PARTIALLY RESOLVED** | Still not recorded: the ESL-070 preface says "Java 11 and JDBC 4.2" while its own table says Java 17/21, and ESL-066 lists 17/21/23 against ESL-070's 17/21. **Required:** add both to the source-conflicts section. |
+| A1-18 | RESOLVED | Model supplied and verified (see Integrity). |
+| A1-19 | RESOLVED | The ESL-060 scope clarification is disclosed, and every entry used exists in that report. (Related undisclosed register edits: N2-05.) |
+
+### NEW MATERIAL ISSUES
+
+**N2-01 | Moderate | Medium-High confidence | Facets coded SE-1 or SE-2 with no supporting construct in the model**
+- **Evidence:** five facets are carried only in free text (relation, rationale or reason fields) or are missing entirely:
+  - MKI-011 `PRES:1`: the "same semantic" claim appears only in `_c0011`'s relation text; there is no Preservation.
+  - MKI-096 `COND:1`: "without `@SqlResultSetMapping`" appears only in `_c0087`'s rationale; there is no condition.
+  - MKI-101 `COND:1`: the opt-in rule appears only in `_c0092`'s relation text.
+  - MKI-087 `TGT:2` and `REL:1`: `CacheMode.GET` does not appear anywhere in the model, and `_c0081` has no feature for the bulk-processing alternative.
+- **Problem:** under the protocol, knowledge held only in generic text is SE-0, and a target facet needs a target structure.
+- **Borderline, accepted:** for 077, 118, 121 and 125 the condition is carried by a dedicated feature's identity; for 043 and 082 the effect is carried by a condition or a feature pair.
+- **Required correction:**
+  - Preferred: add ApplicabilityConditions to `_c0087` and `_c0092`, add a Preservation for 011, and model 087's alternative (a target feature or Preservation).
+  - Alternative: recode those facets as SE-0.
+- **Impact:**
+  - If you model them: no change to the counts.
+  - If you recode: SE becomes 349 / 62 / 8, and RA becomes 72 F / 61 P / 1 T, because every facet of 087 would be SE-0, which makes it text-only.
+
+**N2-02 | Minor | High confidence | MD-009 overwritten, duplicating MD-036**
+- **Problem:** in v1, MD-009 recorded the decision to represent `@TargetEmbeddable` placement as a condition rather than a PMR or text. In v2 it was rewritten to the "split by context" question, which MD-036 already asks. The original decision is lost and one decision is counted twice.
+- **Correction:** restore MD-009's v1 question and choice.
+- **Impact:** MDD stays at 0.276. If the two are merged instead: 36 MDs, MDD 0.269.
+
+**N2-03 | Minor | High confidence | `@LazyCollection(TRUE)` omitted**
+- **Problem:** ESL-060's `LazyCollectionOption` entry says TRUE → `FetchType.LAZY`, alongside FALSE and EXTRA. MD-037's "split by mode" leaves TRUE out.
+- **Correction:** extend MKI-039, or add an MKI for TRUE.
+- **Impact:** possibly +1 MKI (RA-F). EBQ-02's answer set +1, with QSB unchanged.
+
+**N2-04 | Minor | High confidence | Removals represented inconsistently, with features that assert absence**
+- **Problem:**
+  - Three removal effects (`_c0103`, `_c0104`, `_c0105`) point to placeholder target features: two named "No corresponding 7.0 setting" (`_f0193`, `_f0195`, identical names) and "No built-in TeradataDialect in 7.0" (`_f0197`).
+  - Two other removal effects (`_c0023`, `_c0024`) use an empty `affectedTargetFeatures=""`.
+  - The placeholders assert "no counterpart" from a bare removal, which contradicts your own A1-01 rule.
+- **Correction:** delete the placeholders, and omit the target attribute everywhere instead of setting it to an empty string. The same empty-string pattern appears on `_c0039`'s `targetFeature`.
+- **Impact:** 236 → 233 Features and 512 → 509 IDs. No metric changes.
+
+**N2-05 | Minor | High confidence | Undisclosed Source Register edits**
+- **Problem:** the Section fields of ESL-072, 075, 076, 077, 078 and 081 were rewritten with evaluative commentary. Only the ESL-060 change is disclosed. ESL-081 also lost its content description (the list of pitfalls it covers).
+- **Correction:**
+  - Restore those Section fields to plain locators.
+  - Move the commentary into the Evidence Record's notes.
+  - List every change to the register against the frozen v1 register.
+
+**N2-06 | Minor | High confidence | Effect coded but not stated**
+- **Problem:** MKIs 056, 060 and 061 now carry a SUPPORT_DEPRECATED effect, but their statements don't mention the deprecation.
+- **Correction:** add the deprecation to each statement.
+
+### RECOMPUTED PROFILE
+
+All claimed figures reproduce exactly:
+- **Records:**
+  - 82 ESLs (063 and 072 support no MKI, as stated).
+  - 134 MKIs, with no duplicates and each in exactly one concern.
+  - 12 concerns and 16 queries.
+  - 37 MDs, MDD 0.276.
+- **Representational adequacy (RA):** 72 F / 62 P / 0 T / 0 U.
+- **Structural explicitness (SE):** 350 / 66 / 3 across 419 facets. The three SE-0 facets are 2 COND and 1 PRE.
+- **Knowledge consolidation:** CCR 9/12. SD values are 12, 11, 7, 6, 6, 7, 8, 5, 10, 10, 8, 5 (median 7.5, max 12). Model-region counts recomputed from the model match the concern records.
+- **Answerability:**
+  - Core AQ 1 D / 7 P; QSB 1, 34, 5, 0, 6, 15, 54, 9 (median 7.5).
+  - Extended AQ 0 D / 8 P; QSB 9, 7, 10, 15, 5, 8, 6, 10. The Extended median is 8.5; it is not stated in the Evidence Record and should be added.
+  - Every contributing-ESL list and per-ESL contribution traces to the MKIs in its answer set.
+  - The answer sets for CBQ-02, 06, 07 and 08 equal the sets of MKIs carrying the corresponding facet.
+
+### INTEGRITY / CONFORMANCE
+
+- **Hashes:** the model's SHA-256 (`da9fe868…`) and all five CSV hashes match the Evidence Record. The metamodel hash (`373a9bd3…`) matches the frozen one.
+- **Model inventory** (matches the claim):
+  - 512 IDs, all unique.
+  - 236 Features, 12 Mappings, 81 Transformations, 0 Bridges, 9 Preservations, 42 SemanticEffects.
+  - 80 OperatorHelp (all MANUAL), 1 NoDirectMapping, 0 FullAutomation.
+  - 26 Conditions, 3 PMRs, 2 Strategies, 14 Steps, 3 Operators.
+- **Conformance and references:**
+  - Containment, types, multiplicities, enum values and references conform to the metamodel (0 errors), and there are no dangling references.
+  - Every correspondence, Step, Strategy and PMR is traced to an MKI. No nested feature or operator is unused.
+- **One wording correction:** the claim "no Feature unused" is literally false. The 24 top-level grouping features are unreferenced; they are containers, so that is acceptable, but the claim should say so.
+- **Hygiene:** empty-string reference attributes on 3 elements (N2-04).
+
+### OVERALL VERDICT
+
+Further correction round required
+
+### FREEZE STATUS
+
+NO — specific corrections remain
+
+To freeze, fix N2-01 (preferably by modeling the missing structures), finish the residuals of A1-01, A1-02 and A1-17, and fix N2-02 through N2-06. These are mechanical, local corrections, not rework; one freeze-verification pass should follow.
+***
+Attacehed find the updated artifacts for Hibernate ORM 6.6.x → 7.0.x. Before auditing, one clarification is important.
+Governing CBQ-01 definition
+The intended cross-case definition of:
+“Which source capabilities have no direct target equivalent?”
+is:
+A source capability explicitly removed from the target platform/framework contract is treated as having no direct target equivalent at that contract level. CBQ-01 includes source capabilities for which the target platform/framework provides no direct equivalent. Explicit removal from the target contract is sufficient evidence of this absence. Documented redesigns, approximations, workarounds, or alternative mechanisms do not count as direct equivalents. This has been the case since the first example: the Vue migration. This is also the convention already used in the frozen Java EE 8 → Jakarta EE 9 case. The stricter “only count it if the source literally says no direct replacement” rule was therefore an unintended cross-case deviation. The researcher has clarified the intended protocol before freeze, and v4 restores Hibernate to the established Jakarta convention.
+Important distinction:
+
+* A removed API symbol with a direct replacement preserving the capability remains an ordinary Transformation and is not automatically CBQ-01.
+* A capability/support contract that is itself removed qualifies for `NoDirectMapping`.
+* A documented alternative, redesign, or approximation does not restore the removed contract capability; it may be represented separately as a Transformation or `possibleApproximation`.
+
+Under this rule, Hibernate CBQ-01 now contains:
+`HIB-MKI-024, 025, 026, 028, 081, 108, 113, 115`
+Please treat this definition as the governing evaluation protocol. Instead, audit whether we have applied this definition correctly and consistently.
+Please verify
+
+1. Each of those eight MKIs genuinely satisfies the governing CBQ-01 definition.
+2. The seven capability-level `SUPPORT_REMOVED` cases are correctly represented by both:
+   * `SUPPORT_REMOVED`, and
+   * a no-target `NoDirectMapping`.
+3. Documented alternatives for `@Proxy` and connection pools remain correctly modeled as approximations/separate migration paths rather than direct equivalents.
+4. No ordinary direct API replacement has been incorrectly promoted into CBQ-01.
+5. CBQ-01 RAS, AQ-D classification, QSB, RA/SE, model inventory, MDs, and all derived metrics recompute correctly.
+6. No new model, traceability, conformance, or cross-file inconsistency was introduced.
+
+The researcher claims:
+
+* 135 MKIs
+* 39 MDs; MDD 0.289
+* RA: 74 F / 61 P / 0 T / 0 U
+* SE: 361 SE-2 / 65 SE-1 / 3 SE-0 across 429 facets
+* CCR: 9/12 = 75.0%
+* Core AQ: 1 D / 7 P / 0 N
+* Core QSB: [11, 34, 5, 0, 6, 15, 54, 9], median 10.0
+* Extended AQ: 0 D / 8 P / 0 N
+* Extended QSB: [9, 7, 10, 15, 5, 8, 6, 10], median 8.5
+* Model: 534 IDs, 237 Features, 12 Mappings, 90 Transformations, 0 Bridges, 10 Preservations, 42 SemanticEffects, 82 OperatorHelp, 8 NoDirectMappings, 28 Conditions, 3 PMRs, 2 Strategies, 14 Steps, 3 Operators
+
+Recompute everything independently.
+Output
+CBQ-01 HARMONIZATION VERIFICATION
+Confirm whether the clarified rule is implemented correctly.
+REMAINING PRIOR FINDINGS
+Confirm whether all previous A1/N2 issues remain resolved.
+NEW MATERIAL ISSUES
+State None if none exist.
+RECOMPUTED PROFILE
+INTEGRITY / CONFORMANCE
+OVERALL VERDICT
+Choose exactly one:
+
+* Validated with no material reservations
+* Validated with minor qualifications
+* Further correction round required
+* Material rework required
+
+FREEZE STATUS
+Choose exactly one:
+
+* YES — ready to freeze
+* NO — specific corrections remain
+
+This is a final freeze-verification audit, not another redesign round.
+***
+## Freeze verification: Hibernate ORM 6.6.x → 7.0.x, v4
+
+I checked v4 by:
+- recomputing every figure from the CSV records and the model;
+- running a conformance check against the frozen metamodel (`SMDSL(7).ecore`, hash `373a9bd3…`, which matches);
+- tracing each MKI to its model elements;
+- diffing the Source Register against the frozen v1 register.
+
+**v4 implements the governing CBQ-01 rule correctly. Every claimed figure reproduces exactly, and no new problems were introduced. Freeze is YES, with three small qualifications that do not block it.**
+
+### CBQ-01 HARMONIZATION VERIFICATION
+
+**1. Each of the eight answer-set MKIs meets the rule.**
+
+| MKI | Source evidence | Verdict |
+|---|---|---|
+| 024 `@Persister` | ESL-015 "Removed `@Persister`"; the 6.6 deprecation note says only "alternative depends on reason" | ✓ contract removal, no equivalent |
+| 025 `@Proxy` | ESL-015 / ESL-018 removal; alternatives are redesign choices | ✓ |
+| 026 `@Proxy#proxyClass` | ESL-018 says explicitly "no direct replacement" | ✓ |
+| 028 `@SelectBeforeUpdate` | ESL-015 removal; the guide's cross-reference to the flush/persist section names no equivalent | ✓ |
+| 081 `allow_refresh_detached_entity` | ESL-054 / ESL-039: the setting is removed and the behavior it enabled is prohibited | ✓ |
+| 108 Vibur/Proxool/UCP | ESL-001 / ESL-056: built-in support dropped | ✓ (alternatives handled separately, see point 3) |
+| 113 `mapping.precedence` | ESL-054 "Removed … and friends" | ✓ |
+| 115 TeradataDialect | ESL-001 "Dropping" | ✓ |
+
+**2. Each removed capability has both constructs.** All seven SUPPORT_REMOVED effects have a matching NoDirectMapping Transformation on the same source feature, with no target feature:
+
+| Removal effect | No-direct-mapping Transformation |
+|---|---|
+| `_c0023` | `_c0136` |
+| `_c0024` | `_c0138` |
+| `_c0041` | `_c0137` |
+| `_c0098` | `_c0140` |
+| `_c0103` | `_c0141` |
+| `_c0104` | `_c0139` |
+| `_c0105` | `_c0142` |
+
+The eighth NoDirectMapping is `_c0039` (`@Proxy#proxyClass`). No removal effect is left without a pair.
+
+**3. Alternatives are kept separate from the removed capability.**
+- `@Proxy`: the no-direct-mapping element `_c0137` records `_f0082` as a possible approximation, and the alternatives remain a separate Transformation (`_c0040` → `_f0083`).
+- Connection pools: `_c0140` records `_f0187` as a possible approximation, and the move to Agroal/HikariCP/custom provider remains a separate conditional Transformation (`_c0099`).
+- Neither alternative is modeled as a direct equivalent.
+
+**4. No direct API replacement was promoted into CBQ-01.**
+- `@Loader`, `@LazyToOne`, `@LazyCollection` (TRUE/FALSE/EXTRA), `@GeneratorType`, `@Target`, the Session APIs, `LockRequest`, `EmptyInterceptor`, `Query#setOrder` and the SPI items all stay ordinary Transformations.
+- The prohibitions on refreshing and locking detached entities (MKI-079/080) stay behavior changes. That is defensible: the operations still exist and only the entity states they accept narrow, which matches how the stricter-validation items are treated. Only the removed setting (081) qualifies.
+
+**5. The answer set and its classification recompute correctly.**
+- The CBQ-01 answer set is exactly the set of MKIs traced to the 8 NoDirectMapping elements, so AQ-D (directly answerable from typed structure) holds.
+- QSB is 11, recomputed from the contributing ESLs.
+- The REL facet coding for the newly paired MKIs (SRC, REL, EFFECT, all SE-2) matches the frozen Jakarta convention (for example JAK-MKI-054).
+
+### REMAINING PRIOR FINDINGS
+
+All A1 and N2 findings remain resolved:
+
+| Finding | v4 state |
+|---|---|
+| A1-01 | Superseded by the governing rule; Hibernate now matches Jakarta |
+| A1-02 | MKI-146, feature `_f0228` and Transformation `_c0125` now cover all four lock-option `load` overloads |
+| A1-17 | The ESL-070 preface/table conflict and the ESL-066 vs ESL-070 Java-list difference are documented |
+| A1-19 | ESL-060 is the only register entry that differs from frozen v1, and the change is disclosed |
+| N2-01 | Preservation `_c0133` added for 011 (now PRES:2, RA-F); conditions `_cond0027` and `_cond0028` added for 096 and 101; target features `_f0238`/`_f0239` and Transformation `_c0134` added for 087 |
+| N2-02 | MD-009 restored to its v1 decision |
+| N2-03 | MKI-147 and `_c0135` added for `@LazyCollection(TRUE)` |
+| N2-04 | Placeholder features and empty-string references removed |
+| N2-05 | Register locators restored (verified by diff against v1) |
+| N2-06 | Statements 056, 060 and 061 now state the deprecation |
+
+Facets coded SE-1 that the model carries only through feature identity or a related condition remain as I accepted them in round 2: 043, 077, 082, 118, 121 and 125.
+
+### NEW MATERIAL ISSUES
+
+None.
+
+**Non-blocking qualifications:**
+- **Missing note:** the Evidence Record cites `CrossCase_CBQ01_MethodologyNote_v4_harmonized.md` (hash `befd5f95…`), but that file was not supplied, so I could not verify it. Include it in the freeze package.
+- **Version labels:** some Evidence Record text still says "v3" or "Round-2" where v4 is meant (A1-02 row, source-conflicts notes, register-disclosure section). This is cosmetic.
+- **Protocol change to disclose:** in the cross-case synthesis, state that the CBQ-01 rule was clarified by the researcher before freeze and that this moved Core CBQ-01 from 1 to 8 answer-set items.
+
+### RECOMPUTED PROFILE
+
+Every claimed figure reproduces exactly:
+
+| Metric | Recomputed value |
+|---|---|
+| Records | 82 ESLs (063 and 072 unused, as stated); 135 MKIs (no duplicates, each in exactly one concern); 12 concerns; 16 queries |
+| Modeling decisions | 39 MDs (038 and 039 new; 007, 009, 018, 025, 027, 035 and 037 revised); MDD 39/135 = 0.289 |
+| RA (Representational Adequacy) | 74 F / 61 P / 0 T / 0 U, consistent with the SE coding for every MKI |
+| SE (Structural Explicitness) | 361 / 65 / 3 across 429 facets; the three SE-0 facets are 2 COND and 1 PRE |
+| Knowledge consolidation | SD values 12, 11, 7, 6, 6, 7, 8, 5, 10, 10, 8, 5 (median 7.5, max 12); CCR 9/12 = 75.0%; model-region counts match the model |
+| Core AQ | 1 D / 7 P / 0 N; QSB 11, 34, 5, 0, 6, 15, 54, 9 (median 10.0) |
+| Extended AQ | 0 D / 8 P / 0 N; QSB 9, 7, 10, 15, 5, 8, 6, 10 (median 8.5) |
+| Query answer sets | All contributing-ESL lists trace to their MKIs. The answer sets for CBQ-02, 06, 07 and 08 equal the sets of MKIs carrying the matching facet |
+
+### INTEGRITY / CONFORMANCE
+
+- **Hashes:** the model (`2fbdf864…`), all five CSVs and the metamodel (`373a9bd3…`) match the hashes stated in the Evidence Record.
+- **Conformance:** 0 errors against the metamodel.
+- **Inventory** (matches the claim):
+  - 534 unique IDs, 237 Features, 12 Mappings.
+  - 90 Transformations, 0 Bridges, 10 Preservations, 42 SemanticEffects.
+  - 82 OperatorHelp (all MANUAL), 8 NoDirectMapping, 0 FullAutomation.
+  - 28 Conditions, 3 PMRs, 2 Strategies, 14 Steps, 3 Operators.
+- **References:**
+  - No dangling references.
+  - No empty attributes.
+  - No placeholder features.
+  - Every nested feature is used.
+  - Every correspondence, Step, Strategy and PMR traces to an MKI.
+- **Preservation kinds** match MD-022 and MD-038:
+  - TEMPORARILY_RETAINED: 088, 095, 115, 119.
+  - SEMANTICALLY_PRESERVED: the other six.
+
+### OVERALL VERDICT
+
+Validated with minor qualifications
+
+### FREEZE STATUS
+
+YES — ready to freeze
+***
+You have now completed:
+
+1. a blind review of the Hibernate ORM 6.6.x → 7.0.x evidence corpus before seeing any researcher/modeler artifacts;
+2. a round-1 audit of the initial artifacts;
+3. a round-2 correction verification;
+4. a final v4 freeze-verification audit.
+
+Your latest verdict was:
+
+* Validated with minor qualifications
+* YES — ready to freeze
+
+Now, I want you to explicitly assess whether the final model and evaluation artifacts fairly correspond to the migration understanding you formed during the original blind review.
+Important evaluation perspective
+Please mentally return to the understanding you formed before seeing any researcher artifacts.
+Ask:
+“If I had been asked, after my blind evidence review, to express that migration knowledge using this frozen SMDSL metamodel and this evaluation protocol, is the final representation a fair and faithful realization of the understanding I had independently formed?” More concretely:
+If you were the actual modeler of this migration—reading and analyzing the ESL documents yourself, knowing the source platform, target platform, and the SMDSL metamodel—and you had to construct the migration model from that evidence, would you produce a fairly similar result to the final v4 artifacts?
+“Fairly similar” does not mean identical IDs, identical decomposition, identical wording, or identical representational choices. It means that the resulting migration knowledge, major source/target concepts, mappings, removals, conditions, effects, preservation information, procedures, and overall semantic structure would be substantially the same.
+The question is about semantic correspondence and independence, not whether every representational choice is identical to what you personally might have chosen.
+Please assess the following
+1. Migration understanding
+Does the final artifact set capture the major migration knowledge you independently identified during the blind review, including:
+
+* migration prerequisites and baseline requirements;
+* API and annotation replacements;
+* removed capabilities;
+* behavioral and semantic changes;
+* configuration changes;
+* compatibility/reversion mechanisms;
+* preservation knowledge;
+* applicability conditions;
+* manual migration expectations;
+* migration procedures/strategies;
+* relevant risks and validation obligations?
+
+Identify any material blind-review understanding that is absent, distorted, materially overclaimed in the final artifacts, or interpreted wrong. Do not flag trivial wording differences or alternative but semantically equivalent modeling choices.
+2. Concern structure
+Does the final set of 12 Migration Concerns provide a fair organization of the migration issues that emerged from your blind reading?
+The concern grouping does not need to match the grouping you personally would have chosen.
+The question is whether it:
+
+* preserves the important migration themes;
+* avoids materially misleading combinations;
+* avoids hiding an important independent concern;
+* supports a faithful view of the evidence corpus.
+
+3. MKI-level semantic fidelity
+Considering the final 135 scored MKIs:
+
+* Are they, collectively, a fair decomposition of the migration knowledge you identified blindly?
+* Are any important facts from your blind understanding still missing?
+* Are any scored MKIs materially stronger than the source evidence?
+* Are there any remaining artificial/duplicative MKIs that distort the migration picture?
+
+Please distinguish a reasonable granularity choice from an actual semantic problem.
+4. SMDSL representation
+Given the frozen SMDSL metamodel, does the final concrete model represent the blind migration understanding fairly?
+Assess the use of:
+
+* Transformation
+* NoDirectMapping
+* Preservation
+* SemanticEffect
+* ApplicabilityCondition
+* PreMigrationRequirement
+* Strategy / Step
+* AutomationDegree
+
+Do not require another representation merely because one is possible. Only report a problem if the chosen construct materially changes the meaning of the migration evidence.
+5. CBQ-01 clarification
+The governing definition is now:
+CBQ-01 includes source capabilities for which the target platform/framework provides no direct equivalent. Explicit removal from the target contract is sufficient evidence of this absence. Documented redesigns, approximations, workarounds, or alternative mechanisms do not count as direct equivalents.
+This definition reflects the intended cross-case interpretation already used in earlier cases and was clarified by the researcher before Hibernate was frozen.
+Under this definition, v4 contains eight CBQ-01 items:
+`HIB-MKI-024, 025, 026, 028, 081, 108, 113, 115`
+You already verified their technical correctness.
+For this final check, answer the higher-level question:
+Does this interpretation and its application in Hibernate fairly correspond to what you understood from the sources during the blind review?
+6. Researcher influence
+Because you first reviewed the sources without seeing our model, you provide an independent reference point.
+Looking at the complete history now, do you see evidence that the final artifact set has been artificially shaped to improve the evaluation scores, rather than to represent the source evidence?
+In particular, consider whether:
+
+* RA/SE appear inflated through forced structures;
+* MKIs appear invented to make benchmark queries answerable;
+* NoDirectMapping, Preservation, SemanticEffect, Conditions, or Steps appear added merely to improve metrics;
+* source evidence has been stretched to fit SMDSL constructs.
+
+If you see no such material evidence, say so explicitly.
+7. Counterfactual blind-model question
+Please answer this explicitly:
+If you were the real modeler performing this case from scratch—given the registered ESLs, knowledge of the Hibernate 6.6.x source platform, the Hibernate 7.0.x target platform, the frozen SMDSL metamodel, and the same evaluation protocol—but without ever seeing our researcher/modeler artifacts, would your independently produced model and migration-knowledge representation be fairly similar to this final v4 result?
+Also answer the equivalent shorter question:
+If the final v4 artifacts had been hidden from you, and after completing your original blind evidence review you were asked to build an SMDSL representation under the same frozen metamodel and evaluation rules, would you expect your resulting model to be semantically substantially similar to this final v4 model?
+Possible answers:
+
+* YES — substantially the same migration understanding
+* MOSTLY YES — minor representational differences only
+* NO — material semantic differences would remain
+
+Explain briefly which parts you would expect to be substantially the same and, if applicable, which parts you might model differently without considering the current artifacts incorrect.
+Do not reopen settled issues unnecessarily
+This is not another correction round unless you discover a genuine material discrepancy between:
+
+1. your original blind understanding, and
+2. the final v4 artifacts.
+
+Do not create new findings merely because another modeling style or decomposition is possible.
+A new issue should be reported only if it would materially affect:
+
+* source fidelity;
+* migration meaning;
+* representational adequacy;
+* benchmark validity; or
+* the fairness of the evaluation.
+
+Required response structure
+BLIND-UNDERSTANDING CORRESPONDENCE
+State whether the final artifacts fairly correspond to your original blind understanding.
+MATERIAL OMISSIONS OR DISTORTIONS
+State None if none remain.
+REPRESENTATIONAL DIFFERENCES ONLY
+List any differences you personally might have modeled differently that do not constitute errors.
+CBQ-01 ALIGNMENT
+State whether the clarified CBQ-01 treatment fairly matches your blind understanding of the Hibernate evidence.
+INDEPENDENCE / CONFIRMATION-BIAS CHECK
+State whether you see evidence that the artifacts were shaped to manufacture favorable evaluation results rather than faithfully encode the evidence.
+COUNTERFACTUAL BLIND-MODEL VERDICT
+Choose exactly one:
+
+* YES — substantially the same migration understanding
+* MOSTLY YES — minor representational differences only
+* NO — material semantic differences would remain
+
+FINAL FREEZE CONFIRMATION
+Choose exactly one:
+
+* CONFIRMED — final artifacts faithfully realize the blind evidence understanding and should remain frozen
+* CONFIRMED WITH MINOR QUALIFICATIONS — freeze remains appropriate
+* NOT CONFIRMED — material blind-vs-model discrepancy remains
+
+Please be strict and independent. The purpose of this final step is to establish that the final Hibernate case is not merely internally consistent, but also fairly represents the model and migration understanding that an independent modeler would reasonably construct from the same ESL evidence, source platform, target platform, and frozen SMDSL metamodel.
+***
+## Does the frozen Hibernate v4 case match my blind-review understanding?
+
+Yes. The model and records you sent are byte-identical to the v4 set I freeze-verified. I compared them against my own notes from the blind review, written before I saw any researcher artifacts, and they fairly realize that independent understanding. I found no material omission or distortion. There are three minor qualifications, none of which changes any count.
+
+### BLIND-UNDERSTANDING CORRESPONDENCE
+
+Every major theme from my blind notes is present, with correct scope and direction:
+
+- **Baselines:** Java 17 and Jakarta Persistence 3.2 are mandatory prerequisites. Hibernate Models replacing Hibernate Commons Annotations is captured.
+- **Jakarta Persistence 3.2 disruption:** the Criteria and EntityGraph generic-type changes, the `Nulls`/`getHibernateNullPrecedence` collision, the SchemaManager bytecode break, and the `Integer` timeout unboxing risk.
+- **Session API:**
+  - `load` is split between `getReference` and `find` with lock options; `get` is deprecated, not removed.
+  - `saveOrUpdate` depends on entity state.
+  - Both cascade constants are covered, plus the full deprecation of Hibernate's `Cascade`/`CascadeType` family.
+  - `LockOptions` is deprecated in favor of direct lock options.
+- **Annotations:**
+  - Each removal is paired with the replacement given in the 7.0 guide or the 6.6 deprecation notes.
+  - `@Target` is split: embedded uses go to `@TargetEmbeddable`, association uses go to JPA `targetEntity`.
+  - `@LazyCollection` is split by mode (TRUE, FALSE, EXTRA).
+  - `@Proxy#proxyClass` has no replacement.
+- **Behavior changes:**
+  - Stricter domain-model validation.
+  - Detached associations under PERSIST now throw `EntityExistsException`.
+  - Refreshing or locking a detached entity is prohibited, with the 6.6 condition that depended on how Hibernate was bootstrapped.
+  - The implicit cascade on `@Id`/`@MapsId` is gone.
+  - StatelessSession now uses the second-level cache and ignores `hibernate.jdbc.batch_size`.
+  - Ambiguous implicit-select queries are rejected; Criteria no longer applies implicit treats while HQL still does.
+  - Native-query temporal results are now java.time types.
+  - SessionFactory naming and JNDI binding changed; `ValidationMode.AUTO` now propagates errors.
+  - Immutable-entity bulk updates throw by default; the `@OrderColumn` UPDATE behavior changed.
+- **DDL and data:**
+  - Timestamp precision (Oracle 9, SQL Server 7) and Oracle binary floats, with the four-step schema migration and the statement that the change is optional.
+  - XML_ARRAY and JSON_ARRAY storage by database, with the Sybase prerequisite.
+  - The portable XML format, with the re-save obligation.
+  - `char(1)` becomes `varchar(1)`.
+- **Compatibility settings:** all six legacy settings are modeled as conditional Preservations, plus `CacheMode.IGNORE`.
+- **Build and integration:** `hibernate-scan-jandex` (standalone applications only), the dropped connection pools and their alternatives, the Maven plugin rewrite and its 7.0 defaults regression (the 7.1 fix is kept as a qualification only), and the removed settings.
+- **Workflow:** the practitioner workflow is kept non-normative, and no automation is claimed, which matches my blind finding that the corpus contains no automation tooling.
+- **Source conflicts and boundary cautions:** each one I recorded blind is now explicitly handled:
+  - NaturalId wording.
+  - `Session#load` overgeneralization.
+  - `@Target` scope.
+  - `SEQUENCE` ambiguity.
+  - Stale Java 11 statement and differing Java lists.
+  - Patch-line scope.
+  - Practitioner divergences.
+
+### MATERIAL OMISSIONS OR DISTORTIONS
+
+None.
+
+Minor, non-material qualifications:
+
+1. **MKI-146 provenance.** My blind note on ESL-060 (the 6.6 deprecated-API report), taken from a summarized page read, recorded only the `load(Class,Object,LockMode)` entry. The other three lock-mode `load` overloads were confirmed through the 6.6 `Session` Javadoc source during my round-2 check. That is the same official content and almost certainly in the generated report, but I did not see it in the registered page itself. No count changes.
+2. **The Evidence Record copy you sent drops the integrity and hash sections and the model hash line.** I verified the hashes myself (model `2fbdf864…`, all CSVs match), but the frozen Evidence Record should carry them.
+3. **Unused positive evidence for MKI-081.** ESL-060's entry for `ALLOW_REFRESH_DETACHED_ENTITY` says it will be removed "with no replacement", which is direct support for this item. You could add ESL-060 to MKI-081's sources. Doing so would raise CBQ-01's QSB from 11 to 12.
+
+Blind-noted material that is correctly left out: the Apache relicensing itself (only its consequences are scored); the `hbm.xml` deprecation (in What's New, not in a registered section); `createQuery(String)` remaining deprecated; and the incubating status of the multi-row StatelessSession operations. All four exclusions are documented in the Evidence Record.
+
+### REPRESENTATIONAL DIFFERENCES ONLY
+
+These are choices I might have made differently; none is an error.
+
+- I might have treated the prohibition on refreshing or locking detached entities (MKI-079/080) as a capability removal, which would put them in CBQ-01. The v4 reading — the operations remain and only the entity states they accept narrow — is equally defensible.
+- I might have given MKIs 077, 118, 121 and 125 explicit ApplicabilityConditions instead of encoding the condition in the feature's identity, keeping SE-1 either way.
+- I might have coded every compatibility setting as SEMANTICALLY_PRESERVED and left the practitioner's "temporary" view as text. Using TEMPORARILY_RETAINED only where the practitioner explicitly says so is a documented, defensible alternative.
+- I might have used coarser granularity in places (the three query-disambiguation paths as one item; the Criteria and EntityGraph generics as one) and a smaller practitioner workflow Strategy.
+- The COMPLEX difficulty on NoDirectMapping is required by the metamodel rather than evidenced. The Evidence Record correctly disclaims it as an effort claim.
+
+### CBQ-01 ALIGNMENT
+
+Yes, it matches.
+
+- My blind notes already treated these eight items as removals without a target counterpart:
+  - `@Persister`: "alternative depends on reason".
+  - `@Proxy`: removed, with only redesign alternatives.
+  - `proxyClass`: explicitly no replacement.
+  - `@SelectBeforeUpdate`: removed; the guide only points to the flush/persist section.
+  - `allow_refresh_detached_entity`: "no replacement".
+  - The built-in connection pools.
+  - `mapping.precedence`.
+  - TeradataDialect.
+- The alternatives I noted blind (fetch strategies, EntityGraph and bytecode laziness for `@Proxy`; Agroal, HikariCP or a custom provider for the pools) are kept separate as approximations, which is how I read them.
+- Removed symbols with direct successors (`@Loader`, `@LazyToOne`, `@LazyCollection`, `@Target`, the Session APIs, and so on) are correctly excluded.
+
+### INDEPENDENCE / CONFIRMATION-BIAS CHECK
+
+I see no material evidence that the artifacts were shaped to manufacture favorable results.
+
+- **Corrections cut both ways.** Unsupported or duplicate items were removed (022, 074, 075, 084, 091, 114), and items were recoded downward (REL coding on 003, 004 and 066; conditions on five MKIs).
+- **Changes that raised scores were evidence-driven:**
+  - The Preservation added for 011 encodes the guide's explicit "same semantic" claim.
+  - The conditions added for 096 and 101 are stated in the sources.
+  - The CBQ-01 expansion follows the rule already used in the frozen Jakarta case. It was my round-1 cross-case recommendation, not a researcher-initiated optimization.
+- **Inflation from REL facets is minimal.** The REL facets added to the newly paired removal items mirror the Jakarta convention and move the SE-2 share by under one point.
+- **One CCR gain came from a legitimate retirement.** CCR rose from 8/12 to 9/12 because MKI-091 was retired as overlapping, and this is disclosed.
+- **No queries were built to be answerable.** No MKIs were invented to answer benchmark queries. CBQ-04 stays empty with AQ-P, and 7 of 8 Core queries plus every Extended query remain Partial.
+
+### COUNTERFACTUAL BLIND-MODEL VERDICT
+
+**MOSTLY YES — minor representational differences only**
+
+What I would expect to come out substantially the same:
+- The 12-concern thematic structure.
+- The mappings for baselines, Session API, annotations, JPA 3.2 API, SPIs, validation, detached and cascade behavior, StatelessSession, query and configuration, build and pools, DDL and data, and workflow.
+- The main construct choices:
+  - Transformations for replacements.
+  - NoDirectMapping plus SUPPORT_REMOVED for removed capabilities.
+  - Conditional Preservations rather than Bridges for compatibility settings.
+  - SemanticEffects for behavior and default changes and for deprecations.
+  - Conditions for database, bootstrap and state predicates.
+  - Mandatory prerequisites for Java 17 and Jakarta Persistence 3.2.
+  - An ordered Strategy for the Oracle schema migration.
+  - All-manual OperatorHelp.
+
+I would expect a similar RA/SE profile, and the same mostly-Partial answerability profile with only CBQ-01 Direct.
+
+Where I might differ: granularity and the borderline items listed under Representational Differences Only. None of these would change the migration semantics.
+
+### FINAL FREEZE CONFIRMATION
+
+**CONFIRMED WITH MINOR QUALIFICATIONS — freeze remains appropriate**
+
+Before archiving the freeze package:
+- Restore the hash and integrity sections in the Evidence Record.
+- Optionally add ESL-060 to MKI-081's sources (CBQ-01 QSB would then be 12).
+- Note that MKI-146's four-overload scope rests on the 6.6 Javadoc content behind ESL-060.
+***

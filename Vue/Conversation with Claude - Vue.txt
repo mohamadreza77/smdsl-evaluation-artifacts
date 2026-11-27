@@ -1,0 +1,2029 @@
+We are now moving from framework understanding to the first real migration case: Vue 2 → Vue 3.
+
+IMPORTANT CONTEXT UPDATE
+I have updated SMDSL_Evaluation_Full.pdf in response to the ambiguities you identified in your previous framework-understanding review (it is now called SMDSL_Evaluation_Full_updated_after_claude.pdf). The UPDATED report currently attached/in the Project context is now the normative specification for this work. Please re-read the relevant “Evaluating SMDSL” / Comparative Evaluation sections carefully and use the updated definitions and rules from that version. Where the updated report differs from your previous interpretation or from ambiguities you previously reported, the UPDATED REPORT supersedes the earlier version and your earlier analysis. Do not spend this response repeating the previous ambiguity audit. If a remaining ambiguity materially prevents you from applying the protocol to Vue, note it briefly; otherwise proceed using the updated specification.
+
+PURPOSE OF THIS STAGE
+This is a BLIND source-understanding stage for the Vue 2 → Vue 3 migration case. I want you to independently understand the Vue migration knowledge contained in the documentation corpus according to the definitions in the updated SMDSL Evaluation report. At this stage, you must form your own source-grounded understanding of:
+Evidence Source Locations / provenance;
+Migration Knowledge Items (MKIs);
+MKI granularity;
+semantic facets;
+Migration Concerns;
+the evidence-derived answers to the frozen Core Benchmark Queries;
+potentially justified Extended Benchmark Queries;
+important source conflicts, qualifications, version conditions, prerequisites, migration strategies, automation evidence, temporary compatibility mechanisms, preservation intent, semantic effects, and cleanup obligations.
+The objective is that, after this stage, you understand the Vue migration corpus deeply enough that I can ask you detailed questions about it and you can independently judge later researcher-created artifacts against the source evidence.
+
+CRITICAL BLINDNESS RULE
+At this stage you have NOT been given, and must NOT request or infer from:
+our Vue MKI inventory;
+our Vue Migration Concern inventory;
+our Evidence Record;
+our semantic-facet coding;
+our Reference Answer Sets;
+our Modeling Decisions;
+our SMDSL Vue model;
+our RA/SE/KC/AQ/MJ results;
+our reported counts;
+our generated analyzer output.
+Those will be exposed later. Do not attempt to guess what our artifacts contain. Your task now is to independently understand the SOURCE CORPUS. Also, you are intentionally NOT being shown the SMDSL metamodel yet. This is deliberate. Under the updated evaluation protocol, migration knowledge, facets, concerns and evidence-derived query answers must first be identified independently of what SMDSL happens to contain. The metamodel will be introduced in the NEXT stage, after this source-grounded understanding has been established.
+VUE CORPUS
+The corpus below is the documentation set we used for the Vue 2 → Vue 3 case. The corpus last visit date was on 2026-11-03.
+For this stage, treat these supplied sources as the evidence universe. Do not broaden the corpus by independently searching for additional Vue migration material. A separate corpus-completeness audit will be conducted later. If a live page has materially changed relative to what appears to be the migration version/context described here, note that fact rather than silently broadening or replacing the source.
+A. Official Vue migration reference corpus
+Main migration material
+Vue 3 Migration Guide — Overview
+https://v3-migration.vuejs.org/
+Migration Build
+https://v3-migration.vuejs.org/migration-build.html
+Breaking Changes Index
+https://v3-migration.vuejs.org/breaking-changes/
+New Framework-level Recommendations
+https://v3-migration.vuejs.org/recommendations
+Dedicated breaking-change pages
+Global API Application Instance
+https://v3-migration.vuejs.org/breaking-changes/global-api
+Global API Treeshaking
+https://v3-migration.vuejs.org/breaking-changes/global-api-treeshaking
+v-model
+https://v3-migration.vuejs.org/breaking-changes/v-model
+key Attribute
+https://v3-migration.vuejs.org/breaking-changes/key-attribute
+v-if vs. v-for Precedence
+https://v3-migration.vuejs.org/breaking-changes/v-if-v-for
+v-bind Merge Behavior
+https://v3-migration.vuejs.org/breaking-changes/v-bind
+.native Modifier Removed
+https://v3-migration.vuejs.org/breaking-changes/v-on-native-modifier-removed
+Functional Components
+https://v3-migration.vuejs.org/breaking-changes/functional-components
+Async Components
+https://v3-migration.vuejs.org/breaking-changes/async-components
+emits Option
+https://v3-migration.vuejs.org/breaking-changes/emits-option
+Render Function API
+https://v3-migration.vuejs.org/breaking-changes/render-function-api
+Slots Unification
+https://v3-migration.vuejs.org/breaking-changes/slots-unification.html
+$listeners Removed
+https://v3-migration.vuejs.org/breaking-changes/listeners-removed
+$attrs includes class & style
+https://v3-migration.vuejs.org/breaking-changes/attrs-includes-class-style
+Custom Elements Interop
+https://v3-migration.vuejs.org/breaking-changes/custom-elements-interop
+KeyCode Modifiers
+https://v3-migration.vuejs.org/breaking-changes/keycode-modifiers
+Events API
+https://v3-migration.vuejs.org/breaking-changes/events-api
+Filters
+https://v3-migration.vuejs.org/breaking-changes/filters
+Inline Template Attribute
+https://v3-migration.vuejs.org/breaking-changes/inline-template-attribute
+$children
+https://v3-migration.vuejs.org/breaking-changes/children
+propsData
+https://v3-migration.vuejs.org/breaking-changes/props-data
+Custom Directives
+https://v3-migration.vuejs.org/breaking-changes/custom-directives
+Data Option
+https://v3-migration.vuejs.org/breaking-changes/data-option
+Attribute Coercion Behavior
+https://v3-migration.vuejs.org/breaking-changes/attribute-coercion
+Transition Classes
+https://v3-migration.vuejs.org/breaking-changes/transition
+Transition as Root
+https://v3-migration.vuejs.org/breaking-changes/transition-as-root
+Transition Group Root
+https://v3-migration.vuejs.org/breaking-changes/transition-group
+Watch on Arrays
+https://v3-migration.vuejs.org/breaking-changes/watch
+Props Default Function this Access
+https://v3-migration.vuejs.org/breaking-changes/props-default-this
+Mount API Changes
+https://v3-migration.vuejs.org/breaking-changes/mount-changes
+VNode Lifecycle Events
+https://v3-migration.vuejs.org/breaking-changes/vnode-lifecycle-events
+B. Official Vue 2 source-platform documentation
+These sources are corroborating source-platform documentation. Use them to understand Vue 2 concepts and semantics where necessary; do not treat ordinary Vue 2 platform facts as migration knowledge merely because they appear here.
+Vue 2 Guide
+https://v2.vuejs.org/v2/guide/
+Vue 2 API
+https://v2.vuejs.org/v2/api/
+Vue 2 Render Functions & JSX
+https://v2.vuejs.org/v2/guide/render-function
+Vue 2 Custom Directives
+https://v2.vuejs.org/v2/guide/custom-directive
+C. Official Vue 3 target-platform documentation
+These sources corroborate target-platform semantics where necessary. Again, distinguish general target-platform knowledge from knowledge that is actually relevant to the Vue 2 → Vue 3 migration.
+Vue 3 Guide — Introduction
+https://vuejs.org/guide/introduction.html
+Vue 3 Application API
+https://vuejs.org/api/application.html
+Vue 3 Reactivity in Depth
+https://vuejs.org/guide/extras/reactivity-in-depth.html
+D. Official automation/tooling evidence
+vuejs/vue-codemod
+https://github.com/vuejs/vue-codemod
+Use this source specifically as evidence concerning migration automation/tool/operator assistance where applicable.
+E. Supplementary practitioner evidence
+These are supplementary sources. They may provide practitioner observations, but they must not override authoritative official documentation unless independently supported.
+“Vue 2 to Vue 3 — a nearly painless approach”
+https://kilian-h.medium.com/vue-2-to-vue-3-a-nearly-painless-approach-d46c13cca63a
+“From Vue 2 to 3: a long journey”
+https://dev.to/nikhilverma/from-vue-2-to-3-a-long-journey-58ff
+
+HOW TO ANALYZE THE CORPUS
+Work through the corpus systematically. Internally build an independent candidate understanding that follows the UPDATED report. In particular:
+1. MKIs
+Use the updated MKI definition and extraction procedure. An MKI must be:
+source-grounded;
+independently meaningful;
+about understanding, planning, performing, or validating the migration;
+one principal migration assertion.
+Split compound migration assertions when their parts could reasonably have different:
+applicability conditions; automation expectations; or consequences.
+Avoid both under-splitting and trivial over-fragmentation. Do not let the future SMDSL representation determine MKI boundaries.
+2. Semantic facets
+Identify applicable semantic facets DURING the MKI extraction stage, from the migration semantics alone. Use only the frozen vocabulary from the updated report:
+SRC, TGT, REL, COND, PRE, AUTO, STEP, BRIDGE, PRES, EFFECT, CLEANUP.
+Do not reason from SMDSL constructs because the metamodel has intentionally not yet been supplied.
+3. Migration Concerns
+Form concerns from the source/domain perspective.
+A Migration Concern should be a semantically coherent group of related MKIs describing one recognizable migration problem, capability, subsystem, or migration objective. Do not create concern boundaries based on how you imagine an SMDSL Mapping might later look.
+4. Benchmark Queries / RAS
+Using the eight frozen CBQs in the UPDATED report, independently understand what the evidence-derived Reference Answer Set should contain for this Vue case. Derive answers from the evidence, not from any hypothetical SMDSL representation. An empty RAS is legitimate. Also note any distinctive Vue migration phenomenon that could reasonably justify an Extended Benchmark Query under the updated EBQ rules. EBQs must arise from evidence/concerns before seeing the concrete model.
+5. Source conflicts and interpretive uncertainty
+Pay particular attention to:
+statements that differ between the index and a dedicated migration page;
+version-specific guidance;
+optional modernization versus required migration;
+compatibility/migration-build behavior;
+temporary mechanisms and cleanup;
+prerequisites versus migration steps;
+automation versus operator assistance;
+preservation of Vue 2 behavior;
+migration strategy alternatives;
+source/target behavioral changes;
+general Vue 3 capabilities that should NOT automatically become migration MKIs.
+Where two interpretations are genuinely defensible, retain that uncertainty rather than silently choosing whichever would later fit SMDSL better.
+
+OUTPUT INSTRUCTION
+Do the detailed analysis carefully, but do not dump the complete extraction into the chat at this stage.
+I do NOT want:
+generated files;
+CSVs;
+Evidence Records;
+a giant MKI table;
+a full concern table;
+a long source-by-source report;
+a proposed SMDSL model;
+RA/SE/KC/AQ/MJ scoring.
+The purpose of this turn is to let you thoroughly absorb the updated protocol and independently understand the Vue migration corpus so that you are prepared for later questions and validation. Do not create downloadable artifacts unless I explicitly request them later.
+After completing your internal analysis, respond only with a concise readiness report in this exact form:
+UPDATED PROTOCOL: understood / blocker
+VUE CORPUS: reviewed / incomplete
+BLIND SOURCE UNDERSTANDING: established / incomplete
+RESEARCHER VUE ARTIFACTS USED: no
+SMDSL METAMODEL USED: no
+MATERIAL BLOCKERS: none, or at most a very short description
+READY FOR NEXT STAGE: yes / no
+Do not reveal the detailed independent extraction yet.
+***
+UPDATED PROTOCOL: understood
+
+VUE CORPUS: reviewed (one supplementary source is missing; details in Material blockers)
+
+BLIND SOURCE UNDERSTANDING: established
+
+RESEARCHER VUE ARTIFACTS USED: no
+
+SMDSL METAMODEL USED: no
+
+MATERIAL BLOCKERS: none. Two points to note:
+
+The supplementary practitioner article "Vue 2 to Vue 3 — a nearly painless approach" (Medium) could not be retrieved; the site returned a client error. Judgements on any MKIs that depend on it will need that article attached.
+All pages were read live on 2026-11-09, not from a 2026-11-03 snapshot, and through an extraction layer rather than raw text. If a later question turns on exact wording, I'll flag it for verbatim checking.
+
+READY FOR NEXT STAGE: yes
+***
+We are now moving to the next stage of the independent cross-check.
+You have already:
+-understood the UPDATED SMDSL evaluation protocol; and
+-independently reviewed the Vue 2 → Vue 3 source corpus without seeing our researcher-created Vue artifacts or SMDSL itself.
+Your blind, source-grounded understanding of the Vue migration should now be considered established and frozen.
+Do NOT retroactively change what you considered an MKI, semantic facet, Migration Concern, source interpretation, or evidence-derived migration fact merely because you are now learning what SMDSL can represent.
+The purpose of this stage is different:
+Understand SMDSL itself, as precisely and completely as possible, before I expose the Vue SMDSL artifacts.
+
+MATERIALS I AM NOW PROVIDING
+I am providing three SMDSL artifacts:
+-The SMDSL paper
+—This explains the motivation, intended concepts, semantics, examples, and intended usage of SMDSL.
+-The SMDSL metamodel figure
+—This is the class/EClass-style diagram showing the major language concepts and their structural relationships.
+-The current core .ecore metamodel
+—This is the machine-readable definition of the current abstract syntax.
+The UPDATED evaluation report already available in the Project context remains the normative specification for the evaluation framework.
+For this stage, treat the attached core .ecore file as the frozen current SMDSL metamodel version against which the Vue case will later be evaluated.
+Please retain that distinction:
+-UPDATED evaluation report: normative evaluation protocol;
+-current .ecore: normative structural definition of the current SMDSL abstract syntax;
+-SMDSL paper: intended semantics, motivation, terminology, and examples;
+-metamodel figure: visual explanatory representation of the language.
+If the paper, figure, and .ecore disagree, DO NOT silently reconcile them. Identify the discrepancy and tell me.
+
+YOUR TASK
+Study all three SMDSL artifacts deeply enough that you develop an accurate working understanding of the language. I want you to internally reconstruct the language at both:
+-structural level — what the metamodel actually permits; and
+-semantic level — what each concept is intended to mean in the software-migration domain.
+Your understanding should be sufficiently precise that, in later stages, you will be able to independently inspect an SMDSL model and determine:
+-what migration knowledge it represents;
+-which parts are genuinely structured;
+-which semantics remain textual;
+-whether a construct is being used according to its intended meaning;
+-whether an alternative representation would also have been plausible;
+-whether some source knowledge has no faithful representation;
+-whether our RA and SE classifications follow from the actual language.
+
+A. RECONSTRUCT THE ABSTRACT SYNTAX
+Internally inspect the .ecore exhaustively. Understand every relevant:
+-EClass;
+-abstract/concrete class distinction;
+-inheritance/generalization relationship;
+-containment reference;
+-non-containment reference;
+-opposite reference, where applicable;
+-attribute;
+-datatype;
+-enumeration;
+-enumeration literal;
+-lower/upper cardinality;
+-required/optional feature;
+-ordered/many-valued feature;
+-default value;
+-constraint encoded in the metamodel, if any.
+Do not infer a constraint that the .ecore does not actually contain. Internally form a complete structural map of how an SMDSL model can be constructed.
+B. RECONSTRUCT THE DOMAIN SEMANTICS
+Using the paper together with the metamodel, understand the intended semantics of every important SMDSL concept. In particular, understand the meaning and intended distinction between concepts such as, where present:
+-Migration;
+-Platform;
+-Feature;
+-Mapping;
+-Correspondence;
+-Transformation;
+-NoDirectMapping;
+-Bridge;
+-Preservation;
+-SemanticEffect;
+-ApplicabilityCondition;
+-PreMigrationRequirement;
+-migration strategy / migration steps;
+-automation concepts;
+-FullAutomation;
+-OperatorHelp;
+-operators;
+-source feature vs target feature;
+-rationale / description / relation / textual attributes;
+-any other current metamodel concepts not listed here.
+Do not assume that the names alone define the semantics. Use the paper's explanations and examples, and check whether the .ecore structurally supports the semantics described in the paper.
+
+C. UNDERSTAND THE SEMANTIC BOUNDARIES BETWEEN SIMILAR CONCEPTS
+This is particularly important for our later Modeling Judgement analysis. Internally determine the intended boundary between concepts that could plausibly be confused, for example:
+-Transformation vs NoDirectMapping;
+-Transformation vs Preservation;
+-Bridge vs Preservation;
+-Bridge vs ordinary target feature/replacement;
+-SemanticEffect vs a source-to-target Correspondence;
+-SemanticEffect vs explanatory rationale/description;
+-ApplicabilityCondition vs PreMigrationRequirement;
+-PreMigrationRequirement vs a first migration strategy step;
+-FullAutomation vs OperatorHelp;
+-one Mapping vs several Mappings;
+-one Correspondence vs multiple finer-grained Correspondences.
+Do not force a sharp distinction if the language specification itself does not provide one.
+If the specification leaves one of these boundaries genuinely unclear, that is exactly something I want you to identify.
+D. DISTINGUISH STRUCTURE FROM TEXT
+Develop a precise understanding of which migration semantics SMDSL represents through:
+-dedicated typed classes/references/enumerations;
+-a typed container whose actual semantics remain encoded in text;
+-only generic descriptive/free-text fields;
+-no apparent construct at all.
+This distinction will later be essential for RA and SE. For example, merely having an ApplicabilityCondition object does not necessarily mean that the semantics of a version expression inside a string are structurally encoded. Similarly, storing an assertion in a description/rationale field is not equivalent to representing that assertion through dedicated migration structure. Do not score RA or SE yet. Simply understand the structural capability of the language.
+
+E. UNDERSTAND WHAT THE LANGUAGE DOES NOT EXPRESS
+Pay equal attention to limitations. Internally identify migration semantics for which the current metamodel appears to have:
+-no dedicated abstraction;
+-only an approximate abstraction;
+-only textual representation;
+-multiple plausible representations;
+-structural representation of existence but not detailed meaning.
+This is not criticism by default. It is necessary knowledge for later evaluation. Do not redesign or extend SMDSL.
+
+F. PAPER ↔️ FIGURE ↔️ ECORE CONSISTENCY CHECK
+Cross-check the three supplied SMDSL artifacts. Look for:
+-concepts described in the paper but missing from the current .ecore;
+-concepts in the .ecore not explained in the paper;
+-renamed concepts;
+-outdated paper concepts;
+-different cardinalities;
+-different containment/reference relationships;
+-enums or attributes whose semantics are unclear;
+-figure elements that do not match the .ecore;
+-concepts whose implementation is structurally weaker or stronger than the prose implies.
+Because the .ecore is the frozen metamodel for the later evaluation, structural evaluation must ultimately reflect what the .ecore actually permits. However, discrepancies with the paper are important because they may affect our understanding of intended semantics.
+G. RELATIONSHIP TO YOUR PREVIOUS BLIND VUE UNDERSTANDING
+You may now reason internally about whether SMDSL appears capable of representing the types of migration phenomena you encountered during your blind Vue reading.
+However, Do NOT yet perform an artifact comparison.
+You have still not seen our:
+-Vue Evidence Record;
+-MKI inventory;
+-Migration Concern records;
+-semantic-facet coding;
+-Modeling Decision records;
+-Vue SMDSL model;
+-RA/SE coding;
+-KC/AQ/MJ calculations.
+Do not try to recreate or guess those artifacts. Most importantly:
+Do not change the source-derived Vue interpretation to make it fit SMDSL.
+
+If something you observed in Vue appears difficult to express in SMDSL, retain that tension. It may later become meaningful RA, SE, or MJ evidence.
+
+H. QUESTIONS / AMBIGUITIES
+After fully studying the materials, identify anything that you genuinely need clarified before you could reliably audit an SMDSL model. I am especially interested in ambiguity concerning:
+-intended semantics of an EClass;
+-distinction between two similar concepts;
+-meaning of an enum value;
+-how a reference should be interpreted;
+-whether some textual attribute has a defined semantic role;
+-granularity expectations;
+-containment/ownership semantics;
+-whether a construct represents migration knowledge or merely annotates it;
+-discrepancies between the paper, figure and .ecore.
+Only ask questions that could materially affect later interpretation or evaluation. Do not invent ambiguity merely to produce questions.
+OUTPUT INSTRUCTION
+Perform the detailed language reconstruction internally. I do not want:
+-a generated file;
+-a rewritten metamodel;
+-a long class-by-class dump;
+-a giant table;
+-a proposed Vue model;
+-RA/SE scoring;
+-a comparison against our Vue artifacts;
+-a redesign of SMDSL.
+I want you to retain a detailed internal working model of SMDSL for the later audit. Your visible response should contain only:
+SMDSL PAPER: understood / blocker
+METAMODEL FIGURE: understood / blocker
+CORE ECORE: understood / blocker
+FROZEN METAMODEL FOR LATER EVALUATION: confirmed
+PAPER–FIGURE–ECORE CONSISTENCY: consistent / minor discrepancies / material discrepancies
+BLIND VUE UNDERSTANDING MODIFIED TO FIT SMDSL: no
+READY TO AUDIT RESEARCHER ARTIFACTS: yes / no
+Then include:
+Clarifications needed before artifact audit
+List only genuinely material questions or ambiguities.
+For each one use:
+Q1 — [short title]
+What I understand:
+What is unclear:
+Why it could affect the later audit:
+If there are no material ambiguities, write:
+Clarifications needed before artifact audit: none.
+Do not expose your detailed internal reconstruction unless I explicitly ask for it later.
+***
+We are now ready for the main independent audit. You currently have two deliberately separated bodies of understanding:
+STATE 1 — Independent Vue migration understanding
+You independently reviewed the frozen Vue 2 to Vue 3 documentation corpus before seeing SMDSL or any researcher-created Vue artifacts.
+STATE 2 — Independent SMDSL understanding
+You subsequently studied the SMDSL paper, metamodel figure, and frozen `SMDSL.ecore`, without seeing our Vue Evidence Record or concrete Vue model.
+Those two states were intentionally established independently. The question for this stage is now:
+Did we correctly connect State 1 to State 2?
+
+More concretely:
+Did we understand the Vue migration documentation correctly, extract the important migration knowledge correctly and at the appropriate granularity, organize it according to the definitions in the evaluation protocol, and then represent and evaluate that knowledge in SMDSL consistently and faithfully?
+
+I am now attaching the researcher-created Vue artifacts. Treat these artifacts as claims to audit, not as authoritative evidence. The authoritative migration evidence remains the frozen Vue documentation corpus you already reviewed. The updated SMDSL Evaluation Report remains the normative evaluation protocol. The frozen `SMDSL.ecore` remains the normative structural definition of SMDSL for this evaluation.
+
+0. CLARIFICATIONS TO YOUR PREVIOUS SMDSL QUESTIONS
+Before auditing the artifacts, use the following clarifications as the intended interpretation for this evaluation. These clarifications do not change your previous blind Vue understanding. They clarify how the current SMDSL language is intended to be interpreted.
+Q1 — Bridge mechanisms and Transformation + Bridge
+A Transformation and a Bridge answer different questions. A Transformation represents how a source capability is intended to be realized in the target. A Bridge represents a temporary mechanism or intermediate state that enables compatibility, coexistence, or staged migration. A Preservation identifies what remains available/stable; the Bridge identifies the mechanism enabling that temporary state.
+A bridge-associated Feature should belong to the Platform that actually provides/owns that mechanism in the modeled migration context. It is therefore not a rule that every bridge feature must be a target-platform feature, although many compatibility mechanisms naturally belong to the target ecosystem. The recurring Transformation + Bridge pattern is intentional when both facts exist:
+-there is a source→target realization; and
+-a temporary mechanism is used to get there.
+They are complementary rather than duplicate representations. A Bridge by itself may faithfully represent an MKI whose principal migration fact is simply the existence/use of that temporary compatibility mechanism. However, if the MKI also contains an essential source→target realization, the Bridge alone does not encode that realization. Therefore, do not automatically require Transformation + Bridge for every bridge-related MKI. Judge what migration semantics the particular MKI contains.
+Q2 — Operator, MIX/MANUAL, difficulty, and automated tools
+For the purposes of the current language:
+Operator represents an actor/role responsible for migration intervention, principally human/operator involvement. It should not be interpreted as the automation tool itself.
+The automation classifications have the following intended meanings:
+FullAutomation: the transformation is expected to be realizable automatically without substantive human migration judgement/intervention.
+OperatorHelp / MIX: automation/tool support exists, but human/operator judgement or intervention is still required for some part of the migration.
+OperatorHelp / MANUAL: the realization is essentially manual/operator-driven rather than completed through automation.
+NoDirectMapping: this is not merely another level of manual effort. It means that no direct target realization exists; approximation/redesign/manual handling may therefore be necessary.
+`difficulty = EASY/COMPLEX` is a coarse modeler-assigned classification of the complexity of realizing the migration. It is not an empirically measured time/effort metric. A tool such as a codemod can justify FullAutomation even though FullAutomation has no Operator reference. The identity of the supporting tool may be documented in the associated evidence, rationale, Strategy/Steps, or other descriptive context. The current core metamodel does not provide a dedicated tool reference on FullAutomation. Therefore, absence of a tool-reference field on FullAutomation should be treated as a language limitation where tool identity is an essential piece of migration knowledge, not as evidence that FullAutomation cannot represent automated migration.
+Q3 — Meaning of “no direct target equivalent”
+Use NoDirectMapping specifically when the source capability has no direct target equivalent.
+An empty `targetFeature` combined with OperatorHelp does not, by itself, mean NoDirectMapping. NoDirectMapping is the dedicated semantic classification for that situation. If the documentation provides a concrete replacement/realization, model it as a normal Transformation to that target feature, with FullAutomation or OperatorHelp as appropriate. If a source capability is removed with no target replacement, a Transformation classified as NoDirectMapping, with the target omitted, is the intended structural representation of that source→target mismatch. A SemanticEffect such as `SUPPORT_REMOVED` may additionally record the consequence of the removal when that consequence is migration-relevant.
+Thus:
+-NoDirectMapping = relation/mismatch: there is no direct target realization.
+-SUPPORT_REMOVED SemanticEffect = consequence: support/capability is removed.
+-They can coexist where both meanings are present.
+Q4 — ApplicabilityCondition polarity
+Interpret `ConditionPolarity` as the status of the correspondence under the condition described by `expression`:
+-REQUIRED: when the expression/context holds, the correspondence is required/applicable.
+-OPTIONAL: when the expression/context holds, the correspondence is available/optional rather than mandatory.
+-ABSENT: under the described context, the correspondence/capability is absent or does not apply.
+The paper's use of the word “relevant” is generic explanatory prose, not an additional fourth enum literal. The important limitation is intentional and should remain visible during evaluation:
+`expression` is free text.
+Therefore the existence/polarity of an applicability condition is structurally represented, but detailed predicates such as:
+`target version >= 3.5`
+remain textual.
+When that detailed predicate is essential to the COND facet, this distinction matters for SE.
+Q5 — BridgeEffectScope and EffectKind
+The enums are single-valued because the current metamodel provides one selected literal. Treat the selected value as the principal scope/effect represented by that particular model element. Do not invent additional semantics simply to make an MKI appear fully represented. If source evidence contains two genuinely distinct semantic effects, they may be represented as separate SemanticEffect elements where appropriate. If one single fact inherently requires two orthogonal BridgeEffectScope dimensions that the single-valued enum cannot simultaneously represent (for example both migration-wide extent and runtime-only phase), select the most appropriate primary literal according to the modeled intent and retain the remaining meaning in rationale/description. That situation is a legitimate representational limitation and/or Modeling Decision and may affect RA/SE. Do not hide it. For this evaluation, interpret:
+SUPPORT_EXTERNALIZED = support that existed within/directly through the source platform is no longer provided as part of the target platform's core support and instead must be obtained or handled through an external component, library, tool, service, or equivalent external mechanism. Again, if the evidence contains more meaning than the single enum can express, preserve that fact during evaluation rather than forcing an optimistic classification.
+Q6 — Model Region and globally contained elements
+For Knowledge Consolidation, a Model Region is counted in terms of top-level SMDSL `Mapping` regions. Platform Features, Operators, and PreMigrationRequirements that are stored globally/outside a Mapping do not each create additional Model Regions. They are supporting/global model elements and are neutral to the MR count.
+Therefore:
+-a concern represented through one Mapping does not become MR > 1 merely because its correspondences reference Platform Features or Operators;
+-a PreMigrationRequirement does not automatically create another region.
+MR measures fragmentation across the model's top-level Mapping organization, not raw EMF containment locations of every referenced object. If an important concern/MKI is represented only by global elements and has no meaningful association with a Mapping, flag this as a KC edge case rather than inventing a Mapping region. Do not count every external reference as another region.
+Q7 — ModelElementIDs
+`ModelElementIDs` in the Evidence Record refer to the stable `xmi:id` values used in the serialized concrete SMDSL model. They are not Ecore ID EAttributes and are not names. For example, IDs such as:
+`_map0012`
+`_c0067`
+`_f0171`
+are intended to identify exact serialized model elements. When checking RA, SE, KC, and other relationships, use these identifiers to trace:
+Evidence Record → concrete model element
+If any Evidence Record identifier does not resolve uniquely in the supplied concrete model, report it as a referential-integrity issue.
+Q8 — Strategy/Steps and `Transformation.relation`
+Do not create a meaningless/dummy Transformation merely to obtain a container for a Strategy. A Strategy belongs to a genuine Transformation and represents the ordered realization procedure for that transformation. If migration guidance is purely preparatory and occurs before the main source→target realization, use PreMigrationRequirement rather than manufacturing a Transformation. However, a workflow stage such as migration to an intermediate baseline can legitimately be represented as a Transformation when it actually describes a migration from one identifiable source state/capability to another target/intermediate state. In that situation the Strategy is legitimately hosted by that Transformation. `Transformation.relation` is intentionally free text. It may describe the nature of the migration relation (e.g. replacement, rename, decomposition, merge, rewrite, etc.) but the current core metamodel does not provide a controlled enumeration for those relation kinds. Therefore, when the exact relation kind is migration-essential, its presence in `relation` remains textual semantics rather than a first-class typed relation taxonomy. This can legitimately affect SE.
+
+1. MATERIALS NOW PROVIDED
+I am attaching the current canonical researcher-created artifacts for the Vue 2 → Vue 3 case. These may include:
+Evidence Record (it is a human-readable Markdown rendering including all records i.e. structured CSV versions plus semantic-facet coding, computed RA/SE/KC/AQ/MJ results);
+Source Register;
+MKI Record;
+Migration Concern Record;
+Benchmark Query / RAS Record;
+Modeling Decision Record;
+Vue SMDSL concrete model;
+generated analysis/output where applicable.
+If both CSV and Markdown versions contain the same dataset:
+Treat the CSV/structured records as the canonical data and the Markdown as a human-readable rendering.
+
+If duplicate artifact versions are supplied, use the clearly latest/final version. If you cannot determine which version is canonical, report that as a blocker rather than silently mixing versions. Do NOT modify any supplied artifact. Do NOT generate replacement files.
+
+2. CENTRAL AUDIT QUESTION
+The central question is:
+Did we connect the migration evidence to the SMDSL representation correctly?
+
+Specifically determine whether:
+-we understood the Vue migration documentation correctly;
+-our MKIs faithfully reflect the source evidence;
+-we have omitted any important migration knowledge inside the frozen corpus;
+-we added claims not actually supported by the corpus;
+-our MKIs follow the report's MKI definition;
+-MKIs are at the appropriate granularity;
+-semantic facets were identified correctly and independently of SMDSL;
+-Migration Concerns follow their definition and have reasonable boundaries;
+-CBQ Reference Answer Sets correctly represent the evidence-derived answers;
+-EBQs, if present, genuinely arise from distinctive Vue migration phenomena;
+-Modeling Decisions capture actual non-trivial representational choices;
+-the concrete SMDSL model faithfully realizes the extracted knowledge;
+-our RA/SE/KC/AQ/MJ classifications follow the frozen evaluation protocol;
+-all calculations and trace links are fairly reproducible.
+The purpose is validation, not finding faults for their own sake. If our artifact and your blind extraction differ, determine which is better supported by the evidence. Do not automatically prefer your earlier extraction. Do not automatically prefer ours.
+
+3. AUDIT ORDER
+Please audit in the following order so that later evaluation results cannot influence earlier evidence judgements.
+A. Evidence and source understanding
+Compare our interpretation against the authoritative frozen source corpus you previously reviewed.
+Check for:
+-factual inaccuracies;
+-important omitted migration statements;
+-contradictions with the source;
+-unsupported inferences;
+-version/context mistakes;
+-optional modernization presented as mandatory migration;
+-general Vue 3 platform knowledge incorrectly treated as migration knowledge;
+-migration knowledge incorrectly dismissed as general platform knowledge;
+-source conflicts that we silently resolved;
+-practitioner evidence overriding official evidence without justification.
+For every suspected omission, identify the exact source evidence supporting it.
+B. ESL 
+Check whether:
+-every MKI has appropriate evidence provenance;
+-ESLs point to relevant supporting locations;
+-evidence cited actually supports the corresponding assertion;
+-multiple sources are preserved where necessary;
+-conflicting official evidence is visible;
+-any ESL is being used for a claim it does not support.
+Do not perform the later external corpus-completeness search yet. This stage asks only whether we correctly used the frozen corpus.
+C. MKI completeness and granularity
+For every MKI, independently check:
+-Correctness
+—Does the MKI accurately state migration knowledge supported by the evidence?
+-Migration relevance
+—Is it actually a migration assertion rather than ordinary Vue 2/Vue 3 platform knowledge?
+-Granularity
+—Does it contain one principal migration assertion?
+Note splitting rule:
+Split a compound assertion when its parts could reasonably have different:
+applicability conditions;
+automation expectations; or
+consequences.
+Also look for:
+-under-splitting;
+-over-fragmentation;
+-duplicate MKIs;
+-substantially overlapping MKIs;
+-MKIs that should reasonably be merged;
+-evidence-grounded statement vs modeler-added interpretation being mixed together.
+For every disagreement classify it as:
+-Clear researcher error
+-Clear prior-Claude extraction error
+-Defensible alternative granularity
+-Defensible alternative interpretation
+-Insufficient evidence to adjudicate
+Do not count a defensible alternative as an error.
+D. Semantic-facet audit
+For each MKI, verify applicable facets independently from the migration semantics:
+SRC
+TGT
+REL
+COND
+PRE
+AUTO
+STEP
+BRIDGE
+PRES
+EFFECT
+CLEANUP
+Check especially for:
+-missing facets;
+-facets added only because an SMDSL construct exists;
+-REL vs EFFECT confusion;
+-PRE vs STEP confusion;
+-BRIDGE vs PRES confusion;
+-optional modernization represented as migration relation;
+-automation/tool evidence interpreted too strongly.
+Facet presence is evidence-derived. SE-2/1/0 comes later.
+E. Migration Concern audit
+Check each Migration Concern against the protocol:
+a semantically coherent source/domain-driven group of related MKIs describing one recognizable migration problem, capability, subsystem, or migration objective.
+
+Check:
+-whether every concern is coherent;
+-whether boundaries are too broad or too narrow;
+-whether MKIs belong to the assigned concern;
+-whether important concerns are missing;
+-whether two concerns should reasonably be one;
+-whether one concern should reasonably be divided.
+Again, distinguish error from defensible alternative organization.
+F. Benchmark Query and RAS audit
+For every frozen CBQ:
+-independently derive what the evidence says;
+-compare that with our RAS;
+-verify every referenced MKI;
+-identify missing RAS items;
+-identify unsupported extra RAS items;
+-verify any answer attributes/tuples;
+-verify contributing ESLs;
+-recompute QSB.
+Remember:
+-RAS is evidence-derived;
+-it must not be reconstructed from the SMDSL model;
+-a valid RAS may be empty;
+-under the protocol. an empty RAS is not assigned AQ-D/P/N and is excluded from Q.
+For each EBQ, additionally determine whether it is genuinely justified by a distinctive Vue migration phenomenon and was not selected merely because SMDSL happens to answer it conveniently.
+
+4. NOW AUDIT THE CONNECTION TO SMDSL
+Only after completing Sections A–F should you assess how we modeled that knowledge.
+G. Modeling Decisions
+Audit every recorded MD. An MD exists when there was a substantive choice between more than one plausible SMDSL representation.
+Check for:
+-genuine MDs;
+-trivial edits incorrectly counted as MDs;
+-significant representational choices that were not recorded;
+-repeated decision patterns;
+-cases affected by the clarifications Q1–Q8 above.
+Remember:
+one Modeling Decision is counted per decision, even if that decision concerns multiple MKIs.
+
+Do not interpret MDD as measured difficulty/time.
+H. SMDSL model realization
+For every MKI, use its `ModelElementIDs` to inspect what the concrete model actually contains. Ask:
+Does this model structure faithfully represent the migration meaning of this MKI?
+
+Check:
+-correct correspondence type;
+-source feature;
+-target feature(s);
+-automation degree;
+-conditions;
+-strategy/steps;
+-Bridge;
+-Preservation;
+-SemanticEffect;
+-PreMigrationRequirement;
+-nested correspondences;
+-textual rationale/relation;
+-other linked constructs.
+Look for:
+-construct misuse;
+-missing representation;
+-forced closest-fit representation;
+-representation stronger than the evidence supports;
+-essential semantics hidden only in prose;
+-multiple plausible modelings that should have created an MD.
+
+5. RECOMPUTE THE FIVE EVALUATION DIMENSIONS
+Do not trust our reported classifications or totals.
+Recompute them from the underlying evidence and model.
+I. Representational Adequacy — RA
+For each MKI independently determine:
+RA-F (requires the MKI's migration meaning to be represented structurally; text may elaborate but must not carry required migration meaning)
+RA-P (means some migration meaning remains textual, approximate, or structurally absent)
+RA-T (means the assertion survives essentially only through generic text)
+RA-U (means faithful representation would require metamodel extension, construct misuse, or material distortion)
+Compare your classification with ours.
+J. Structural Explicitness — SE
+For every applicable semantic-facet occurrence independently determine:
+SE-2
+SE-1
+SE-0
+Use the frozen facet inventory established from evidence. Pay particular attention to:
+-ApplicabilityCondition.expression;
+-Transformation.relation;
+-Bridge scope;
+-SemanticEffect kind;
+-automation classifications;
+-source/target realization semantics.
+K. Knowledge Consolidation — KC
+Recompute:
+-Source Dispersion (SD);
+-Model Region count (MR);
+-Consolidated status;
+-CCR.
+MR counts fragmentation across top-level Mapping regions. Check whether any MR > 1 is legitimate semantic decomposition rather than automatically a weakness.
+L. Analytical Queryability — AQ
+For every non-empty CBQ/EBQ RAS independently assign:
+AQ-D
+AQ-P
+AQ-N
+Use the concrete frozen SMDSL model, not analyzer implementation availability. A query is AQ-D only when the complete RAS and all requested answer attributes are structurally recoverable. AQ-P applies when at least one required part:
+-requires textual interpretation; or
+-is absent from the model while other useful structural recovery remains possible.
+AQ-N applies when the requested answer cannot be structurally recovered.
+Also independently recompute QSB. 
+M. Modeling Judgement — MJ
+Recompute:
+-number of valid Modeling Decisions;
+-MDD = MD / N_MKI;
+-recurring MD patterns.
+Identify:
+-over-counted MDs;
+-missed MDs;
+-recurring semantic ambiguity.
+MDD is frequency of representational judgement, not measured effort/difficulty and not automatically a language defect.
+
+6. REFERENTIAL AND ARITHMETIC INTEGRITY
+Independently check:
+-all MKI IDs;
+-Concern IDs;
+-ESL IDs;
+-Query IDs;
+-Modeling Decision IDs;
+-`ModelElementIDs`;
+-`xmi:id` resolution;
+-cross-file references;
+-counts;
+-denominators;
+-percentages;
+-aggregate statistics.
+Do not assume our summary numbers are correct. If the Markdown and structured CSV disagree, report the disagreement and use the canonical structured record.
+
+7. ISSUE CLASSIFICATION
+For every substantive finding use:
+Issue ID
+Category
+Severity: Major / Moderate / Minor / Uncertain
+Confidence: High / Medium / Low
+Affected IDs/artifacts
+Source evidence
+What our artifact says
+What the evidence/model supports
+Why they differ
+Classification: researcher error / Claude blind-extraction error / defensible alternative / unresolved
+Recommended action
+Metric impact: none / specify exactly what changes
+Use:
+-Major
+Could materially change:
+—migration knowledge inventory;
+—concern structure;
+—significant evaluation classifications;
+—metrics;
+—or overall conclusions.
+-Moderate
+Substantive localized issue, but unlikely to change the overall case conclusion.
+-Minor
+Provenance precision, wording, formatting, isolated coding, or another non-substantive issue.
+-Uncertain
+Requires researcher/domain-expert adjudication because multiple readings remain genuinely defensible.
+Do not maximize the number of issues. A result with few or no serious problems is acceptable if supported by the audit.
+
+8. REQUIRED OUTPUT
+Do not generate files. Report the audit directly in this chat.
+Organize the response as follows:
+A. Executive validation verdict
+Answer immediately:
+-Did we substantially understand the Vue migration correctly?
+-Are there any major omissions or inaccuracies?
+-Are the MKIs substantially complete?
+-Are they generally at the correct granularity?
+-Are the Migration Concerns consistent with their definition?
+-Is evidence separated appropriately from interpretation?
+-Does the SMDSL model generally represent the extracted knowledge faithfully?
+-Are the evaluation classifications reproducible?
+Then assign one preliminary overall verdict:
+Validated with no material reservations
+Validated with minor/localized corrections
+Validated with moderate qualifications
+Material rework required
+B. Major findings
+Only Major issues. If none, explicitly say:
+No Major issues identified.
+C. Moderate findings
+D. Minor findings
+Do not spend excessive space on cosmetic issues.
+E. Defensible alternative interpretations
+These are NOT errors. List cases where your blind interpretation and ours differ but both are reasonably supported.
+F. MKI omission/completeness audit
+Give specifically:
+-clearly missing MKIs;
+-questionable omissions;
+-unsupported extra MKIs;
+-duplicates;
+-over-split MKIs;
+-under-split MKIs.
+Do not dump the entire valid MKI inventory. Only report disagreements/issues.
+G. Migration Concern audit
+Again, report disagreements/issues rather than reproducing all valid concerns.
+H. Facet audit
+Only disputed or incorrect facet assignments.
+I. Model realization / Modeling Decision audit
+Report representational problems, missing MDs, invalid MDs, and important recurring patterns.
+J. RA / SE audit
+Provide:
+Measure | Researcher result | Your recomputed result | Difference
+Then explain only disagreements.
+K. KC audit
+Same principle.
+L. AQ / RAS / QSB audit
+Same principle.
+M. MJ audit
+Same principle.
+N. Referential/arithmetic integrity
+O. Proposed corrections
+Give a concise ordered list of only the changes you believe should actually be made. Separate:
+-clear corrections
+-optional/defensible alternatives
+Do not recommend changing artifacts merely to match your earlier blind extraction.
+P. Final answers
+Answer each explicitly:
+-Did the researcher substantially understand the Vue migration documentation correctly?
+-Have any major/important migration facts in the frozen corpus been omitted?
+-Are the extracted MKIs faithful to their sources?
+-Are the MKIs generally at the granularity required by the evaluation protocol?
+-Are the semantic facets correctly evidence-derived?
+-Are the Migration Concerns consistent with their definition?
+-Are the RASs evidence-derived and substantially complete?
+-Does the concrete SMDSL model faithfully represent the extracted migration knowledge?
+-Are Modeling Decisions being used according to their definition?
+-Are RA, SE, KC, AQ and MJ coded consistently with the protocol?
+-Are there any contradictions, inaccuracies, unsupported interpretations, or methodological violations that could materially affect the results?
+-Would correcting the issues you identified materially change the conclusions of the Vue case?
+End with:
+OVERALL INDEPENDENT AUDIT VERDICT
+Choose exactly one:
+-Validated with no material reservations
+-Validated with minor/localized corrections
+-Validated with moderate qualifications
+-Material rework required
+Then justify the verdict in no more than two paragraphs.
+IMPORTANT FINAL RULES
+-Do not browse for new Vue migration sources during this audit.
+-Do not broaden the frozen corpus.
+-Do not silently alter your previous blind understanding.
+-If your previous blind extraction was wrong, say so explicitly.
+-Do not treat disagreement as researcher error when both interpretations are defensible.
+-Do not reward SMDSL for storing information in generic prose.
+-Do not force migration knowledge into the closest-looking SMDSL construct.
+-Do not use our reported counts as evidence that our coding is correct.
+-Preserve the distinction between evidence, interpretation, modeling, and evaluation.
+-Be critical but not adversarial.
+The goal is to determine whether the artifacts are defensible, faithful, complete enough, and reproducible, not to manufacture findings.
+***
+The records are internally consistent arithmetically. Next I'll test whether each coded SE level has a matching construct among the elements each MKI links to.
+
+The CBQ reference answer sets are effectively facet filters, so facet errors carry straight into them. Next I'll confirm the Markdown rendering matches the CSVs and check the remaining ER details.
+
+A. Executive validation verdict
+
+Did you substantially understand the Vue migration correctly?
+Yes. I checked all 122 MKI statements against what I read in the frozen corpus. One is factually inaccurate (MKI-065). The rest are accurate, or accurate with minor omitted qualifiers. You handled the one official-source conflict (the index says vnode-, the dedicated page says vue:) transparently, citing both locations and recording MD-015.
+
+Are there any major omissions or inaccuracies?
+
+There is no major inaccuracy.
+There is one systematic problem. Automation and tooling evidence is attached inconsistently. Several MKIs carry an AUTO facet with no automation source cited. Several codemod/ESLint-supported items carry none. This distorts CBQ-04.
+There is also a cluster of moderate omissions from the Migration Build page (feature-compatibility categories, the TypeScript shim step, tooling and version prerequisites) and from the codemod README (its ordered migration path).
+
+Are the MKIs substantially complete?
+Substantially, yes. All dedicated breaking-change pages and index-only items are covered.
+
+Are they generally at the correct granularity?
+Generally, yes. There is one duplicate pair (MKI-026/058), a few defensible under-splits, and one defensible over-split (MKI-017–021).
+
+Are the Migration Concerns consistent with their definition?
+Mostly. MC-12 is grouped by modeling status ("preserved/optional") rather than by migration problem. MC-01 and MC-11 are broad or heterogeneous, which is defensible.
+
+Is evidence separated appropriately from interpretation?
+Yes, with a few statements (MKI-100, MKI-123) that embed a modality inference that is reasonable but interpretive.
+
+Does the SMDSL model generally represent the extracted knowledge faithfully?
+Generally, yes. The main exceptions:
+
+10 of 12 NoDirectMapping transformations also assert a targetFeature, which contradicts clarification Q3.
+Some automation degrees in the model are stronger than the evidence.
+Two eligibility conditions use the wrong polarity.
+Several MKI→element trace links point to unrelated elements or miss the element that actually represents the MKI.
+
+Are the evaluation classifications reproducible?
+
+The arithmetic is fully reproducible: every count, SD, MR, QSB, median and MDD recomputes exactly, and every ID resolves.
+The SE coding is not reproducible as a rule. About 30 facet occurrences are coded SE-1 although no construct in the linked model elements identifies that facet. Under the protocol these are SE-0.
+
+Preliminary verdict: Validated with moderate qualifications
+
+B. Major findings
+
+AUD-01: AUTO facets and the CBQ-04 reference answer set are not consistently derived from evidence
+
+Category: Unsupported inference / possible omission / methodological inconsistency
+Severity: Major. Confidence: High that citations are missing; Medium on each individual addition.
+Affected: 18 AUTO-faceted MKIs; CBQ-04; model complexity elements.
+Source evidence:
+Only 4 of the 18 AUTO-faceted MKIs cite the tooling source ESL-045 (MKI-114, 118, 119, 095).
+MKI-030, 031, 037, 047 and 087 cite only pages that contain no automation statement (ESL-008, 009, 014, 005).
+For async components, the codemod README marks RFC26 "codemod not started". That is evidence against automation for MKI-047.
+The README lists implemented transformations that have no AUTO facet anywhere: new-vue-to-create-app (MKI-012/016), remove-production-tip (MKI-025), remove-vue-set-and-delete (MKI-029), vuex-v4 (MKI-090), vue-router-v4 (MKI-088).
+The README also lists ESLint-detectable rules for filters, the events API, inline-template and transition-as-root (MKI-075, 072, 077, 083).
+What the artifact says: CBQ-04 RAS has 18 items, rationale "includes only evidence-grounded automation/tool-support items", AQ-D.
+What the evidence supports:
+Roughly 5 RAS items lack cited automation evidence.
+Roughly 5–9 evidence-supported items are missing.
+The model has the same problem in the other direction:
+FullAutomation on _c0016 (Vue.observable) and _c0068 (JSX) has no supporting evidence in the corpus.
+FullAutomation on _c0028 (keyCode) conflicts with the documented manual event.key fallback for some characters.
+Steps _s0001 and _s0002 are typed A (automated) although the guide describes manual configuration.
+Why they differ: AUTO appears to have been assigned from the existence of migration-build compat flags, or by modeler judgement. When the aggregate MKI-096 was retired, its evidence was not redistributed to the atomic MKIs.
+Classification: Researcher error.
+Recommended action:
+Re-derive AUTO for each MKI from ESL-045 and from any explicit tooling statements on the guide pages.
+Cite ESL-045 wherever it is used.
+Rebuild the CBQ-04 RAS.
+Record an MD for each automation degree in the model that is not grounded in evidence, or downgrade it.
+Metric impact: CBQ-04 RAS membership and QSB change, and ESL-045 joins many contributions. The AUTO facet count changes by roughly −5/+5–9. CBQ-04 should be AQ-P, not AQ-D (see AUD-10).
+
+AUD-02: SE-1 coded where no construct identifies the facet (systematic)
+
+Category: Methodological inconsistency
+Severity: Major. Confidence: High.
+Affected: About 30 facet occurrences. A script checked each one against the elements in that MKI's ModelElementIDs.
+EFFECT:1 with no SemanticEffect linked or present (20): MKI-107, 004, 005, 016, 027, 045, 051, 053, 058, 059, 060, 063, 068, 072, 076, 080, 082, 083, 095, 102.
+STEP:1 with no Strategy/Step (8): MKI-012, 013, 024, 041, 119, 057, 077, 082.
+PRE:1 with no PreMigrationRequirement (6): MKI-041, 053, 059, 088, 091, 095.
+COND:1 with no condition element (1): MKI-045.
+REL:2 carried only by a SemanticEffect (2): MKI-025, MKI-039.
+Protocol: SE-1 means "the model explicitly records that the facet exists". SE-0 means the facet "survives only in generic prose".
+Text inside Transformation.relation or a NoDirectMapping rationale does not identify an EFFECT or STEP facet structurally.
+Under Q3, a SUPPORT_REMOVED SemanticEffect records a consequence, not a migration relation.
+What the artifact says: SE-2 = 294, SE-1 = 96, SE-0 = 9 (2.3%).
+What the evidence/model supports: about 291 / 62 / 40 out of 393 (SE-0 about 10.2%). Recount in J.
+Classification: Researcher error.
+Recommended action: Apply the SE-1 rule literally: a typed element must exist and be linked. Note that two cases are trace errors, not coding errors:
+MKI-015 should link Bridge _c0002 and condition _cond0035.
+MKI-065 should link _c0044 and condition _cond0024.
+Metric impact:
+The headline "2.3% unstructured" becomes about 10%. "Prose inside a model" is understated.
+RA is barely affected, because these MKIs are already RA-P.
+C. Moderate findings
+
+AUD-03: Migration Build page and codemod-README omissions
+
+Category: Possible omission
+Severity: Moderate. Confidence: High on presence in the source, Medium on importance.
+Source evidence (ESL-003/004/045):
+(a) Feature compatibility categories. "Incompatible — fix upfront, or errors are likely": GLOBAL_MOUNT_CONTAINER, CONFIG_DEVTOOLS, v-if/v-for precedence, v-if same key, template key placement, SFC functional. Also the "partially compatible" and "compat only" categories. These define what the bridge does not preserve. MKI-002 says only "most" APIs.
+(b) TypeScript shim (workflow step 4). TypeScript users must add a *.d.ts declaring the vue default export, and it must contain a top-level import or export.
+(c) Tooling prerequisites (step 1). vue-loader ^16, or vue upgrade for Vue CLI, or Vite with vite-plugin-vue2. Also vue ^3.1.0 (step 2). _pmr0004 exists in the model, but no MKI states this.
+(d) Step 5 gate. Fix compile-time errors before switching the compiler to Vue 3 mode.
+(e) Codemod README's ordered migration path. eslint-plugin-vue@7 with vue3-essential → eslint --fix → codemods → install → compat build → fix warnings.
+Classification: Researcher omission.
+Recommended action:
+Add (a), (b), (c) and (e) as MKIs.
+(d) can be one MKI.
+The 12-step workflow could be represented more faithfully (the Strategy currently has 5 coarse steps).
+Metric impact:
+N_MKI +4–6.
+CBQ-02 RAS gains the TypeScript condition.
+CBQ-03 RAS gains (b), (c) and (d).
+CBQ-08 RAS gains (e).
+The preservation scope behind CBQ-06 is qualified by (a).
+EBQ-05 gains vue ^3.1.0.
+
+AUD-04: NoDirectMapping with targetFeature set, and approximations without evidence
+
+Category: Construct misuse / representation stronger than the evidence
+Severity: Moderate. Confidence: High.
+Affected: _c0048, _c0051–_c0056, _c0058, _c0080, _c0081 (10 of 12 NoDirectMapping elements).
+What the model contains: each of these sets targetFeature to the same element as possibleApproximation.
+Q3: "removed with no target replacement → NoDirectMapping, with the target omitted."
+Approximations with no evidence:
+Vue.util → "tree-shakable named exports" (the source only says private/unavailable).
+config.silent → app.config.
+Self-listening via $on → "external event emitter". The source says there is no migration path.
+Classification: Researcher error, as a recurring pattern with no MD.
+Recommended action: Omit targetFeature on NoDirectMapping elements. Keep possibleApproximation only where the corpus names an approximation.
+Metric impact: None on the counts. Model faithfulness improves. MKI-073 becomes RA-P (see AUD-12).
+
+AUD-05: Eligibility conditions — wrong polarity, dual representation, orphaned elements
+
+Category: Construct misuse / referential gap
+Severity: Moderate. Confidence: High.
+What the model contains:
+_cond0011 (Vue 2 internals) and _cond0012 (IE11) on _c0001 both use polarity=REQUIRED. Under Q4, the described contexts make the correspondence ABSENT or not applicable.
+The same constraints also exist as _pmr0002 and _pmr0003. No MKI references these, and there is no MD for the dual representation.
+Also unreferenced: _c0076 (emits declaration). MKI-041 should probably link it.
+Classification: Researcher error.
+Recommended action: Fix the polarity. Link MKI-004 and MKI-005 to their PMRs, or drop one of the two representations and record an MD.
+Metric impact: MKI-004/005 PRE stays SE-1 once the PMRs are linked. CBQ-03 recovery improves.
+
+AUD-06: MKI-065 understates the source
+
+Category: Factual inaccuracy
+Severity: Moderate. Confidence: Medium-High.
+Source evidence: Custom Directives page (ESL-027). A custom directive applied to a multi-root component "will be ignored and a warning will be logged."
+What the artifact says: MKI-065 says "ambiguous and may not behave as in a single-root component". The model uses VALIDATION_REQUIRED (_c0077, _cond0024).
+What the evidence supports: Determinate behavior — the directive is not applied and a warning is emitted.
+Classification: Researcher error.
+Recommended action: Reword the MKI. Reconsider the effect kind; BEHAVIOR_CHANGE fits better.
+Metric impact: Minimal (one effect-kind tuple in CBQ-07).
+
+AUD-07: Duplicate MKI and duplicate model elements for ignoredElements
+
+Category: Duplicate
+Severity: Moderate. Confidence: High.
+What the artifacts contain:
+MKI-026 and MKI-058 state the same migration (runtime Vue.config.ignoredElements → compiler isCustomElement).
+The model has two source features (_f0023, _f0057) and two transformations (_c0015, _c0042) for it.
+The conditions duplicate each other (_cond0003 / _cond0022). Duplicate conditions also appear on _c0049 (_cond0004/_cond0026), _c0065 and _c0067.
+Classification: Researcher error.
+Recommended action: Merge into one MKI, or split by facet (rename vs compile-time phase) and document why.
+Metric impact: N_MKI −1, RA-F −1, MC-02/MC-06 memberships change, EBQ-04 RAS −1.
+
+AUD-08: Significant representational choices not recorded as MDs
+
+Category: Missed MDs
+Severity: Moderate. Confidence: Medium-High.
+Missing decisions:
+NoDirectMapping plus targetFeature as a recurring pattern (AUD-04).
+FullAutomation vs OperatorHelp for _c0007, _c0016, _c0028, _c0068 and _c0072. MD-013 is the only automation MD.
+ApplicabilityCondition vs PreMigrationRequirement for the eligibility constraints (both were used).
+SemanticEffect-only vs NoDirectMapping/Transformation for removals and order changes: productionTip _c0073, hook:x _c0083, v-bind order _c0025.
+Placing the Router/Vuex transformations in _map0001 rather than with the ecosystem concern. This drives MC-10's MR = 2.
+Strategy granularity: 5 steps vs the guide's 12.
+Classification: Researcher omission.
+Metric impact: MD 18 → about 23–24, MDD 0.148 → about 0.19.
+
+AUD-10: AQ classifications too optimistic for CBQ-04 and EBQ-01
+
+Category: Classification
+Severity: Moderate. Confidence: Medium.
+CBQ-04:
+MKI-095 maps to _c0065 (Vue CLI → Vite), which has nothing to do with codemod support.
+The "level of support" for 095 and 082 (assist plus review, or no runtime warning) is only in text.
+Tool identity is not structural (a limitation acknowledged under Q2).
+EBQ-01: "becomes application-scoped" is recoverable only from feature names and relation text.
+What the artifact says: both AQ-D. What the model supports: both AQ-P.
+Classification: Researcher error.
+Metric impact: Core AQ goes from D 4 / P 4 to D 3 / P 5. Extended AQ goes from D 1 / P 6 to D 0 / P 7.
+
+AUD-11: PRES under-assigned, so the CBQ-06 RAS is probably incomplete
+
+Category: Possible omission
+Severity: Moderate. Confidence: Medium.
+Source evidence:
+Transition Group page: add tag="span" to restore the Vue 2 wrapper (MKI-084).
+Recommendations page: Vuex 4 keeps "largely the same API" for existing stores (MKI-090).
+Events API page: the tiny-emitter wrapper "provides the same event emitter API as in Vue 2" (MKI-074).
+v-bind page: declare v-bind first to retain 2.x override behavior. This is not extracted at all.
+What the artifact says: CBQ-06 RAS = 3.
+What the evidence supports: a CBQ-06 RAS of possibly 6–7.
+Classification: Researcher omission (defensible for MKI-090).
+Metric impact: CBQ-06 RAS and QSB grow. The AQ class likely drops to AQ-P, because these preservation intents have no Preservation element.
+D. Minor findings
+
+AUD-12: RA inconsistencies
+
+MKI-106 is coded RA-P although every facet is SE-2. The protocol says RA follows from SE, so it should be RA-F.
+MKI-108 ("for a custom SSR migration") is missing a COND facet; the model has _cond0036. It should be RA-P.
+MKI-073 is RA-F, but its specific scope (self-listening) is only in relation text, and the linked element asserts an approximation the source denies. It should be RA-P.
+MKI-117 EFFECT is coded 2, while identical patterns (a BEHAVIOR_CHANGE kind with details in rationale) are coded 1 elsewhere, for example MKI-038.
+
+AUD-13: Wrong or noisy trace links
+
+MKI-005 → _c0004 (compiler package transformation).
+MKI-017–021 → _c0073 (productionTip effect).
+MKI-029 → _c0016 and _c0073.
+MKI-095 → _c0065.
+MKI-110 lists _map0001 and _map0010 with no correspondence (a KC edge case under Q6).
+MR is unchanged except as noted in K.
+
+AUD-14: ER omissions
+
+The ER does not record the evaluation-protocol version or the metamodel version, which the protocol requires.
+The "Modeling Activity" section promised in the method text is absent.
+
+AUD-15: Provenance precision
+
+MKI-029 cites ESL-044, which does not explain why set/delete are unnecessary. The index (ESL-005) does.
+MKI-062 cites ESL-041 (Vue 2 directives page) but codes AUTO.
+
+AUD-16: Minor content omissions
+
+Transition prop renames (enter-class → enter-from-class).
+Root-component events via createApp props.
+"Global event bus discouraged" plus the alternatives.
+vuex-router-sync replacement.
+Migration-build discontinuation (publication may stop, so move to the standard build).
+Vue 2.7 backport / Extended LTS / Vue 2 end of life.
+Plugin externalization guidance on the treeshaking page.
+Directive update hook removed (folded into MKI-062).
+
+AUD-17: EBQ selection
+
+EBQ-03's rationale ("a property not first-class in SMDSL") shows SMDSL awareness at definition time.
+I cannot verify that EBQs were defined before the model was built.
+This is not favorable selection (it targets a weakness), but the timing is unverifiable. Uncertain.
+E. Defensible alternative interpretations
+
+Not errors.
+
+Target-only capability MKIs (MKI-034, 035, 092, 101, 124–126) coded REL:0. The updated protocol defines REL as a relation between source and target "(feature to feature)". A pure addition arguably has no REL facet, which would make these RA-F with SE-0 −7. Your reading treats "addition" as an unrepresentable relation kind. Both readings are defensible. This one choice produces 7 of your 9 SE-0 occurrences and 7 RA-P. Uncertain — needs researcher adjudication.
+MKI-124/125/126 (<script setup>, Teleport, Fragments) as MKIs at all. They are listed on the migration guide's overview but carry no migration assertion. I lean toward excluding them; including them is defensible as planning knowledge.
+NoDirectMapping for filters (MD-010), the event bus (MD-009) and $children (MD-012). The source names concrete replacements (methods/computed, mitt/tiny-emitter, template refs). Under Q3 these could be ordinary Transformations. Your argument that none recreates the source semantics is defensible. This affects CBQ-01 membership (MKI-074, 075, 078).
+MKI-017–021 split per API. They share conditions, automation and consequences, so they could reasonably be one MKI.
+Under-splits in MKI-038 (precedence change + avoidance advice) and MKI-042 (named modifiers + manual event.key fallback, which have different automation).
+MC-01 breadth (SSR could be its own concern), MC-11 (attribute coercion together with compiler whitespace).
+Router/Vuex modeled in _map0001. This is justifiable from the migration-build workflow, but it is the sole cause of MC-10's MR = 2.
+MD-002/003/016/017 mix MKI-granularity (extraction) decisions with representation decisions. They are still valid MDs.
+F. MKI omission/completeness audit
+Clearly missing: migration-build compatibility categories; TypeScript shim step; tooling/version prerequisites; codemod ordered path (all in AUD-03); the v-bind override-preserving mitigation.
+Questionable omissions: compile-error gate (step 5); Vue 2.7 alternative path / Extended LTS; root-component events; transition prop renames; migration-build discontinuation; config.keyCodes possibly belonging in CBQ-01.
+Unsupported extra: none factually unsupported. MKI-124–126 have questionable migration relevance.
+Duplicates: MKI-026/058. MKI-086/106 overlap but are distinct (listener syntax vs instance emission).
+Over-split: MKI-017–021 (defensible).
+Under-split: MKI-038, 042, 062 (minor).
+Inaccurate: MKI-065.
+
+My own blind-extraction errors: none that changes these conclusions.
+
+The Medium article (ESL-046) was unreachable for me, so I cannot audit it. No MKI cites it.
+My corpus reading went through an extraction layer, so exact-wording claims (MKI-065, the codemod statuses) should be confirmed against the frozen snapshot.
+G. Migration Concern audit
+MC-12 is defined by a modeling classification ("preserved/optional target capabilities"), not by a migration problem. It also excludes MKI-122 ($emit preserved), which fits its definition. Minor; boundary inconsistency.
+MC-10 vs model: MKI-088 and MKI-090 are assigned to MC-10 but modeled in _map0001. The concerns and the mapping organization diverge (see K).
+MC-01 mixes eligibility, the compat workflow, SSR and the createApp entry update (MKI-012, which is MC-02 subject matter). Defensible, since all of these come from the Migration Build page.
+Membership: no other misassignments. Every MKI is in exactly one concern, and ConcernIDs are consistent.
+H. Facet audit (disputed assignments only)
+PRE not applicable: MKI-041, 053, 059, 088, 095. These are migration actions or post-migration review, not preconditions. The CBQ-03 RAS already excludes them, which is correct. MKI-091 is borderline.
+STEP: remove it from MKI-007 (preparation is PRE; the protocol separates PRE from the first step).
+REL not applicable: MKI-039 (an order-sensitivity consequence is EFFECT, not a feature-to-feature relation).
+Missing COND: MKI-108.
+Missing PRES: MKI-084, 090 and 074 (AUD-11).
+AUTO:
+Unsupported: MKI-030, 031, 037, 047, 087.
+Uncited but supported: MKI-033, 042, 050, 054, 062, 066.
+Missing: MKI-012/016, 025, 029, 088, 090, plus detection-only items (MKI-072, 075, 077, 083).
+EFFECT questionable: MKI-107 (migration-build warnings are bridge diagnostics, not a migration consequence) and MKI-045 (a recommendation).
+TGT in MKI-106: comes from interpretation, not the statement (minor).
+I. Model realization / Modeling Decision audit
+Representation problems: AUD-04, AUD-05 and AUD-07, plus the following:
+Steps typed A without evidence.
+The Strategy compresses the 12-step workflow into 5 steps.
+The attribute-coercion SemanticEffects reference only generic features ("Existing Vue 2 application"/"Vue 3 application").
+The enumerated-attribute effect is typed CONFIGURATION_SEMANTICS_CHANGED although it is a rendering behavior change.
+A single Operator ("Vue migration developer") is attached to all 62 OperatorHelp/NoDirectMapping elements. That is structurally valid under Q2 but adds no discrimination.
+Correct uses worth noting:
+@vue/compat as Bridge + Transformation + TEMPORARILY_RETAINED Preservation matches Q1 exactly.
+Options API and $emit as UNCHANGED Preservations.
+Intent-split Vue.extend / Vue.prototype / prop-default alternatives with REQUIRED conditions.
+MD-015 for the vnode-/vue: conflict.
+Recorded MDs: all 18 are genuine choices. None is trivial.
+Missing MDs: about 5–6 (AUD-08).
+Recurring patterns:
+NoDirectMapping vs approximation vs Transformation.
+SemanticEffect vs relation for removals.
+Condition vs PreMigrationRequirement.
+Optional-modernization modality, which has no construct (conditions are used as a workaround).
+J. RA / SE audit
+Measure	Researcher result	Recomputed (high-confidence corrections)	Difference
+N_MKI	122	122 (121 if 026/058 merged; +4–6 if AUD-03 adopted)	—
+RA-F	41 (33.6%)	40 (32.8%)	−1
+RA-P	81 (66.4%)	82 (67.2%)	+1
+RA-T / RA-U	0 / 0	0 / 0	0
+SE-2	294 (73.7%)	291 (74.0%)	−3
+SE-1	96 (24.1%)	62 (15.8%)	−34
+SE-0	9 (2.3%)	40 (10.2%)	+31
+N_facet	399	393	−6
+
+RA changes:
+
+MKI-106: P → F.
+MKI-108: F → P.
+MKI-073: F → P.
+If the alternative REL reading in E is adopted, a further 7 MKIs go P → F.
+
+SE changes:
+
+AUD-02 re-codes 31 facets from SE-1/SE-2 to SE-0.
+Five PRE facets and the MKI-007 STEP facet are removed.
+MKI-039's REL facet is removed.
+MKI-108 gains a COND facet.
+MKI-117 EFFECT goes 2 → 1.
+MKI-015 and MKI-065 keep SE-1 once their links are fixed.
+
+The AUTO corrections in AUD-01 are roughly count-neutral (about −5 / +5–9 SE-2) and are excluded from this table.
+
+The qualitative conclusion "high RA-P, few unstructured facets" changes to "about one in ten facets survive only as prose".
+
+K. KC audit
+Measure	Researcher	Recomputed	Difference
+SD per concern	5, 8, 10, 3, 4, 3, 4, 8, 8, 3, 2, 2	identical	0
+Multi-source concerns	12	12	0
+Consolidated	10	10	0
+CCR	83.3%	83.3%	0
+Median / max SD	4 / 10	4 / 10	0
+
+MC-01, MR = 3:
+
+_map0002 comes from MKI-012 (createApp). This is legitimate.
+_map0010 comes only from MKI-110, which has no correspondence. This is a Q6 edge case. Without it, MR = 2. The concern is still not consolidated.
+
+MC-10, MR = 2: this is purely a placement choice (Router/Vuex in _map0001) with no MD. It is defensible decomposition (both are migration-build workflow steps 9–10), not necessarily a weakness.
+
+SD includes corroborating ESLs (ESL-039, 041, 043, 044). The protocol does not exclude them, but this inflates SD for MC-02, 06 and 07. CCR is unaffected.
+
+L. AQ / RAS / QSB audit
+Query	Researcher	Recomputed	Note
+CBQ-01	AQ-D, QSB 11	AQ-D, QSB 11	The RAS depends on the NoDirectMapping choices in E. MKI-025 is recoverable only through SUPPORT_REMOVED (inconsistent with Q3).
+CBQ-02	AQ-P, QSB 21	AQ-P	The RAS gains the TypeScript-shim and MKI-108 conditions.
+CBQ-03	AQ-P, QSB 2	AQ-P	The RAS is incomplete (AUD-03 (b), (c), (d)).
+CBQ-04	AQ-D, QSB 16	AQ-P	The RAS has unsupported items and is missing others (AUD-01).
+CBQ-05	AQ-D, QSB 2	AQ-D	Correct.
+CBQ-06	AQ-D, QSB 3	AQ-D as recorded; likely AQ-P if the RAS is completed	AUD-11
+CBQ-07	AQ-P, QSB 30	AQ-P	MKI-107 and MKI-045 are borderline members.
+CBQ-08	AQ-P, QSB 10	AQ-P	The RAS is missing the codemod path and the per-page strategies (v-model, slots, transitions).
+EBQ-01	AQ-D	AQ-P	Scoping is only in text.
+EBQ-02 to EBQ-07	AQ-P	AQ-P	All are justified by distinctive phenomena. EBQ-05 is missing vue ^3.1.0 and EBQ-04 has duplicate MKI-026/058.
+Totals: Core goes from D 4 / P 4 / N 0 to D 3 / P 5 / N 0. Extended goes from D 1 / P 6 to D 0 / P 7.
+QSB: every recorded QSB recomputes exactly from the records, and the median core QSB is 10.5. The values will change wherever a RAS is corrected.
+How the RAS were built: the RASs for CBQ-02, 04, 07 and 08 equal the facet-filtered MKI sets exactly. That makes them "derived from the ER" as the protocol requires, but facet errors propagate directly into them.
+M. MJ audit
+Measure	Researcher	Recomputed	Difference
+Valid MDs	18	18 recorded (all valid) + about 5–6 missing ≈ 23–24	+5–6
+MDD	0.148	≈ 0.19 (range 0.18–0.20)	about +0.04
+
+Recurring ambiguities:
+
+Treatment of no-direct-target items (approximation vs replacement).
+Representing removals as a consequence vs as a relation.
+Condition vs PreMigrationRequirement.
+Automation-degree assignment without evidence.
+Recommendation or optional-modernization modality, which no construct carries.
+N. Referential and arithmetic integrity
+IDs: all 122 MKIs, 12 concerns, 47 ESLs, 15 queries and 18 MDs resolve. All 435 xmi:ids are unique, and every ModelElementID resolves.
+Markdown vs CSV: the Markdown tables match the CSVs row for row and field for field.
+Counts: the element counts in the validation file match the model (73 Transformations, 204 Features, and so on). RA/SE totals, SD, MR, CCR, QSB, the median QSB and MDD all recompute exactly.
+Facet coding: the Facets and SE_Coding fields agree for every MKI.
+Problems found:
+Unreferenced model elements: _c0076, _pmr0002, _pmr0003.
+Semantically wrong trace links (AUD-13).
+Missing protocol and metamodel versions (AUD-14).
+The validation file labels MJ as "MO".
+O. Proposed corrections
+
+Clear corrections
+
+Re-derive AUTO from evidence, cite ESL-045, and rebuild the CBQ-04 RAS. Downgrade or justify unsupported FullAutomation and A-typed steps (AUD-01).
+Re-code SE-1 → SE-0 wherever no linked construct identifies the facet. Fix the MKI-015 and MKI-065 links (AUD-02).
+Add the migration-build compatibility categories, TypeScript shim, tooling/version prerequisites and codemod ordered path as MKIs. Update the RASs for CBQ-02/03/08 and EBQ-05 (AUD-03).
+Remove targetFeature from NoDirectMapping elements, and remove approximations the corpus does not name (AUD-04).
+Fix the _cond0011/_cond0012 polarity. Link or remove the duplicate PMRs and link _c0076 (AUD-05).
+Correct MKI-065 (AUD-06).
+Merge or justify MKI-026/058, and remove duplicate features, transformations and conditions (AUD-07).
+Record the missing MDs (AUD-08).
+Reclassify CBQ-04 and EBQ-01 as AQ-P (AUD-10).
+Fix the RA of MKI-106, MKI-108 and MKI-073, remove the misapplied PRE/REL/STEP facets, and repair the wrong trace links (AUD-12, AUD-13, H).
+Record the protocol and metamodel versions in the ER (AUD-14).
+
+Optional / defensible
+
+Decide whether REL applies to target-only additions, and whether MKI-124–126 are MKIs at all (E).
+Add PRES to MKI-084/090/074 and the v-bind mitigation MKI (AUD-11).
+Reconsider Transformation vs NoDirectMapping for filters and the event bus.
+Rename or redefine MC-12.
+P. Final answers
+Did the researcher substantially understand the Vue migration documentation correctly? Yes.
+Have any major or important migration facts in the frozen corpus been omitted? None of major importance individually. There is a moderate cluster from the Migration Build page and the codemod README, plus systematically missing automation evidence.
+Are the extracted MKIs faithful to their sources? Yes, with one inaccuracy (MKI-065) and minor qualifier omissions.
+Are the MKIs generally at the required granularity? Yes. There is one duplicate and a few defensible splits or merges.
+Are the semantic facets correctly derived from evidence? Mostly. AUTO is not consistently evidence-derived, and PRE/STEP/REL are misapplied in about 8 cases.
+Are the Migration Concerns consistent with their definition? Largely. MC-12 is grouped by classification rather than by migration problem.
+Are the RASs derived from evidence and substantially complete? They are derived from the ER (filtered by facet), so they inherit the facet errors. CBQ-04 is materially affected. CBQ-03, 06 and 08 are moderately incomplete.
+Does the concrete SMDSL model faithfully represent the extracted migration knowledge? Generally yes. The exceptions are the NoDirectMapping targets, some automation degrees, the condition polarity, and the duplicates.
+Are Modeling Decisions used according to their definition? Yes for the recorded ones. About 5–6 substantive choices were not recorded.
+Are RA, SE, KC, AQ and MJ coded consistently with the protocol? KC is. RA is nearly so. SE is not (the SE-1 rule is applied loosely). AQ is slightly optimistic. MJ is understated.
+Are there any contradictions, inaccuracies, unsupported interpretations, or methodological violations that could materially affect the results? Yes, in two places:
+the SE profile (SE-0 goes from 2.3% to about 10%);
+the CBQ-04 answer and its AQ class.
+Would correcting them materially change the conclusions of the Vue case? Partly.
+The qualitative conclusion that SMDSL structures most Vue knowledge while version predicates, modality and procedures stay textual still holds.
+The SE claim of near-complete structural explicitness must be weakened.
+Automation-related queryability becomes partial.
+MDD rises to about 0.19.
+
+OVERALL INDEPENDENT AUDIT VERDICT: Validated with moderate qualifications
+
+The Vue evidence base is sound. The MKIs are accurate, provenance is traceable and reproducible, the one official-source conflict was handled transparently, and every count and identifier reproduces exactly. The model uses Bridge, Preservation, intent-conditioned Transformations and NoDirectMapping largely as SMDSL intends. Nothing found requires re-extracting the corpus or rebuilding the model.
+
+The qualifications sit in the evaluation coding layer. The SE-1 rule was applied too generously. AUTO facets, and therefore the CBQ-04 answer, were not consistently grounded in the tooling evidence. A recurring set of representational choices went unrecorded as MDs. These change SE, one core AQ result and MDD enough that the reported profile currently overstates SMDSL's structural explicitness and automation queryability. The corrections listed in O are localized, but they should be made before the Vue results are reported.
+***
+We have now completed a correction round based on your first independent audit of the Vue 2 → Vue 3 case. The purpose of this round was not to optimize the results or make SMDSL appear stronger. We reviewed each of your findings against:
+-the frozen Vue documentation corpus;
+-the updated evaluation protocol;
+-the frozen SMDSL metamodel;
+-the concrete model; and
+-the intended semantics of SMDSL.
+For every finding, we decided whether to ACCEPT, PARTIALLY ACCEPT, REJECT, or retain it as an UNCERTAIN / DEFENSIBLE interpretation. We then updated the evidence artifacts, concrete SMDSL model, trace links, Modeling Decisions, and evaluation coding accordingly. Importantly, where your audit exposed a genuine limitation of SMDSL, we intentionally preserved the limitation rather than modifying the artifacts to improve the score. Such weaknesses are useful evaluation findings and may later motivate an improved version of SMDSL (e.g., an SMDSL2).
+Summary of our adjudication
+
+Audit finding | Decision | What we changed / concluded
+
+AUD-01 — AUTO / CBQ-04 grounding | PARTIALLY ACCEPT | Re-derived AUTO from explicit migration/tooling evidence, added missing tooling provenance, removed unsupported automation claims, split cases where automation/manual behavior differed, and rebuilt CBQ-04. We also recognize that tooling support is broader than codemods alone. CBQ-04 is now AQ-P rather than AQ-D.
+
+AUD-02 — SE-1 used too generously | PARTIALLY ACCEPT | We agreed with the SE rule, but distinguished language limitation from modeler omission. Where SMDSL already had an appropriate first-class construct and we simply failed to instantiate/link it, we repaired the model first. Only genuinely unstructured semantics remain SE-0/SE-1.
+
+AUD-03 — omitted Migration Build / codemod knowledge | ACCEPT | Added missing MKIs for compatibility categories, TypeScript shim, tooling/version prerequisites, compile-error gate, and codemod migration procedure where they satisfied the MKI definition. Updated affected RASs and procedures.
+
+AUD-04 — NoDirectMapping misuse | ACCEPT | Removed `targetFeature` from NoDirectMapping instances. `possibleApproximation` is now retained only where the documentation actually provides an approximation.
+
+AUD-05 — eligibility conditions / duplicate PMRs / missing links | ACCEPT | Corrected condition polarity, repaired PMR/correspondence links, removed or resolved redundant representations, and documented the Condition-vs-PreMigrationRequirement choice where appropriate.
+
+AUD-06 — MKI-065 inaccurate wording | ACCEPT | Reworded the MKI to reflect the documented deterministic behavior and corrected the corresponding semantic-effect representation.
+
+AUD-07 — duplicate MKI/model elements | ACCEPT | Retired the duplicate `ignoredElements` MKI and removed duplicate Features, Transformations, and Conditions.
+
+AUD-08 — missing Modeling Decisions | PARTIALLY ACCEPT | Added genuine non-trivial representation decisions. We did not turn simple modeling mistakes into MDs merely to increase MDD.
+
+AUD-10 — optimistic AQ for CBQ-04 / EBQ-01 | ACCEPT | Both are now AQ-P because some required semantics, such as tool identity/support details or application-scoping semantics, remain textual rather than fully structural.
+
+AUD-11 — preservation under-assigned | ACCEPT | Added/adjusted preservation evidence and model structures where the corpus explicitly describes preserved behavior or restoration of source behavior.
+
+AUD-12 — RA inconsistencies | ACCEPT | Corrected the identified RA/facet inconsistencies and recomputed RA after fixing the underlying model/SE issues.
+
+AUD-13 — wrong/noisy trace links | ACCEPT | Repaired MKI→model trace links and verified the current `ModelElementIDs`.
+
+AUD-14 — Evidence Record metadata omissions | ACCEPT | Added the frozen evaluation-protocol version, frozen metamodel version, and Modeling Activity information.
+
+AUD-15 — provenance precision | ACCEPT | Tightened evidence provenance, especially for automation/tooling claims.
+
+AUD-16 — minor content omissions | PARTIALLY ACCEPT | Added independent migration facts where warranted; where the information was only a qualifier/detail of an existing MKI, we folded it into the existing item rather than over-fragmenting the inventory.
+
+AUD-17 — EBQ timing/selection | ACCEPT AS A LIMITATION | We cannot retrospectively prove that the Vue EBQs were frozen before the concrete model was constructed. We therefore retain the EBQs but explicitly treat them as exploratory rather than using them as strong confirmatory evidence.
+
+Defensible issues we deliberately did not “optimize away”:
+Several first-audit observations remain genuine judgment calls rather than errors. We retained NoDirectMapping for cases such as filters, the event-bus pattern, and `$children` where the documented alternatives do not reproduce the complete source semantics. We retained the separate MKIs for several application-scoped global APIs because each source→target correspondence is independently meaningful, even though they share the same overall migration pattern. We did not reorganize Router/Vuex elements solely to improve Knowledge Consolidation. If the resulting concern spans multiple Mapping regions, that is reported as an empirical KC result. For target-only capabilities, we removed the REL facet where there is no actual source→target relation. Some overview-only target features that did not contain a meaningful migration assertion were retired as MKIs. We also retain certain coarse-but-defensible modeling choices, such as a generic migration Operator, rather than inventing unsupported role distinctions.
+
+Important methodological principle used during correction:
+Your first audit identified many SE-1 cases where no linked typed construct existed. We agreed that those original SE values were not defensible. However, we distinguished two situations:
+SMDSL has an appropriate construct, but our concrete model omitted it.
+→ This is a modeling error. We repaired the model and then recomputed SE.
+SMDSL genuinely lacks a first-class representation for the required semantics.
+→ This is a language limitation. We leave the information textual/partial and allow SE/RA/AQ to reflect that weakness.
+We believe this distinction is important because the evaluation is intended to assess SMDSL's capabilities, not the accidental quality of one erroneous model instance.
+
+
+Current interpretation of the first audit:
+Our main takeaway from Audit Round 1 is therefore:
+-the underlying Vue migration understanding was largely sound;
+-the MKI inventory was mostly faithful but needed localized additions, deduplication, and refinement;
+-the concrete model generally used SMDSL appropriately but contained several correctable modeling/traceability errors;
+-the largest weaknesses were in evaluation coding and evidence grounding, particularly AUTO, SE, AQ, and missing MDs;
+-genuine limitations of SMDSL remain visible and are intentionally retained.
+Some of these limitations are potentially valuable design inputs for a future SMDSL revision, for example:
+-coupling `NoDirectMapping` with automation classification;
+-lack of first-class identity/provenance for migration tools;
+-textual applicability/version predicates;
+-absence of a first-class relation for optional target additions/modernizations.
+We welcome such weaknesses. The goal of this evaluation is not to demonstrate that SMDSL is perfect, but to identify both its strengths and the places where a revised language could improve.
+
+Audit Round 2 request:
+I am now attaching the corrected artifacts named:
+`*_v5_claude_first_audit_round.*`
+I am also attaching the adjudication record describing our decisions in more detail. Please perform a focused independent re-audit. Your task is NOT simply to confirm our corrections. Please explicitly challenge our adjudication where warranted. For each previous finding:
+-Verify whether our ACCEPT / PARTIALLY ACCEPT / REJECT / DEFENSIBLE decision is justified by the evidence and evaluation protocol.
+-Verify that the correction was actually implemented correctly in the new artifacts.
+-Check whether the correction introduced any new inconsistency elsewhere.
+-Check whether updated MKIs, facets, RASs, model elements, MDs, RA/SE/KC/AQ/MJ values, and trace links remain mutually consistent.
+-If you disagree with our adjudication, explain why and identify the exact evidence or protocol rule supporting your disagreement.
+-Do not prefer your previous conclusion merely because you stated it in Audit Round 1. Re-evaluate it against the corrected artifacts.
+-Do not recommend changes merely to increase SMDSL's evaluation results. Genuine language limitations should remain visible.
+Please particularly verify:
+-AUTO provenance and the reconstructed CBQ-04 RAS;
+-the distinction between repaired model omissions and genuine SE limitations;
+-NoDirectMapping/approximation corrections;
+-condition polarity and PMR handling;
+-duplicate removal;
+-revised MKI completeness/granularity;
+-Preservation additions;
+-repaired trace links;
+-new Modeling Decisions;
+-revised RA/SE coding;
+-revised KC after model changes;
+-revised AQ classifications;
+-revised MDD;
+-protocol/metamodel metadata;
+-the treatment of EBQs as exploratory.
+Also check all identifiers, references, counts, percentages, and derived metrics independently.
+
+
+Desired output:
+Please keep this Round-2 response focused.
+Report:
+1. Round-2 overall verdict
+Choose one:
+Corrections validated
+Corrections validated with minor remaining issues
+Corrections validated with moderate remaining issues
+Significant rework still required
+2. Previous findings now satisfactorily resolved
+List the AUD IDs and a brief confirmation.
+3. Previous findings only partially resolved
+For each, explain exactly what remains.
+4. Adjudication decisions you challenge
+For each:
+-AUD / issue;
+-our decision;
+-your revised judgement;
+-exact reason/evidence;
+-recommended action.
+5. New inconsistencies introduced by v5
+Only issues that were not present or not visible in Audit Round 1.
+6. Remaining genuine SMDSL limitations
+Separate these clearly from researcher/modeling errors.
+7. Recomputed evaluation profile
+Provide the independently recomputed:
+-N_MKI;
+-RA-F/P/T/U;
+-SE-2/1/0 and total facets;
+-SD/MR/CCR;
+-Core AQ D/P/N and QSB;
+-Extended AQ D/P/N, while noting that EBQs are exploratory;
+-valid MD count and MDD.
+Compare them with the values reported in v5.
+8. Final recommendation
+Answer:
+Are the v5 artifacts now sufficiently defensible and internally consistent to freeze as the corrected Vue case?
+
+Answer YES or NO, followed by a short justification.
+Do not search for additional Vue sources in this round.
+***
+1. Round-2 overall verdict
+
+Corrections validated with minor remaining issues.
+
+I reran the same checks as in Round 1 on the v5 artifacts:
+
+Every identifier resolves. There are no duplicate xmi:ids and no orphaned correspondences or PMRs.
+The Markdown, CSV and validation-file counts agree.
+Every reported SD, MR, CCR, QSB, median and MDD recomputes exactly.
+Facet codes and SE codes agree for every MKI.
+No RA-F MKI has an SE code below 2, and no RA-P MKI has all facets at SE-2.
+
+What remains is one AUTO coding rule applied selectively, plus a handful of local model and trace slips.
+
+2. Previous findings now satisfactorily resolved
+AUD-02 (SE-1 rule): the facet-construct check now flags only MKI-026 and MKI-095 (both in §5). Where you removed a facet rather than recoding it SE-0, the removals I checked are evidence-based. The PRE removals on MKI-041/053/059/088/091/095 and the STEP removal on MKI-007 match my Round-1 facet audit.
+AUD-03: MKI-127 to MKI-131 added and correctly sourced. The _st0001 Strategy now has 12 ordered steps that follow the official workflow. The codemod path is _st0015.
+AUD-04: all 14 NoDirectMapping transformations omit targetFeature. The unsupported approximations for Vue.util, config.silent and self-listening have been removed.
+AUD-05: _cond0011 and _cond0012 are now ABSENT. _pmr0002 and _pmr0003 are linked from MKI-004 and MKI-005. MD-020 records the dual representation.
+AUD-06: MKI-065 and _cond0024 now state "ignored + warning", with kind BEHAVIOR_CHANGE.
+AUD-07: MKI-058, _c0015, _f0023, _cond0003, _cond0026, _cond0031 and _cond0032 are all gone.
+AUD-10: CBQ-04 and EBQ-01 are AQ-P.
+AUD-12: MKI-106 is RA-F. MKI-108 has COND and is RA-P. MKI-073 is RA-P with REL:1. MKI-117 EFFECT is 1.
+AUD-13: the Round-1 wrong links are removed (MKI-005→_c0004, MKI-017–021→_c0073, MKI-029, MKI-095→_c0065). Remaining exceptions are in §5.
+AUD-14: protocol, metamodel and retrieval metadata are present, and the Modeling Activity section exists.
+AUD-15 / AUD-16: accepted additions are well-sourced (MKI-132 to MKI-139, and the reworded MKI-008/014/042/053/062/081).
+AUD-17: EBQs are labelled exploratory. That is the right treatment.
+AUD-08: MD-019 to MD-022 are genuine decisions. MD-002/003/016/017 were rephrased as representation questions, which is an improvement.
+3. Previous findings only partially resolved
+
+AUD-01 (AUTO / CBQ-04). The codemod/ESLint grounding is now correct for the items it covers. The remaining problem is the inclusion rule:
+
+MKI-030, 031, 037, 047 and 087 have AUTO only because ESL-004 (the migration-build feature reference) lists a compat flag for them. That treats compat-build warnings as "tooling support".
+If that is the rule, it has not been applied consistently. About 25 other MKIs have flags in the same table and no AUTO facet. Examples: GLOBAL_PROTOTYPE→MKI-022, GLOBAL_EXTEND→023, INSTANCE_LISTENERS→056, INSTANCE_ATTRS_CLASS_STYLE→057, OPTIONS_DATA_MERGE→067, WATCH_ARRAY→069, ATTR_FALSE_VALUE→097, TRANSITION_GROUP_ROOT→084, COMPILER_V_ON_NATIVE→040, PROPS_DEFAULT_THIS→068, INSTANCE_CHILDREN→078.
+Either rule is defensible. Mixing them is not.
+I recommend the narrow rule: explicit codemod, ESLint or tooling statements count as AUTO, and compat-flag coverage stays BRIDGE scope, which MKI-127 already captures. Under that rule, drop AUTO from the five ESL-004-only items.
+Impact: CBQ-04 RAS 31→26, QSB 24→23 (ESL-004 drops out), SE-2 −5.
+
+AUD-11 (Preservation). The items were added, but two are mis-modeled:
+
+_c0117 preserves Vuex 4 (_f0094), which is a target feature. It should preserve the existing Vuex 3 store API. Until this is fixed, CBQ-06 returns a target feature where it should return a source capability, so its AQ-D only holds after the fix.
+_c0118 uses SEMANTICALLY_PRESERVED for the tiny-emitter wrapper. The source says it provides "the same event emitter API", which is representation, so SYNTACTICALLY_PRESERVED fits better. It also sits beside a NoDirectMapping that calls the same mechanism "an approximation". This is a minor tension worth one sentence in MD-009.
+
+AUD-08 (MDs). One genuine choice is still unrecorded. _c0122 is a whole-migration Transformation (Vue 2 app → Vue 3 app) created to host the codemod-path Strategy. Under Q8 this is legitimate but non-trivial; the alternatives were a PMR, steps under _c0001, or no structure. MD total 22→23.
+
+4. Adjudication decisions I challenge
+
+NoDirectMapping items coded AUTO:0 ("NDM cannot encode automation")
+
+Affected MKIs: 025, 072, 075, 077.
+Your decision: treated as a genuine language limitation, coded SE-0.
+My judgement: partly over-pessimistic. Uncertain.
+Reason: NoDirectMapping does carry kind (MIX/MANUAL) and difficulty.
+For MKI-072/075/077 the evidence is ESLint detection plus human rework, which is exactly what MIX expresses for OperatorHelp under Q2.
+The limitation is real only for MKI-025: remove-production-tip is an implemented full fix, and NoDirectMapping cannot say "full".
+Recommended action: decide whether HelpType carries the same meaning on NoDirectMapping, and state it in MD-019. If it does, recode MKI-072/075/077 AUTO to 1 or 2 and keep MKI-025 at 0 as the documented limitation.
+
+Automation degrees that conflict with MD-019's own rule
+
+Your decision: MD-019 says implemented codemods justify FullAutomation.
+My judgement: minor inconsistency.
+Reason:
+_c0006 (Vuex 3→4, vuex-v4 implemented) and _c0017 (set/delete, remove-vue-set-and-delete implemented) stay OperatorHelp.
+Meanwhile steps _s0009 and _s0010 (Vuex and Router upgrades) are typed A.
+Router is fine as OperatorHelp, since RFC21 and RFC28 are not started, but its step should then be M or mixed.
+Recommended action: either justify OperatorHelp in MD-019 (judgement remains) or apply the rule. Make the step types agree with the correspondence.
+
+EFFECT removed from MKI-027
+
+Your decision: facet removed, so MKI-027 became RA-F.
+My judgement: Uncertain, minor.
+Reason: the treeshaking page states consequences: Vue.nextTick() now fails with "undefined is not a function", and unused APIs leave the bundle. Removing the facet rather than coding EFFECT:0 is a judgement call that improves RA.
+Recommended action: keep EFFECT (as SE-0, or add a SemanticEffect), or record why calling the old global API is not a migration consequence.
+
+I do not challenge the remaining defensible retentions:
+
+NoDirectMapping for filters, the event bus and $children;
+the per-API split of MKI-017 to 021;
+the Router/Vuex placement (MD-022 is the honest treatment);
+the generic Operator;
+TGT-only MKIs with no REL facet.
+5. New inconsistencies introduced by v5
+MKI-026 gained EFFECT:1 (config-phase move) with no SemanticEffect linked or present. It should be SE-0, or add the effect. → SE-1 −1, SE-0 +1.
+MKI-095 AUTO:1 links _st0001, the compat-build workflow. It should link _c0122/_st0015, the codemod path whose typed A/M steps justify SE-1.
+MKI-136 / _cond0045 / _c0103:
+The OPTIONAL condition on the compat-build Transformation describes an alternative to migrating, not when that correspondence is optional. Under Q4 this is closer to ABSENT.
+"Vue 2 Core Support Ended" coded SUPPORT_REMOVED is not a consequence introduced by the migration. It is a driver. The EFFECT facet is questionable.
+_c0077 is still named "…Requires Review" although its kind is now BEHAVIOR_CHANGE. Cosmetic.
+_s0027 is typed A but includes "resolve remaining lint errors manually".
+MKI-110 still associates with _map0010 only through a mapping ID and a Feature, with no correspondence. Under Q6 this is a KC edge case. It is the sole reason MC-01 has MR = 3 rather than 2. CCR is unaffected, since MC-01 is unconsolidated either way.
+6. Remaining genuine SMDSL limitations
+
+These are not researcher errors.
+
+Applicability and version predicates live only in expression text (MKI-070, EBQ-05).
+There is no first-class tool identity. FullAutomation has no tool reference.
+NoDirectMapping fuses "no target" with automation level, so a fully automated removal cannot be expressed (MKI-025).
+Strategy can only live under a Transformation. Procedures attached to SemanticEffects (MKI-057 visual validation) or to PMRs stay textual.
+There is no relation kind for optional additions or modernization. Modality is carried by OPTIONAL conditions and prose (MKI-089/093/123, EBQ-07).
+Transformation.relation is untyped.
+EffectKind and BridgeEffectScope are single-valued.
+A target-only capability is a bare Feature, so "newly available" versus "pre-existing" is not distinguishable. This makes RA-F for MKI-034/035/092/101 dependent on an interpretation.
+7. Recomputed evaluation profile
+Measure	v5 reported	Recomputed	Note
+N_MKI	131	131	122 − 4 retired + 13 added
+RA F/P/T/U	53 / 78 / 0 / 0	53 / 78 / 0 / 0	MKI-090 stays F only after the _c0117 feature fix
+SE-2 / SE-1 / SE-0 (total)	322 / 99 / 7 (428)	322 / 98 / 8 (428)	MKI-026
+SE under the narrow AUTO rule	—	317 / 98 / 8 (423)	drops AUTO on MKI-030/031/037/047/087
+SD per concern	7, 7, 10, 4, 6, 6, 5, 9, 9, 3, 2, 2	identical	median 6, max 10
+MR > 1	MC-01 = 3, MC-03 = 2, MC-10 = 2	same (MC-01 = 2 if the MKI-110 link is excluded)	MC-03's MR rose to 2 because the repaired MKI-041 link now reaches _c0076 in _map0004
+CCR	9/12 = 75.0%	9/12 = 75.0%	
+Core AQ D/P/N	3 / 5 / 0	3 / 5 / 0	CBQ-06 AQ-D conditional on the _c0117 fix
+Core QSB (01–08)	12, 25, 3, 24, 2, 7, 26, 16; median 14	identical; median 14	CBQ-04 → 23 under the narrow rule; median then 13.5
+Extended AQ D/P/N (exploratory)	0 / 7 / 0	0 / 7 / 0	
+Valid MDs / MDD	22 / 0.168	23 / 0.176	+ _c0122 hosting decision
+8. Final recommendation
+
+NO, not yet. Freeze after the following fixes, none of which requires re-extraction or remodeling:
+
+Choose one AUTO inclusion rule and apply it uniformly.
+Fix _c0117's preserved feature.
+Recode MKI-026 EFFECT and relink MKI-095.
+Record the _c0122 MD and the NoDirectMapping-kind decision.
+
+The evidence base, inventory, concerns, trace links and most coding are now defensible and reproducible. The only open inconsistency that changes a reported result is the AUTO rule, which affects CBQ-04 and about 5 facets. That rule should be settled before the case is frozen as the corrected baseline.
+***
+Please find attached the new corrected Vue 2 → Vue 3 artifacts from the second audit/adjudication round. Use the same evaluation protocol, SMDSL interpretation rules, evidence hierarchy, and audit principles we established in the previous rounds. Please verify these new artifacts independently in the same way as before (find also Vue2ToVue3_ClaudeSecondAuditExplanation_v6_claude_second_audit_round attached and use it to know about our explanation regarding the problems you mentioned).
+Your task is to check whether:
+-the previously identified issues have now been correctly resolved;
+-our adjudication decisions are defensible;
+-the new artifacts remain faithful to the frozen Vue corpus;
+-MKIs, facets, Migration Concerns, RASs, Modeling Decisions, and the concrete SMDSL model remain mutually consistent;
+-RA, SE, KC, AQ, and MJ are coded according to the frozen protocol;
+-all IDs, trace links, counts, percentages, QSB values, and derived metrics recompute correctly;
+-no new inconsistencies were introduced.
+
+Please pay particular attention to:
+-the narrow AUTO rule: only explicit codemod, ESLint, or tooling evidence counts as AUTO; migration-build compat-flag coverage alone remains BRIDGE evidence;
+-AUTO representation on `NoDirectMapping`, especially MKI-025 versus MKI-072/075/077;
+-consistency between automation degrees and Strategy-step types;
+-the corrected Preservation representations;
+-MKI-026 and MKI-027 EFFECT handling;
+-MKI-095's corrected links;
+-MKI-136's condition/effect treatment;
+-MD-019 and the newly added whole-migration Strategy-hosting MD;
+-the recomputed CBQ-04 RAS and QSB=21;
+-the updated RA/SE/KC/AQ/MJ profile.
+Do not broaden the corpus and do not search for additional Vue sources yet.
+
+Desired output
+1. Overall verification verdict
+Choose one:
+Artifacts validated and ready to freeze
+Validated with minor remaining corrections
+Validated with moderate remaining corrections
+Significant rework still required
+2. Previously identified issues
+Briefly state which are now:
+-fully resolved;
+-partially resolved;
+-unresolved.
+3. Remaining or newly introduced issues
+For each issue give:
+-affected artifact/IDs;
+-severity;
+-evidence/reason;
+-recommended correction;
+-metric impact, if any.
+4. Adjudication decisions you still challenge
+Only list cases where you still disagree with our current decision.
+5. Recomputed evaluation profile
+Independently report:
+-N_MKI;
+-RA-F/P/T/U;
+-SE-2/1/0 and total facets;
+-SD/MR/CCR;
+-Core AQ D/P/N and QSB values;
+-Extended AQ D/P/N;
+-valid MD count and MDD.
+Compare these with the values reported in the new artifacts.
+6. Freeze recommendation
+Answer explicitly:
+Are these artifacts now sufficiently defensible, internally consistent, and reproducible to freeze as the final corrected Vue case?
+
+Answer YES or NO, with a short justification.
+Please keep the response focused and do not repeat the entire previous audit unless necessary.
+***
+## 1. Overall verification verdict
+
+**Validated with minor remaining corrections.**
+
+I reran the full set of checks on v6:
+- every ID and `xmi:id` resolves, with no duplicates or orphans;
+- the Markdown and CSVs agree row for row;
+- every MKI's facet list and SE coding match;
+- RA is consistent with SE throughout;
+- every coded SE level ≥ 1 has a supporting construct;
+- SD, MR, CCR, MD count and MDD all recompute exactly.
+
+One blocking defect remains (V6-01): five Transformations no longer conform to the frozen metamodel. The fix is small and has no metric impact.
+
+## 2. Previously identified issues
+
+**Fully resolved**
+- **Narrow AUTO rule:**
+  - MKI-030, 031, 037, 047 and 087 no longer carry AUTO.
+  - The CBQ-04 reference answer set is exactly the AUTO-faceted set (26 items).
+  - MD-019 states the rule.
+- **NoDirectMapping AUTO:**
+  - MKI-072/075/077 are coded SE-1 via `kind=MIX`.
+  - MKI-025 is coded SE-0 as a documented limitation.
+  - This is defensible and is stated in MD-019.
+- **Step types now agree with automation degrees:**
+  - `_s0008` is A (createApp, FullAutomation).
+  - `_s0009`, `_s0010` and `_s0027` are M.
+  - `_c0017` is FullAutomation, matching the implemented `remove-vue-set-and-delete`.
+  - `_c0006` stays OperatorHelp, with the reason recorded.
+- **Preservations:** `_c0117` now preserves Vuex 3 (`_f0011`), and `_c0118` is SYNTACTICALLY_PRESERVED. MD-009 records the tension with the NoDirectMapping.
+- **MKI-026:** `_c0123` (CONFIGURATION_SEMANTICS_CHANGED) is linked, so EFFECT:2 and RA-F follow.
+- **MKI-027:** EFFECT is restored at SE-0, so RA-P follows.
+- **MKI-095:** now traces to `_c0122`, `_ad0082`, `_st0015` and `_c0114`.
+- **MKI-136:** `_cond0045` is ABSENT, the EFFECT facet is removed, and `_c0103` is deleted.
+- **MKI-110:** the bare `_map0010` trace is removed, so MC-01 has MR = 2.
+- **`_c0077`** is renamed to "Directive on Multi-root Component Is Ignored with Warning".
+- **MD-023** is added, covering the whole-migration Transformation `_c0122` that hosts the codemod-path Strategy.
+
+**Partially resolved:** the CBQ-04 QSB (see V6-02).
+
+**Unresolved:** none from earlier rounds. V6-01 is newly introduced.
+
+## 3. Remaining or newly introduced issues
+
+**V6-01 — Five Transformations violate the frozen metamodel**
+- **Affected:** `_c0018`, `_c0019`, `_c0022`, `_c0033`, `_c0064` (MKI-030, 031, 037, 047, 087).
+- **Severity:** Moderate. It blocks the freeze but is easy to fix.
+- **Evidence:** in `SMDSL.ecore`, `Transformation.complexity` is declared `lowerBound="1"`. When the AUTO facet was removed, the OperatorHelp elements were deleted too. These five Transformations now have no AutomationDegree, so the model does not conform to the frozen metamodel.
+- **Why this is wrong:**
+  - This conflates two different things. The AUTO facet is *evidence-derived*. The automation degree is a *mandatory modeler-assigned expectation*: the paper says degrees are assigned "from documented tool support and author judgment".
+  - The other roughly 48 OperatorHelp elements on MKIs without an AUTO facet were kept, so the deletion was also inconsistent with the rest of the model.
+- **Recommended correction:** restore an AutomationDegree on each of the five. OperatorHelp with MIX or MANUAL and the generic Operator is appropriate. Do not re-add the AUTO facet.
+- **Metric impact:** none on RA, SE, AQ or KC. Model conformance is restored.
+
+**V6-02 — CBQ-04 QSB uses a selective ESL rule**
+- **Affected:** CBQ-04.
+- **Severity:** Minor.
+- **Evidence:** MKI-062 and MKI-081 are in the reference answer set and still cite ESL-004. By the protocol, QSB counts the distinct ESLs contributing at least one RAS item, which gives 22. Recorded is 21.
+- **Why this is inconsistent:** ESL-004 was excluded "as automation evidence". But ESLs that support only the underlying fact, not its automation, are kept (for example ESL-005, ESL-008, ESL-039, ESL-043).
+- **Recommended correction:** either set QSB = 22 and add ESL-004 back into the contributions, or remove ESL-004 from MKI-062 and MKI-081 if it was cited there only for automation.
+- **Metric impact:** CBQ-04 QSB goes from 21 to 22 (or stays 21 after the ESL removal). The median core QSB stays 14.
+
+**V6-03 — `_c0117` preservation kind does not match its rationale**
+- **Affected:** `_c0117`.
+- **Severity:** Minor and optional.
+- **Evidence:** `_c0117` is SEMANTICALLY_PRESERVED, but its reason is "largely Vuex 3-compatible **API**". That is the same API-shape argument that made `_c0118` SYNTACTICALLY_PRESERVED.
+- **Recommended correction:** either align the two, or add one sentence to MD-018 explaining why existing store behavior counts as semantically preserved.
+- **Metric impact:** none.
+
+## 4. Adjudication decisions I still challenge
+
+Only one, and it is the cause of V6-01: deleting the automation degree when you removed the AUTO facet.
+
+The narrow AUTO rule governs *facet coding*. It does not govern whether a Transformation carries its mandatory degree. Every other adjudication in the explanation record is defensible, and I accept them.
+
+## 5. Recomputed evaluation profile
+
+| Measure | v6 reported | Recomputed | Note |
+|---|---|---|---|
+| N_MKI | 131 | 131 | |
+| RA F / P / T / U | 53 / 78 / 0 / 0 | 53 / 78 / 0 / 0 | 40.5% / 59.5% |
+| SE-2 / SE-1 / SE-0 (total) | 317 / 101 / 5 (423) | 317 / 101 / 5 (423) | 74.9% / 23.9% / 1.2% |
+| SD per concern | 7, 7, 10, 4, 6, 6, 5, 9, 9, 3, 2, 2 | identical | median 6, max 10 |
+| MR > 1 | MC-01 = 2, MC-03 = 2, MC-10 = 2 | same | |
+| CCR | 9/12 = 75.0% | 9/12 = 75.0% | |
+| Core AQ D / P / N | 3 / 5 / 0 | 3 / 5 / 0 | D: CBQ-01, 05, 06 |
+| Core QSB (01–08) | 12, 25, 3, **21**, 2, 7, 26, 16 | 12, 25, 3, **22**, 2, 7, 26, 16 | median 14 either way (V6-02) |
+| Extended AQ D / P / N (exploratory) | 0 / 7 / 0 | 0 / 7 / 0 | |
+| Valid MDs / MDD | 23 / 0.176 | 23 / 0.176 | |
+
+## 6. Freeze recommendation
+
+**NO.** Restore the five missing AutomationDegree elements (V6-01) and fix the CBQ-04 QSB (V6-02), then freeze.
+
+As delivered, the concrete model does not conform to the frozen `SMDSL.ecore`, so it cannot be the evaluated instance. Everything else is defensible, internally consistent and reproducible. Neither fix changes RA, SE, KC, AQ classes or MJ. Once both are applied, I have no remaining objection to freezing the case.
+***
+Please find attached the new v7 Vue 2 → Vue 3 artifacts:
+`*_v7_claude_third_audit_round.*`
+Use the same frozen evaluation protocol, SMDSL interpretation rules, evidence hierarchy, and audit principles from the previous rounds. This is intended to be a final freeze verification. Please verify that the v7 corrections are correctly implemented and that no new inconsistencies were introduced. Pay particular attention to:
+-the five Transformations that previously lacked the mandatory `AutomationDegree`;
+-confirmation that restoring those degrees does not reintroduce AUTO facets for MKI-030/031/037/047/087;
+-concrete-model conformance to the frozen `SMDSL.ecore`;
+-CBQ-04 RAS and QSB = 22;
+-the Vuex Preservation representation and the updated MD-018 rationale;
+-consistency of all MKIs, facets, trace links, RASs, MDs, RA/SE/KC/AQ/MJ values, and model elements;
+-all IDs, `xmi:id`s, references, counts, percentages, and derived metrics.
+Do not search for new Vue sources and do not broaden the frozen corpus. Make sure the correction has not introduced any new inconsistency elsewhere. 
+
+Desired output
+1. Overall verification verdict
+Choose one:
+Artifacts validated and ready to freeze
+Validated with minor remaining corrections
+Validated with moderate remaining corrections
+Significant rework still required
+2. Verification of the v7 corrections
+Briefly report whether each is correctly resolved:
+-mandatory `AutomationDegree` restoration / metamodel conformance;
+-narrow AUTO rule remains intact;
+-CBQ-04 QSB = 22;
+-Vuex Preservation / MD-018 clarification.
+3. Remaining or newly introduced issues
+Only report actual remaining problems. For each:
+-affected artifact/IDs;
+-severity;
+-reason/evidence;
+-recommended correction;
+-metric impact, if any.
+If none, explicitly write:
+No remaining inconsistencies identified.
+4. Recomputed evaluation profile
+Independently report and compare with v7:
+-N_MKI;
+-RA-F/P/T/U;
+-SE-2/1/0 and total facets;
+-SD/MR/CCR;
+-Core AQ D/P/N and QSB values;
+-Extended AQ D/P/N;
+-valid MD count and MDD.
+5. Freeze recommendation
+Answer explicitly:
+Are the v7 artifacts sufficiently faithful, internally consistent, reproducible, and conformant to the frozen SMDSL metamodel to freeze as the corrected Vue case?
+
+Answer YES or NO, followed by a short justification.
+Please keep the response concise and focused. Do not repeat earlier resolved audit findings unless they have become inconsistent again.
+***
+I'll load the v7 artifacts, rerun the earlier checks, and add a full lower-bound conformance check against the frozen `.ecore`.
+
+Next is a generic conformance check driven by the `.ecore`. It covers class and feature names, lower and upper bounds, reference targets and their types, and enum literals.
+
+The only conformance error left is `difficulty` on `_ad0082`. OperatorHelp has no such attribute in the `.ecore`. I'll confirm, and check the restored degrees and the Vuex preservation element.
+
+## 1. Overall verification verdict
+
+**Validated with minor remaining corrections.**
+
+Everything you asked me to check is correctly implemented. I also ran a full conformance check of the v7 model against the frozen `SMDSL.ecore`, covering every feature, bound, reference type and enum literal. It found one attribute that the metamodel does not allow. That problem was already in v5, and my Round-2 and Round-3 checks missed it because they only tested lower bounds.
+
+## 2. Verification of the v7 corrections
+
+- **Mandatory `AutomationDegree` restored: resolved.**
+  - `_ad0016`, `_ad0017`, `_ad0020`, `_ad0028` and `_ad0053` are back as OperatorHelp(kind=MANUAL), each with `_op0001`.
+  - All 80 Transformations now have exactly one degree: 8 FullAutomation + 58 OperatorHelp + 14 NoDirectMapping.
+  - Every lower and upper bound in the `.ecore` is now satisfied.
+- **Narrow AUTO rule: intact.**
+  - MKI-030, 031, 037, 047 and 087 have no AUTO facet.
+  - None of the five restored degree IDs appears in any MKI trace.
+  - The CBQ-04 reference answer set still equals the AUTO-faceted set, at 26 items.
+  - MD-019 now states the difference between the AUTO facet and the mandatory degree.
+- **CBQ-04 QSB = 22: correct.**
+  - It recomputes as 22 from the MKIs' ESLs.
+  - The ESL-004 contribution (MKI-062, MKI-081) is present.
+  - No source–MKI pairs are missing and none are spurious.
+- **Vuex Preservation and MD-018: resolved.**
+  - `_c0117` preserves Vuex 3 (`_f0011`) with SEMANTICALLY_PRESERVED. Its name, its reason, the MKI-090 interpretation and MD-018 now all say the same thing: continuity of existing-store behavior, not identical API.
+  - That rationale is defensible and clearly distinguished from the syntactic case `_c0118`.
+
+## 3. Remaining or newly introduced issues
+
+**V7-01 — `_ad0082` carries an attribute OperatorHelp does not have**
+- **Affected:** `_ad0082` (the degree of `_c0122`; traced by MKI-095 and MKI-131).
+- **Severity:** Minor, but it blocks conformance.
+- **Evidence:** `_ad0082` is OperatorHelp with `difficulty="COMPLEX"`. In the `.ecore`, `difficulty` exists only on FullAutomation and NoDirectMapping; OperatorHelp has only `kind` and `operators`. EMF would reject this attribute ("Feature 'difficulty' not found") when loading the model. It was introduced in v5 and is unchanged since.
+- **Recommended correction:** remove `difficulty` from `_ad0082`. If complexity matters there, put it in `_c0122.relation`.
+- **Metric impact:** none. MKI-095 (AUTO:1) and MKI-131 (AUTO:2) keep their codes, because `kind=MIX` and the typed steps are unaffected.
+
+Apart from V7-01, no other inconsistencies were found.
+
+## 4. Recomputed evaluation profile
+
+| Measure | v7 reported | Recomputed |
+|---|---|---|
+| N_MKI | 131 | 131 |
+| RA F/P/T/U | 53 / 78 / 0 / 0 (40.5% / 59.5%) | identical |
+| SE-2 / SE-1 / SE-0 (total) | 317 / 101 / 5 (423); 74.9 / 23.9 / 1.2% | identical |
+| SD per concern | 7, 7, 10, 4, 6, 6, 5, 9, 9, 3, 2, 2 (median 6, max 10) | identical |
+| MR > 1 | MC-01 = 2, MC-03 = 2, MC-10 = 2 | identical |
+| CCR | 9/12 = 75.0% | identical |
+| Core AQ D/P/N | 3 / 5 / 0 | identical |
+| Core QSB, CBQ-01 to 08 | 12, 25, 3, 22, 2, 7, 26, 16 (median 14) | identical |
+| Extended AQ D/P/N (exploratory) | 0 / 7 / 0 | identical |
+| Valid MDs / MDD | 23 / 0.176 | identical |
+
+All IDs and `xmi:id`s resolve, with none duplicated or orphaned. Facet codes match SE codes for every MKI. RA is consistent with SE. Every SE level ≥ 1 has a supporting construct. The Markdown rendering matches all five CSVs exactly.
+
+## 5. Freeze recommendation
+
+**NO, pending a one-line fix.** Once the `difficulty` attribute is removed from `_ad0082`, the answer is **YES**.
+
+The v7 artifacts are faithful to the frozen corpus, internally consistent and fully reproducible. Every metric recomputes exactly. The only defect is that one AutomationDegree element uses an attribute the frozen metamodel does not define. Removing it changes no metric. After that, the model conforms completely, and I have no remaining objection to freezing v7 as the corrected Vue case.
+***
+Please find the corrected v7 artifacts attached again. I manually fixed the only remaining issue from your previous verification by removing the invalid `difficulty` attribute from OperatorHelp `_ad0082`. Please perform one final focused verification using the same frozen evaluation protocol, SMDSL rules, and `SMDSL.ecore`.
+Check:
+-full model conformance to the frozen `.ecore`;
+-that `_ad0082` is now valid;
+-all IDs/references and trace links;
+-RA/SE consistency;
+-CBQ-04 QSB = 22;
+-RA, SE, KC, AQ and MJ totals.
+
+Return only:
+MODEL CONFORMANCE: pass / fail
+INTERNAL CONSISTENCY: pass / fail
+METRICS RECOMPUTE: pass / fail
+REMAINING ISSUES: none, or briefly list them
+READY TO FREEZE VUE CASE: YES / NO
+If YES, briefly confirm that the v7 artifacts can now be frozen as the corrected Vue evaluation case.
+***
+**MODEL CONFORMANCE: pass.** The full check against the frozen `SMDSL.ecore` (every class, feature, lower and upper bound, reference target type and enum literal) finds 0 errors. `_ad0082` is now `OperatorHelp kind="MIX" operators="_op0001"`, which is valid. Compared with the previous v7 model, that attribute removal is the only change.
+
+**INTERNAL CONSISTENCY: pass.**
+- All 520 `xmi:id`s are unique, and every MKI→model trace and model reference resolves.
+- No correspondence, PMR or mapping is orphaned.
+- All five CSVs are unchanged from the previous v7 and match the Evidence Record Markdown row for row.
+- Facet lists and SE codes agree, RA follows SE, and every SE level of 1 or 2 has a supporting construct in the model.
+
+**METRICS RECOMPUTE: pass.** All values match v7 exactly:
+
+| Measure | Recomputed value |
+|---|---|
+| N_MKI | 131 |
+| RA F / P / T / U | 53 / 78 / 0 / 0 |
+| SE-2 / SE-1 / SE-0 (total) | 317 / 101 / 5 (423) |
+| KC | SD median 6, max 10; CCR 9/12 = 75.0% |
+| Core AQ D / P / N | 3 / 5 / 0 |
+| Core QSB (CBQ-01 to CBQ-08) | 12, 25, 3, 22, 2, 7, 26, 16; median 14 |
+| CBQ-04 QSB | 22 |
+| Extended AQ D / P / N (exploratory) | 0 / 7 / 0 |
+| Modeling Decisions / MDD | 23 / 0.176 |
+
+**REMAINING ISSUES:** none.
+
+**READY TO FREEZE VUE CASE: YES.** The v7 artifacts are faithful to the frozen corpus, internally consistent, fully reproducible and conformant to the frozen metamodel. They can be frozen as the corrected Vue 2 → Vue 3 evaluation case. The SMDSL limitations you recorded stay visible in the results as findings, not defects:
+- textual applicability and version predicates;
+- no first-class tool identity;
+- NoDirectMapping cannot also express FullAutomation;
+- Strategy can only be hosted by a Transformation;
+- relation kinds are untyped text;
+- no relation kind for optional additions or modernization;
+- the effect and bridge-scope enums allow only one value.
+***
+We have now frozen the corrected v7 Vue 2 → Vue 3 evaluation case. You previously:
+-independently learned the evaluation framework;
+-independently read the frozen Vue migration corpus before seeing SMDSL;
+-independently learned SMDSL from its paper, figure, and frozen .ecore;
+-audited our extracted MKIs, facets, Migration Concerns, RASs, Modeling Decisions, concrete model, and evaluation results;
+-challenged our interpretations and corrections over several audit rounds;
+-finally confirmed that v7 is internally consistent, reproducible, and conformant to the frozen SMDSL metamodel.
+We are not performing a broader corpus-completeness audit. The evaluation is explicitly scoped to the frozen documentation corpus used in this case. Please now provide a concise final independent validation report. The goal is not to repeat the previous audits. Instead, synthesize your final judgement of the corrected case. Please address the following:
+1. Framework understanding
+In one short paragraph, state whether the final evaluation procedure and its main units—MKI, semantic facet, Migration Concern, RAS, Modeling Decision, RA, SE, KC, AQ, and MJ—are sufficiently clear and coherent for this case.
+2. Within-corpus migration understanding
+State whether the final v7 artifacts substantially reflect the migration knowledge present in the frozen Vue corpus. Briefly comment on:
+-important omissions;
+-factual inaccuracies;
+-unsupported interpretations.
+3. MKIs and Migration Concerns
+State whether:
+-the MKIs are substantially complete for the frozen corpus;
+-their granularity is reasonable;
+-the Migration Concerns follow their intended source/domain-driven definition.
+Do not reopen minor defensible alternatives unless they materially affect the conclusion.
+4. Evidence → SMDSL model connection
+This is the central question.
+Did the final v7 artifacts correctly connect the source-grounded Vue migration knowledge to the SMDSL representation?
+Comment briefly on:
+-faithfulness of the concrete model;
+-appropriateness of the main SMDSL constructs used;
+-separation of source evidence from modeling judgement;
+-traceability from MKIs to model elements.
+5. Evaluation results
+State whether the final RA, SE, KC, AQ and MJ results are reproducible and defensible under the frozen evaluation protocol. Use the final v7 values as the evaluated profile:
+N_MKI = 131
+RA = 53 F / 78 P / 0 T / 0 U
+SE = 317 SE-2 / 101 SE-1 / 5 SE-0 across 423 facet occurrences
+KC = CCR 9/12 = 75%
+Core AQ = 3 D / 5 P / 0 N
+Core QSB = 12, 25, 3, 22, 2, 7, 26, 16
+Extended AQ = 0 D / 7 P / 0 N, exploratory
+MJ = 23 Modeling Decisions; MDD = 0.176
+6. Genuine SMDSL limitations observed
+Briefly identify the most important limitations revealed by the case. Distinguish clearly between:
+-limitations of SMDSL;
+-limitations/errors of the modeler;
+-limitations of the evaluation protocol.
+Focus only on findings that remain after the final corrections.
+7. Independent modeler judgement
+Answer this explicitly:
+If you were an experienced modeler who understood both the Vue 2 → Vue 3 migration and SMDSL, and you were given the same frozen corpus, would the final v7 model be a reasonable concrete SMDSL model that you could have produced yourself?
+Choose one:
+-Yes, substantially the same model
+-Yes, with some defensible alternative modeling choices
+-Partly; I would model significant parts differently
+-No; the model is materially inconsistent with my understanding
+Explain in no more than one short paragraph. Also answer:
+Is the final model broadly consistent with the independent understanding of the Vue migration that you formed before seeing our artifacts?
+8. Final independent verdict
+Choose exactly one:
+-Strongly validated
+-Validated with minor qualifications
+-Validated with moderate qualifications
+-Material concerns remain
+Then provide no more than two short paragraphs explaining the verdict. Please keep the full response concise and focused. This is intended to serve as the final archived independent LLM cross-check of the Vue case, not as another detailed audit.
+***
+## 1. Framework understanding
+
+The final procedure and its units are clear and coherent enough for this case. Freezing the corpus, then extracting MKIs with their facets independently of SMDSL, then forming concerns, deriving RASs, modeling while recording MDs, and finally coding is an order that was followed and can be audited. The updated definitions resolved the ambiguities I raised in my first review, including when facets are identified, how MR is counted, and how AQ handles absent or empty items. The clarifications Q1–Q8 fixed the intended meaning of the SMDSL constructs that were open to more than one reading.
+
+## 2. Within-corpus migration understanding
+
+Yes. The v7 artifacts substantially reflect the migration knowledge in the frozen corpus.
+
+- **Omissions:** none of importance remain. The Migration Build categories, TypeScript shim, tooling prerequisites, codemod path, v-bind mitigation and Vue 2.7/Extended LTS fallback were all added during correction.
+- **Factual inaccuracies:** none remain. MKI-065 was corrected.
+- **Unsupported interpretations:** none remain. The automation claims and the NoDirectMapping approximations that went beyond the evidence were removed, and modality inferences such as "optional modernization" are labelled as interpretation.
+- **Source conflict:** the one official-source conflict (index `vnode-` vs dedicated page `vue:`) is preserved transparently in MD-015, not silently resolved.
+
+## 3. MKIs and Migration Concerns
+
+- **Completeness:** the 131 MKIs are substantially complete for the frozen corpus.
+- **Granularity:** reasonable. The remaining splits are defensible: per-API global moves, and the keyCode modifier vs manual `event.key` fallback.
+- **Concerns:** the 12 Migration Concerns are source/domain-driven and coherent. The one known divergence between concerns and model placement (Router and Vuex, MD-022) is recorded openly and was not reorganized to improve KC.
+
+## 4. Evidence → SMDSL model connection
+
+Yes. v7 connects the source-grounded knowledge to SMDSL correctly.
+
+- **Faithfulness:** the model conforms fully to the frozen `.ecore`.
+- **Constructs used as intended:**
+  - Bridge, Transformation and a TEMPORARILY_RETAINED Preservation for `@vue/compat`.
+  - NoDirectMapping without targets, with approximations only where documented.
+  - SUPPORT_REMOVED effects kept separate from the no-target relation.
+  - Intent-conditioned Transformations for Vue.extend, Vue.prototype and prop-default access.
+  - PMRs plus ABSENT conditions for eligibility.
+  - The 12-step workflow and the codemod path as ordered Strategies.
+- **Separation of evidence from judgement:**
+  - The AUTO facet is evidence-derived; the mandatory automation degree is a modeler expectation.
+  - Interpretation fields are distinct from statements.
+  - MDs document the non-trivial choices.
+- **Traceability:** every MKI→`xmi:id` link resolves and points to semantically correct elements.
+
+## 5. Evaluation results
+
+The final profile is reproducible and defensible under the frozen protocol. Every value recomputes exactly from the canonical records and the model:
+- N_MKI 131;
+- RA 53 F / 78 P / 0 T / 0 U;
+- SE 317 / 101 / 5 across 423 facet occurrences;
+- CCR 9/12 = 75%;
+- Core AQ 3 D / 5 P / 0 N, with QSB 12, 25, 3, 22, 2, 7, 26, 16;
+- Extended AQ 0 D / 7 P / 0 N, exploratory;
+- 23 MDs, MDD 0.176.
+
+Two readings matter for the conclusions:
+- **SE-0 is low (1.2%)** because missing constructs were repaired before coding and facets were removed where they were not evidence-supported. It does not mean SMDSL encodes everything. The roughly 24% SE-1 share is where the textual semantics sit.
+- **Four of the 53 RA-F items** (MKI-034/035/092/101) are bare target Features. Their RA-F status depends on the interpretation adopted for target-only capabilities.
+
+## 6. Genuine limitations remaining
+
+**Limitations of SMDSL**
+- Applicability and version predicates are free text.
+- Tool identity is not first-class.
+- NoDirectMapping occupies the automation slot, so a fully automated removal cannot be expressed (MKI-025).
+- A Strategy can only be hosted by a Transformation, which forces a hosting decision for whole-migration procedures and leaves procedures attached to SemanticEffects textual.
+- `Transformation.relation` is untyped.
+- There is no relation kind for optional additions or modernization, so modality is carried by conditions and prose.
+- The effect and bridge-scope enums allow only one value.
+- Target-only capabilities can only be bare Features, which cannot distinguish "new" from "pre-existing".
+
+**Modeler errors:** none remain after correction. The errors found across the rounds were automation over-claiming, generous SE-1 coding, NoDirectMapping targets, polarity, duplicates, trace links and conformance slips. They show that faithful SMDSL modeling needs careful discipline, and that is itself MJ-relevant evidence.
+
+**Limitations of the evaluation protocol**
+- The extraction, modeling and coding were done by one researcher, with LLM audit standing in for inter-coder reliability.
+- RASs are effectively facet filters, so facet errors propagate directly into AQ.
+- QSB is a proxy for synthesis burden, not measured effort.
+- MDs are self-reported.
+- EBQ freeze timing could not be verified, so the EBQs are rightly treated as exploratory.
+- My own corpus reading went through an extraction layer, and one practitioner source (ESL-046) was unreachable for me. No MKI depends on it.
+
+## 7. Independent modeler judgement
+
+**Yes, with some defensible alternative modeling choices.** An experienced modeler with the same corpus could reasonably produce this model. Some choices I might have made differently, all defensible:
+- an ordinary Transformation instead of NoDirectMapping for filters, the event bus and `$children`;
+- merging the per-API global moves;
+- placing Router and Vuex in the ecosystem Mapping;
+- treating Vuex 4 as syntactic rather than semantic preservation.
+
+None of these changes the case's conclusions.
+
+**Is the model consistent with my independent understanding?** Yes. It is broadly consistent with the understanding I formed before seeing your artifacts. The items my blind reading flagged (the `vnode-`/`vue:` conflict, the compatibility categories, the TypeScript shim, the codemod path, the automation evidence) are all now represented faithfully.
+
+## 8. Final independent verdict
+
+**Validated with minor qualifications.**
+
+The frozen v7 Vue case faithfully captures the migration knowledge in its corpus. It represents that knowledge in SMDSL using constructs as they are intended, keeps evidence separate from modeling judgement, and yields an evaluation profile that is fully reproducible and protocol-conformant. The audit rounds corrected real errors without optimizing the results: the genuine SMDSL limitations stayed visible and are reported as findings.
+
+The qualifications concern interpretation rather than correctness:
+- Low SE-0 should not be read as near-complete structural explicitness, because SE-1 carries substantial textual semantics.
+- A few RA-F classifications depend on the chosen treatment of target-only capabilities.
+- The Extended AQ results are exploratory.
+- The validation rests on a single modeler plus an LLM auditor, not independent human coders.
+
+These should be stated wherever the Vue results are reported.
+
+If you want this archived alongside the specification, I can save it as a doc in the project.
+***

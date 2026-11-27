@@ -1,0 +1,1358 @@
+We are beginning a new migration case for the SMDSL evaluation:
+AngularJS 1.x → Angular
+Before you see any researcher-created MKIs, Migration Concerns, Benchmark Queries, Modeling Decisions, SMDSL model, RA/SE coding, or evaluation results, I want you to independently study the frozen migration corpus and develop your own understanding of this migration. This is a blind source-understanding stage. Your understanding from this stage will later serve as an independent baseline against which our researcher-created artifacts will be audited.
+
+1. Corpus boundary
+I am attaching the frozen:
+`AngularJSToAngular_SourceRegister_v1_pre_claude_audit.csv`
+It contains 61 registered Evidence Source Locations (ESLs). Treat this Source Register as the complete and authoritative corpus boundary for this case. Important rules:
+-Use only the registered sources and registered locations as scored migration evidence.
+-Do not silently expand a registered ESL to other sections of the same document.
+-You may use general framework knowledge to understand terminology, but it must not silently become migration evidence.
+-If you encounter relevant material outside a registered ESL, note it separately as an out-of-boundary observation, not as evidence for the frozen case.
+-Do not add new migration sources to the frozen corpus.
+-If a source cannot be retrieved, say exactly which ESLs are affected rather than reconstructing their content from memory.
+The previously proposed MadDevs article is not part of this frozen 61-ESL corpus, because it could not be reliably retrieved when the corpus was constructed. Do not treat it as evidence unless it appears in the attached Source Register.
+
+2. Source hierarchy
+The official Angular v17 migration documentation is the reference corpus. In particular, the frozen corpus includes sectioned locations from the Angular v17 material concerning the AngularJS → Angular migration. Other registered material may include:
+-official Angular/AngularJS documentation used for source/target semantics or corroboration;
+-official Angular upgrade/interoperability API documentation;
+-supplementary practitioner material;
+-historical migration tooling material;
+-industrial migration experience.
+Respect the role assigned to every source in the Source Register. Do not allow a later/current Angular document, practitioner article, historical tool page, or industrial case study to silently redefine the semantics of the Angular v17 reference migration. Where sources disagree, differ in age, describe different strategies, or apply to different Angular generations, preserve that distinction.
+
+3. Case boundary
+The principal evaluation boundary is:
+AngularJS 1.x → Angular, with Angular v17 migration documentation defining the principal target/reference migration semantics.
+
+This is important because contemporary Angular documentation may describe later practices such as newer standalone-oriented architecture, newer bootstrapping conventions, signals, or other post-v17 developments. Do not silently reinterpret the v17 migration guide through the latest Angular architecture. Later/current registered documentation may be used only according to its registered role and scope. Likewise, distinguish carefully between:
+-AngularJS 1.x semantics;
+-the historical Angular v17 migration path;
+-current Angular APIs that merely corroborate a mechanism;
+-practitioner recommendations;
+-industrial alternative migration strategies.
+
+
+4. Your task: independently learn the migration
+Read every registered ESL carefully. Develop an independent understanding of all migration knowledge represented in the frozen corpus. Do this before seeing any of our researcher artifacts. I want you to understand both the migration itself and the relevant source/target framework concepts well enough that you can later challenge our modeling decisions.
+Study the material at fine granularity. Do not reduce the case to simply:
+“use ngUpgrade and gradually rewrite the application.”
+
+I want the detailed migration knowledge underneath that statement.
+
+5. Build an internal evidence understanding
+Internally identify the atomic migration assertions supported by the corpus. Think in terms of statements such as:
+-what exists in AngularJS;
+-what exists in Angular;
+-what must change;
+-what may remain temporarily;
+-what can coexist;
+-what requires preparation;
+-what applies only under a condition;
+-what is a migration strategy rather than an individual feature mapping;
+-what has no straightforward Angular equivalent;
+-what is automated or tool-assisted;
+-what requires manual redesign;
+-what introduces behavioral or architectural consequences;
+-what must eventually be removed;
+-what constitutes a temporary migration mechanism;
+-what constitutes validation/testing knowledge;
+-what is merely advice rather than a mandatory requirement.
+Do not force every source sentence into a migration relation. Distinguish migration knowledge from general framework explanation. Keep source provenance mentally attached to every assertion.
+
+6. Migration areas that require especially careful inspection
+Do not assume the following list is exhaustive, and do not assume any particular modeling outcome from it. It is simply a completeness checklist for your source review. Pay close attention to evidence concerning:
+Migration strategy and preparation
+-rewrite versus incremental migration;
+-preparation before hybrid migration;
+-application structure preparation;
+-TypeScript adoption;
+-module/module-loader/build preparation where documented;
+-migration order;
+-bottom-up or feature-by-feature migration;
+-business/technical criteria affecting strategy choice.
+AngularJS component/directive preparation
+-component directives;
+-controllers;
+-bindings;
+-lifecycle behavior;
+-directive restrictions or features that make migration easier or harder;
+-AngularJS directive capabilities that may lack a straightforward Angular counterpart.
+Hybrid AngularJS + Angular execution
+-`@angular/upgrade/static`;
+-`UpgradeModule`;
+-bootstrap order;
+-Angular and AngularJS running simultaneously;
+-framework boundaries;
+-hybrid-application lifecycle;
+-eventual AngularJS removal.
+DOM ownership
+-Understand precisely which framework owns which DOM regions and what happens when upgraded or downgraded components cross framework boundaries.
+Dependency injection
+Study both directions carefully:
+-AngularJS services used by Angular;
+-Angular services used by AngularJS;
+-injector boundaries;
+-any limitations or adaptation mechanisms.
+Component interoperability
+Study independently:
+-Angular components used from AngularJS;
+-AngularJS components used from Angular;
+-wrappers/adapters;
+-inputs and outputs;
+-binding translation;
+-component nesting and ownership constraints.
+Change detection
+Understand:
+-AngularJS digest behavior;
+-Angular change detection;
+-how the hybrid application coordinates them;
+-performance implications described by the corpus;
+-any limitations of alternative/lazy integration approaches.
+Routing and location
+Study:
+-AngularJS routing/location;
+-Angular routing/location;
+-unified or synchronized URL/location behavior;
+-route migration;
+-hybrid routing;
+-route-by-route or lazy migration where documented.
+Lazy migration / lazy framework loading
+Distinguish carefully between:
+-bootstrapping both frameworks together;
+-lazy-loading or lazily bootstrapping AngularJS;
+-any corresponding performance or architectural implications.
+AngularJS → Angular concept/API changes
+Inspect the detailed concept mapping material, including where relevant:
+-controllers/components;
+-bindings;
+-template syntax;
+-directives;
+-lifecycle;
+-filters/pipes;
+-services;
+-dependency injection;
+-events;
+-forms;
+-routing;
+-HTTP/data access;
+-any AngularJS feature for which the official documentation does not identify a comparable Angular construct.
+Do not invent a target equivalent merely because a custom Angular implementation could theoretically be written.
+Migration tooling and assessment
+Where registered evidence discusses tooling, distinguish:
+-actual code transformation;
+-static assessment;
+-migration recommendations;
+-complexity analysis;
+-automation;
+-operator assistance.
+Do not conflate these categories.
+Testing and validation
+Identify:
+-tests that can continue running;
+-tests that need adaptation;
+-hybrid testing concerns;
+-validation after individual migration steps;
+-final verification before AngularJS removal.
+Completion / decommissioning
+Identify evidence concerning:
+-conditions for removing AngularJS;
+-removing interoperability infrastructure;
+-deleting upgrade adapters;
+-eliminating hybrid bootstrap;
+-final Angular-only state.
+Alternative migration approaches
+If registered supplementary or industrial sources describe alternatives to the main official ngUpgrade path, understand them independently and preserve their source-specific scope. Do not merge alternative architectures into the official reference strategy.
+
+7. Source conflicts and ambiguities
+Actively look for disagreement or tension among sources. Examples of questions to investigate independently include:
+-Does later Angular documentation still describe an API exactly as the v17 guide does?
+-Do practitioner sources recommend a migration order different from the official guide?
+-Are some techniques historical rather than current?
+-Do some sources describe full hybrid bootstrap while others describe lazy or isolated coexistence?
+-Do industrial sources use Angular Elements or another boundary mechanism rather than ngUpgrade?
+-Are some recommendations universal while others depend on application architecture?
+-Does a source describe something as a requirement while another presents it only as advice?
+-Are there AngularJS concepts that one source treats as directly migratable while another requires redesign?
+Do not automatically reconcile conflicting claims.
+Record:
+-what each source says;
+-its source role;
+-its applicable scope;
+-whether the conflict can be resolved from evidence;
+-or whether it should remain visible in the eventual Evidence Record.
+
+8. Independently anticipate migration concerns
+Before seeing our Migration Concerns, form your own view of the major source/domain-driven concern areas into which this migration knowledge naturally clusters. These concerns should arise from the migration domain, not from SMDSL's classes. For example, ask:
+-Which migration problems would a practitioner naturally investigate together?
+-Which knowledge is distributed across several documents but answers one migration concern?
+-Which concerns cut across multiple technical mappings?
+Do not try to match any concern structure you think we may have created.
+
+9. Independence requirement
+This is critical. At this stage you must not see or infer from our researcher-created artifacts:
+-our MKI inventory;
+-our Migration Concerns;
+-our semantic-facet assignments;
+-our Benchmark Queries or RASs;
+-our Modeling Decisions;
+-our SMDSL model;
+-our RA/SE coding;
+-our KC/AQ/MJ results.
+Your role is to form a genuinely independent source-based understanding first. Later, I will provide those artifacts and ask you to audit whether our chain
+source evidence → MKIs → concerns → benchmark answers → SMDSL model → evaluation results
+
+faithfully follows the source corpus. Do not tailor your blind understanding to what you expect our model to contain.
+
+10. Retrieval discipline
+Please actually inspect every registered location that you can access. For each ESL, internally track one of:
+-reviewed successfully;
+-partially retrievable;
+-unavailable;
+-ambiguous/version drift.
+If a page redirects to current documentation, verify whether the content still corresponds to the registered v17 location before treating it as evidence. If the registered version cannot be recovered reliably, say so. Do not substitute remembered Angular knowledge for inaccessible source text.
+
+11. What I want from you now
+Do not send me a full MKI table or proposed SMDSL model yet. First complete the blind source-understanding phase. Then respond concisely with the following structure:
+-CORPUS BOUNDARY
+—Confirm the number of registered ESLs and that you treated the Source Register as exhaustive for scored evidence.
+-RETRIEVAL STATUS
+—how many ESLs you reviewed successfully;
+—which, if any, were only partially retrievable;
+—which were unavailable;
+—whether any registered v17 pages redirected or created version ambiguity.
+-BLIND MIGRATION UNDERSTANDING
+State whether you now have a sufficiently detailed independent understanding of:
+—source AngularJS concepts;
+—target Angular concepts;
+—migration strategies;
+—hybrid interoperability;
+—component/service migration;
+—DOM/DI/change-detection issues;
+—routing/location;
+—migration ordering;
+—tooling/automation;
+—testing;
+—final decommissioning.
+Do not reveal our artifacts because you have not seen them.
+-IMPORTANT SOURCE TENSIONS / AMBIGUITIES
+—Briefly identify the most important source conflicts, scope boundaries, historical/current-version tensions, or unclear statements that should later be checked against our Evidence Record.
+-EXPECTED HARD MODELING AREAS
+—Without constructing our model, briefly identify migration knowledge that you predict may be difficult to represent faithfully in SMDSL.
+-INDEPENDENCE STATUS
+—State explicitly:
+I have not seen the researcher-created AngularJS → Angular MKIs, concerns, benchmark queries, Modeling Decisions, SMDSL model, or evaluation results.
+
+-READINESS
+Finish with exactly one:
+—READY FOR RESEARCHER ARTIFACTS
+or
+—NOT READY — SOURCE ACCESS GAPS REMAIN
+If you choose NOT READY, list only the source-access gaps that prevent a defensible blind baseline. The purpose of this stage is to establish a clean independent baseline before the artifact audit.
+***
+I'll retrieve every registered document and review each ESL section, starting with the v17 upgrade guide and quick reference.
+
+## CORPUS BOUNDARY
+
+**61 registered ESLs** (ANG-ESL-001 to ANG-ESL-061). I treated the Source Register as the complete boundary for scored evidence. The MadDevs article and other relevant pages that came up in searches were not used as evidence. Material I saw outside a registered location is recorded separately as out-of-boundary.
+
+## RETRIEVAL STATUS
+
+- **Reviewed: 60.**
+- **Partially retrievable: 1.**
+  - ESL-047 (angular.dev LocationUpgradeModule) could not be fetched directly.
+  - I saw its v17 archived equivalent "NgModule used for providing and configuring Angular's Unified Location Service for upgrading", with a static `config(LocationUpgradeConfig)` method. I also saw the current config fields as search snippets.
+  - The v17 guide section on this module (ESL-022) was fully reviewed, so the gap is small.
+- **Unavailable: none.**
+
+**Retrieval routes and version notes:**
+- **v17 guide and Quick Reference (ESL-001 to ESL-041).** The v17 pages are rendered client-side, so a direct fetch returns only an empty stub. I confirmed the archived page is genuine "archived documentation for Angular v17". I then reviewed the version-matched source: the Angular 17.3.x documentation markdown plus every code example the guide embeds. angular.io redirects to v17.angular.io, so there was no ambiguity about which version this is.
+- **One section in that source is not part of the corpus.** "Using Ahead-of-time compilation with hybrid apps" sits inside an HTML comment and is not shown on the page, so I excluded it. Only the PhoneCat AOT section (ESL-032) counts.
+- **AngularJS Components guide (ESL-042):** reviewed from the AngularJS project's documentation source.
+- **Angular API pages (ESL-043 to ESL-046, ESL-048):** these are current documentation. The pages show v22 and a v22.2.6 build. They are consistent with v17 on mechanism, but use post-v17 idioms. For example, the current UpgradeComponent example declares `standalone: false`. It extends `UpgradeComponent`, declares `hero = input.required<Hero>()` and `onRemove = output<void>()`.
+- **ESL-060:** the registered URL is on blog.angular.dev. I fetched the same post on blog.angular.io; the page does not show a date.
+- **House of Angular (ESL-049 to ESL-059):** dated 21 October 2026.
+- **Capital One (ESL-061):** dated January 22, 2019.
+
+## BLIND MIGRATION UNDERSTANDING
+
+I now have a sufficiently detailed independent understanding of every area you listed:
+- AngularJS 1.x concepts (component directives, the component API, binding types, lifecycle hooks, digest, `$location`, ngRoute).
+- Angular targets as they stood in the v17 guide (NgModules, DI hierarchy, zone, pipes, router).
+- Migration strategies and the preparation steps.
+- Hybrid bootstrap and `UpgradeModule`.
+- Rules on which framework owns which DOM element.
+- DI in both directions, change detection and `propagateDigest`.
+- Component interop: input/output syntax rules, how AngularJS bindings translate when upgrading, and content projection vs transclusion.
+- Routing and location: the unified location service, lazy-loading AngularJS behind a custom route matcher, and the final switch to the Angular router.
+- Migration ordering, tooling and assessment, the E2E and unit-test migration, and decommissioning AngularJS at the end.
+
+## IMPORTANT SOURCE TENSIONS / AMBIGUITIES
+
+1. **Three different coexistence models, which should not be merged:**
+   - Full `UpgradeModule` hybrid: Angular bootstraps first and AngularJS owns the root template.
+   - The v17 "Lazy Loading AngularJS" pattern: an Angular-hosted app that bootstraps AngularJS separately on demand, with no DI or change-detection bridge.
+   - `downgradeModule`: bootstraps the Angular part on demand. It cannot be used in the same hybrid application as `UpgradeModule`, and it does not automatically run an AngularJS `$digest()`.
+2. **Angular Elements is a separate strategy.** It appears in House of Angular and Capital One, not in the v17 reference guide. Capital One rejected ngUpgrade because UpgradeModule could not support two AngularJS components being upgraded on the same page at once. That is an industrial claim with no official corroboration. Capital One also reports a limitation of its own: content projection only works if it renders on first page load.
+3. **v17 guidance versus current-Angular guidance.**
+   - House of Angular assumes standalone components and signals, and notes that the standard zoneless bootstrap and the traditional `UpgradeModule` setup are not interchangeable.
+   - The v17 guide relies on NgModule declarations and the Angular zone, and uses SystemJS/QuickStart, Bower, Protractor and Karma.
+   - House of Angular recommends Vitest (described as the default since Angular 21) or Jest.
+4. **Stale text inside an ESL.** The ESL-032 text says to bootstrap an "AppComponentFactory" generated by the AOT compiler. The embedded example simply calls `bootstrapModule(AppModule)`.
+5. **Support status is time-bound.** The v17 guide says ngUpgrade is feature-complete, with fixes promised until 31 December 2023. The current API pages still mark the package stable.
+6. **The status of the assessment tool conflicts.**
+   - ESL-060 presents an official tool that analyzes an AngularJS application and recommends a migration path. It is analysis only, with no code transformation.
+   - House of Angular says no official assessment tool exists. The ngMigration Assistant still runs but hasn't been updated since 2018.
+7. **Routing migration order.** In PhoneCat, the Angular router arrives as a final cutover, and that same step removes `UpgradeModule`. The lazy-load matcher and the unified location service, by contrast, support incremental, route-level coexistence.
+8. **Lifecycle mapping.**
+   - The v17 guide calls the `$onInit`, `$onDestroy` and `$onChanges` equivalents "nearly exact".
+   - The AngularJS guide says `$postLink` has no direct mapping.
+   - House of Angular maps `$postLink` to `ngAfterViewInit` but marks it as approximate.
+   - `$doCheck` is not addressed by the v17 guide.
+9. **Ambiguous statements inside individual sources.**
+   - The current UpgradeModule mental-model text on kebab-case vs camelCase reads like a typo.
+   - The v17 rule "only services from the Angular root injector can be downgraded" does not appear in the current downgradeInjectable page.
+10. **Migration-order advice differs.** House of Angular says to migrate services first and low-level components before full-page views. The v17 guide supports working bottom-up (downgrade) or top-down (upgrade), and PhoneCat starts with the service.
+
+## EXPECTED HARD MODELING AREAS
+
+- **The bridge mechanisms.** UpgradeModule, downgradeComponent/UpgradeComponent and the factory providers are temporary, with explicit removal steps. A Bridge with cleanup is plausible here, but the three coexistence models need to stay distinct, and Elements and the lazy-load pattern are not bridges in the same sense.
+- **Ownership rules.** DOM ownership, injector boundaries and host-element ownership are constraints, not feature-to-feature mappings.
+- **Change-detection coupling.** `propagateDigest`, redundant `$apply`, and `downgradeModule` requiring manual notification are behavioral effects, partly conditional.
+- **Constructs with no Angular equivalent:**
+  - `filter` and `orderBy`, where the guidance is to handle it in the component or write a custom pipe;
+  - `compile`, `replace` and `priority`/`terminal` directive options;
+  - attribute- or class-triggered directives, which cannot be upgraded;
+  - `$postLink`.
+- **Semantic effects:**
+  - Angular expressions do not fail silently on undefined values;
+  - `ngClass` values are not evaluated automatically;
+  - the service now returns Observables instead of promises;
+  - `limitTo` becomes `slice` with the parameter order reversed.
+- **Alternative strategies and choice criteria.** Rewrite vs ngUpgrade vs Elements vs lazy loading, plus migration ordering, which is advice-level and differs by source.
+- **Version scope inside the model.** v17 versus current idioms, and the stale AOT text.
+- **Tooling.** Analysis-only tools must not be read as transformation tools, and the vendor-reported effort claims must be treated as project-specific.
+- **Test migration.** Protractor matcher replacements and changes to the hybrid test configuration.
+
+## INDEPENDENCE STATUS
+
+I have not seen the researcher-created AngularJS → Angular MKIs, concerns, benchmark queries, Modeling Decisions, SMDSL model, or evaluation results.
+
+**READY FOR RESEARCHER ARTIFACTS**
+***
+I am now attaching the PDF corresponding to ANG-ESL-047, which was the only source location you previously marked as partially retrievable. Please review this PDF carefully and use it to complete your blind understanding of ESL-047. At this stage, you still must not inspect or infer anything from our researcher-created AngularJS → Angular artifacts. Please do the following:
+
+1. Read the attached PDF and identify exactly what migration knowledge is supported by the registered ESL-047 location.
+2. Compare it with what you previously inferred from:
+   * the archived v17 equivalent;
+   * ESL-022 in the official v17 migration guide;
+   * the search snippets you previously saw.
+3. State whether the PDF:
+   * confirms your previous understanding;
+   * adds any migration knowledge you had not previously captured;
+   * contradicts or qualifies anything you previously concluded;
+   * resolves any ambiguity around `LocationUpgradeModule`, unified location handling, or routing/location migration.
+4. Be strict about the registered source boundary. Use only the content of the registered ESL-047 location from the PDF as evidence for ESL-047. If the PDF contains other sections, do not silently add them to the frozen corpus.
+5. Update your previous blind-corpus status accordingly.
+
+Please respond only with:
+ESL-047 VERIFICATION
+A concise summary of the migration knowledge supported by ESL-047.
+CHANGE TO BLIND UNDERSTANDING
+State either:
+No material change
+or briefly describe any change to your previous migration understanding.
+SOURCE TENSIONS / QUALIFICATIONS
+State whether ESL-047 introduces or resolves any source/version tension.
+UPDATED RETRIEVAL STATUS
+Confirm whether the frozen 61-ESL corpus is now fully reviewed.
+READINESS
+Finish with exactly:
+READY FOR RESEARCHER ARTIFACTS
+if the blind corpus review is now complete.
+***
+## ESL-047 VERIFICATION
+
+The PDF is the current angular.dev API page (v22, built at v22.2.6). It has two pages; the second is only the site footer. The page supports three things:
+
+- **What it is:** `LocationUpgradeModule` from `@angular/common/upgrade` is an NgModule marked **stable**. It is "used for providing and configuring Angular's Unified Location Service for upgrading."
+- **How it is configured:** `static config(config?: LocationUpgradeConfig | undefined): ModuleWithProviders<LocationUpgradeModule>`. The configuration object is optional, and the method returns the module with its providers.
+- **Where the usage guidance lives:** the page links out to "Using the Unified Angular Location Service." It does not reproduce that guidance itself.
+
+The page does not list the config fields, does not mention `$locationShim`, has no usage example, and says nothing about routing. So ESL-047 supports only the module's existence, its purpose, its stable status and the configuration entry point.
+
+## CHANGE TO BLIND UNDERSTANDING
+
+No material change.
+
+The PDF matches the archived v17 equivalent I had seen, apart from one typing detail (`LocationUpgradeConfig | undefined`). It is consistent with ESL-022 in the v17 guide, which uses `LocationUpgradeModule.config()` with `useHash` and `hashPrefix`. That guide section remains the only registered evidence for:
+
+- `$locationShim` replacing AngularJS's `$location` service;
+- Angular taking over navigation and digest handling;
+- the specific config options.
+
+The full field list of `LocationUpgradeConfig` I saw earlier in search snippets (`useHash`, `hashPrefix`, `urlCodec`, `serverBaseHref`, `appBaseHref`) belongs to a separate, unregistered page. It stays out of the corpus.
+
+## SOURCE TENSIONS / QUALIFICATIONS
+
+The page resolves none of the earlier tensions and introduces only one minor qualification:
+
+- **Support status.** The current docs mark the module stable. That sits alongside the v17 guide's time-bound note on ngUpgrade support (fixes until 31 December 2023), which ESL-047 neither confirms nor contradicts.
+- **Usage guidance is outsourced.** The current API page sends readers to the separate unified-location guidance instead of carrying it. For any routing or location knowledge, ESL-022 remains the controlling source.
+- **No routing semantics.** ESL-047 says nothing about migrating routes or about the order of migration. It cannot settle the open question of whether routing moves over incrementally (route by route) or in one final cutover as in PhoneCat.
+
+## UPDATED RETRIEVAL STATUS
+
+All 61 ESLs are now reviewed. 60 are fully reviewed, and ESL-047 is reviewed from the PDF you supplied. None are partial or unavailable.
+
+The version notes from my previous report still apply:
+
+- The v17 guide and Quick Reference were reviewed from the Angular 17.3.x documentation source.
+- The `angular.dev` API pages, ESL-047 included, are current v22 pages and only corroborate the v17 guide.
+- The blog post (ESL-060) was retrieved from blog.angular.io, while the register points to blog.angular.dev.
+
+READY FOR RESEARCHER ARTIFACTS
+***
+You have now completed your blind review of all 61 frozen AngularJS → Angular ESLs and formed an independent migration understanding before seeing our researcher artifacts. I am now attaching our first researcher/modeler artifact set:
+
+* Source Register
+* Evidence Record
+* MKI Record
+* Migration Concern Record
+* Benchmark Query Record
+* Modeling Decision Record
+* concrete SMDSL `.model`
+* validation report
+
+Please perform the first independent audit of these artifacts against your blind source-understanding baseline. Do not create a better model from scratch. Audit whether our chain
+frozen sources → MKIs/facets → Migration Concerns → RAS/EBQs → Modeling Decisions → SMDSL model → RA/SE/KC/AQ/MJ
+faithfully follows the evidence.
+Focus especially on:
+
+* missing, unsupported, duplicated, or over-combined MKIs;
+* source/version/scope errors;
+* whether facets match the actual migration statements;
+* whether the 12 Migration Concerns are source/domain-driven rather than model-driven;
+* quality and completeness of Core RASs and Angular-specific EBQs;
+* whether non-trivial modeling choices are captured as Modeling Decisions;
+* whether SMDSL constructs are used semantically correctly, especially:
+   * Bridge vs Transformation;
+   * Preservation;
+   * NoDirectMapping;
+   * SemanticEffect;
+   * ApplicabilityCondition;
+   * PMR;
+   * Strategy/Step;
+   * automation degree;
+* whether difficult knowledge has been forced into SMDSL when it should instead remain partial, textual, or unrepresented;
+* whether temporary coexistence, cleanup, DOM ownership, DI boundaries, change detection, routing/location, strategy alternatives, tooling, and decommissioning are represented faithfully;
+* correctness of every MKI→model trace;
+* correctness of RA and SE;
+* recomputation of KC, ModelRegionCount, AQ, QSB, MD count and MDD;
+* `.ecore` conformance, IDs, references, inventory and cross-file consistency.
+
+Be particularly strict with cases from your blind review such as:
+
+* the three distinct coexistence models (`UpgradeModule`, lazy AngularJS loading, `downgradeModule`);
+* Angular Elements as a separate industrial strategy;
+* v17 versus current-Angular guidance;
+* direct versus approximate lifecycle mappings;
+* AngularJS constructs with no direct Angular equivalent;
+* ngMigration Assistant as assessment rather than transformation tooling;
+* migration-order differences among sources.
+
+For every issue you find, classify it as:
+A. Researcher/modeling error
+B. Defensible alternative interpretation/modeling choice
+C. Genuine SMDSL limitation
+D. Evaluation-protocol limitation
+For actual errors, give the minimum concrete correction. Please finish with:
+MATERIAL ISSUES
+List the issues in priority order.
+RECOMPUTED PROFILE
+Report independently recomputed RA, SE, KC, Core/Extended AQ and QSB, MD count/MDD, and model inventory.
+OVERALL VERDICT
+Choose exactly one:
+
+* Validated with no material reservations
+* Validated with minor/localized corrections
+* Validated with moderate qualifications
+* Material rework required
+
+NEXT STEP
+State whether the artifacts are ready for:
+
+* freeze,
+* a short correction round,
+* or substantial revision and re-audit.
+
+Be critical, evidence-driven, and concise. Do not reward the model for fitting SMDSL if the underlying migration knowledge has been distorted.
+***
+# Independent audit, round 1: AngularJS 1.x → Angular (researcher artifacts v1_pre_claude_audit)
+
+**What I checked and what holds.**
+- I compared the artifacts against my blind baseline and re-checked the cited wording in the registered sources: the v17 guide source, the AngularJS component guide, and ESL-048/050/054.
+- The model conforms to the ecore: 0 errors and 418 unique IDs.
+- The Evidence Record tables match the CSVs exactly (0 diffs).
+- Every reported count recomputes from the underlying records:
+  - RA 52 Full / 121 Partial / 0 / 1 Unrepresented.
+  - SE 361/173/2.
+  - Dispersion and model-region counts per concern, CCR 1/12.
+  - All QSBs; MDD 33/174.
+
+**Areas the artifacts get right:**
+- **Coexistence models.** The three are kept apart:
+  - UpgradeModule full hybrid (`_c0002`, `_st0002`);
+  - lazy AngularJS loaded without ngUpgrade (`_st0003`, `_c0056`);
+  - downgradeModule (`_c0026`/`_c0027`), labelled as current-version supplementary guidance.
+- **Angular Elements** is a separate strategy (`_st0005`, `_c0102`/`_c0103`).
+- **ngMigration Assistant** is not forced into a Transformation.
+- **No-equivalent constructs.** compile, replace, priority, terminal, filter and orderBy are correctly NoDirectMapping.
+- **Withdrawn preliminary finding.** MKI-038 ("Angular does not replace the host element") is supported verbatim by v17 line 109.
+
+---
+
+## Issues
+
+**ANG-A1-01: The automation facet and CBQ-04 contradict each other**
+- **Class / severity / confidence:** A. Moderate. High confidence.
+- **Evidence:**
+  - The facet is placed on MKI-062, 066, 077, 079, 094 and 100. Their sources (ESL-012/013/016/017/009/019) describe helper APIs (downgradeComponent, UpgradeComponent, factory providers, downgradeInjectable) and runtime digest synchronisation. None of them describes migration tooling.
+  - MD-030 explicitly treats helper APIs as automation (MIX).
+- **Problem:**
+  - This breaks the narrow automation rule applied in the Jakarta case (automation facet only on explicit tooling evidence).
+  - CBQ-04 is also inconsistent with its own answer set. It is classified "not answerable", yet 6 of its 7 items can be found through the OperatorHelp MIX values.
+- **Minimum correction, option (i), recommended for cross-case consistency:**
+  - Remove the automation facet from the six MKIs and set the 8 MIX values to MANUAL. Alternatively, keep MIX but document it in MD-030 as an API-assistance level, not tooling.
+  - CBQ-04's answer set becomes {MKI-175}. "Not answerable" is then correct for the right reason. QSB 10→1.
+- **Option (ii):** keep the broad facet. CBQ-04 must then be "partial" (Core AQ 1/7/0).
+- **Metric impact:**
+  - Under (i), SE-1 falls by 6 and those six MKIs become RA-Full.
+  - Core AQ stays 1D/6P/1N.
+
+**ANG-A1-02: `$postLink` is modeled as an ordinary Transformation**
+- **Class / severity / confidence:** A, with a B alternative. Moderate. Medium-high confidence.
+- **Evidence:**
+  - The AngularJS component guide (ESL-042, lines 169–171): `$postLink` is "analogous to the `ngAfterViewInit` and `ngAfterContentInit` hooks… there is no direct mapping".
+  - House of Angular (ESL-054) calls it "approximate; timing and semantics differ".
+- **Artifact:** `_c0020` is a MANUAL Transformation to `ngAfterViewInit` only. MKI-043 is absent from CBQ-01.
+- **Problem:**
+  - It contradicts the official "no direct mapping" statement.
+  - It drops `ngAfterContentInit`.
+  - It is inconsistent with MD-031 (filter/orderBy → NoDirectMapping with possibleApproximation).
+- **Correction:** make `_c0020` a NoDirectMapping with possibleApproximation pointing to `ngAfterViewInit` and `ngAfterContentInit`. Add MKI-043 to CBQ-01 and update MD-007.
+- **Metric impact:** CBQ-01 answer set 6→7, QSB 2→3.
+
+**ANG-A1-03: downgradeModule's hard constraints are missing**
+- **Class / severity / confidence:** A (omission). Moderate. High confidence.
+- **Evidence (ESL-048):**
+  - "You cannot use downgradeModule() and UpgradeModule in the same hybrid application. Use one or the other."
+  - It "does not bootstrap the main AngularJS module inside the Angular zone".
+  - Downgraded pieces are unavailable until the downgraded module has been bootstrapped.
+- **Artifact:**
+  - MKI-055/105 capture only "different model; manual notification".
+  - `_c0026` is named "UpgradeModule hybrid **to** alternative downgradeModule integration". That implies a migration path between the two, which no source states.
+- **Correction:**
+  - Add 1–2 MKIs, with an ABSENT ApplicabilityCondition for mutual exclusion and an effect for the zone/bootstrap difference.
+  - Rename `_c0026` to describe an alternative integration, not a path between the two.
+- **Metric impact:** N +1–2. CBQ-02 and CBQ-07 answer sets grow.
+
+**ANG-A1-04: Downgrade adapters are modeled as legacy-to-target Transformations**
+- **Class / severity / confidence:** A for `_c0042`; C underneath; B for `_c0031`/`_c0033`. Moderate. Medium confidence.
+- **Evidence:** ESL-017/046: an *Angular* service is exposed to AngularJS.
+- **Artifact:** `_c0042` has source "AngularJS service/factory/provider" and targets downgradeInjectable plus `@Injectable`.
+- **Problem:**
+  - A query asking what an AngularJS service maps to now returns the downgrade adapter alongside the real migration `_c0046`. That is false.
+  - MKI-079's source facet scored 2 is overstated.
+  - Underneath is an SMDSL limitation: there is no construct for a reverse-direction interop adapter.
+  - `_c0031`/`_c0033` (source "AngularJS-owned DOM/content") are a defensible reading as the AngularJS usage site.
+- **Correction:**
+  - Retarget `_c0042`'s source to the AngularJS consumer side (string-token injection site), or carry downgradeInjectable only as a bridge feature of `_c0002`.
+  - Add the missing MD on adapter direction.
+- **Metric impact:** possibly MKI-079 source 2→1.
+
+**ANG-A1-05: Cleanup obligations without evidence (MKI-102, `_c0056`, `_c0059`)**
+- **Class / severity / confidence:** A. Moderate. High confidence.
+- **Evidence:**
+  - ESL-019/020: `$rootScope.destroy()` runs each time the user navigates away from the route. That is recurring runtime teardown, not retirement of a temporary mechanism.
+  - ESL-022/047 say LocationUpgradeModule is "for upgrading". Neither states a removal obligation.
+- **Problem:**
+  - The cleanup facet (scored 2) on MKI-102 is supported only by `_c0056` cleanupRequired=true, and that flag has no evidence except this misreading. The support is circular.
+  - `_c0059`'s cleanupRequired=true and MD-017's "not final architecture" claim are inferences.
+- **Correction:** remove the cleanup facet from MKI-102. Set or justify cleanupRequired on `_c0056`/`_c0059` per the strict cleanup rule, or flag both as interpretation in MD-015/017.
+- **Metric impact:** SE-2 −1. The CBQ-05 cleanup partition changes; membership does not.
+
+**ANG-A1-06: Support-status knowledge is omitted, although CBQ-07 asks for it**
+- **Class / severity / confidence:** A (omission). Moderate. High confidence.
+- **Evidence:**
+  - ESL-006 (v17 lines 138–140): AngularJS end of life on 31 Dec 2021, "ngUpgrade is now in a feature complete state", security and bug fixes until at least 31 Dec 2023.
+  - ESL-050 (House of Angular): there is no official assessment tool today, and the ngMigration Assistant "hasn't been updated since 2018".
+- **Correction:** add 1–2 MKIs (support-status effect). Cite ESL-050 in MKI-175's interpretation.
+- **Metric impact:** N +1–2. CBQ-07 answer set and QSB +1.
+
+**ANG-A1-07: MKI-111 misattributes evidence and merges two migration orders**
+- **Class / severity / confidence:** A. Moderate. High confidence.
+- **Evidence:** ESL-033 (v17 lines 1448–1460) introduces the Angular Router only after *all* components are Angular, replacing `ng-view`. It has no custom matcher. The matcher belongs to ESL-021 (lazy path), where the router owns routes from the start.
+- **Problem:**
+  - Two different ordering models are fused, and ESL-033 does not support the statement.
+  - MKI-117 (House of Angular: migrate nested routes incrementally) is traced to the matcher `_c0060`, which is also a mismatch.
+- **Correction:**
+  - Split into MKI-111a (ESL-021, matcher) and MKI-111b (ESL-033, router cutover last, traced to `_step0026`/`_c0100`).
+  - Retrace MKI-117.
+- **Metric impact:** N +1. Possibly CBQ-02 QSB −1.
+
+**ANG-A1-08: MKI-003 and MKI-014 are duplicates**
+- **Class / severity / confidence:** A. Minor. High confidence.
+- **Problem:** same claim, same ESL-002, same elements (`_pmr0007`, `_step0001`), filed under different concerns.
+- **Correction:** retire MKI-003.
+- **Metric impact:** N 174→173. MC-01 dispersion 11→10; the median is unchanged.
+
+**ANG-A1-09: Lifecycle hooks are double-modeled and miss the reference provenance**
+- **Class / severity / confidence:** B (granularity) plus A (provenance). Minor. High confidence.
+- **Problem:**
+  - The MKI-042 umbrella and `_c0022` duplicate MKI-145–147 and `_c0090`–`_c0092`.
+  - MKI-145–147 cite only House of Angular, although the reference source ESL-005 (v17 lines 127–128) states "nearly exact equivalents".
+- **Correction:** add ESL-005 to MKI-145–147. Retire either `_c0022` or the per-hook elements.
+
+**ANG-A1-10: Untraced model elements**
+- **Class / severity / confidence:** A. Minor. High confidence.
+- **Problem:**
+  - The mandatory requirement `_pmr0003` (ng-app → manual bootstrap) is not traced; MKI-022's requirement facet points only to `_c0011`.
+  - `_c0053` (extra-checks risk) is not traced from MKI-095.
+- **Correction:** add both traces. MKI-095's effect facet becomes 2.
+- **Metric impact:** SE-2 +1, SE-1 −1.
+
+**ANG-A1-11: Modeling Decision record**
+- **Class / severity / confidence:** A. Minor. High confidence.
+- **Problems:**
+  - MD-032 is a scope decision, which the strict MD definition used in Jakarta excludes.
+  - MD-030 lists MKI-050/059, whose elements are SemanticEffects with no automation degree.
+  - The adapter-direction MD is missing (see ANG-A1-04).
+- **Metric impact:** 32 MDs; MDD 32/173 = 0.185.
+
+**ANG-A1-12: MKI-175 is left unrepresented despite the MD-003 precedent**
+- **Class / severity / confidence:** B. Minor. Medium confidence.
+- **Problem:**
+  - MD-003 represents assessment knowledge (MKI-004 inventory) as a non-mandatory pre-migration requirement.
+  - MD-029 never considers that option for the ngMigration Assistant.
+- **Two defensible outcomes:**
+  - keep it unrepresented (tool identity and report have no construct);
+  - add a non-mandatory assessment requirement scored 1 → RA-Partial, and CBQ-04 becomes "partial".
+- **Action:** the researcher should decide and document the choice.
+
+**ANG-A1-13: Minor possible omissions and synthesis notes**
+- **Class / severity / confidence:** A/B. Minor. Medium confidence.
+- **Omissions:**
+  - propagateDigest. SR names it as ESL-044's location; v17 line 367. It has no MKI, and EBQ-04 is affected.
+  - ESL-036 test change: mock `ActivatedRoute` instead of `$routeParams` (v17 line 1673).
+  - ESL-049 has zero MKIs and no context-only rationale.
+  - MKI-113 has no cleanup facet, although v17 line 1531 removes such providers. MKI-161 partly covers this.
+- **Synthesis note:** `_st0001` encodes a router-after-components order. That is PhoneCat's order, not the order of the lazy path or Capital One. It is coded as a synthesized step (scored 1) under MD-002, which is acceptable, but the step text should say the routing position varies by strategy.
+
+**D (protocol):** none blocking. If option (i) were combined with a pre-migration requirement for MKI-175, CBQ-04 could end up with an empty answer set. The protocol does not define AQ for an empty Core answer set; this needs adjudication if it arises.
+
+---
+
+## MATERIAL ISSUES (priority order)
+1. ANG-A1-01: automation facet and CBQ-04 inconsistency (cross-case rule).
+2. ANG-A1-03: downgradeModule mutual exclusion and zone constraints missing.
+3. ANG-A1-07: MKI-111 misattribution and merged migration orders.
+4. ANG-A1-02: `$postLink` should be NoDirectMapping; CBQ-01 omission.
+5. ANG-A1-04: reverse-direction downgrade adapters (`_c0042`).
+6. ANG-A1-05: circular cleanup evidence (MKI-102, `_c0056`, `_c0059`).
+7. ANG-A1-06: support-status omission against CBQ-07.
+
+None of these is Major: each is localized, and none changes the case-level conclusions.
+
+## RECOMPUTED PROFILE
+
+| Metric | As submitted (verified) | Projected after deterministic corrections (01-option i, 02, 05, 08, 10, 11) |
+|---|---|---|
+| N MKI | 174 | 173, plus about 3–5 to be added (03, 06, 07, 13) |
+| RA F/P/T/U | 52/121/0/1 | 58/114/0/1 |
+| SE 2/1/0 (total) | 361/173/2 (536) | 361/164/2 (527) |
+| CCR | 1/12 | 1/12 |
+| Median / max dispersion | 8.0 / 12 | 8.0 / 12 (MC-01 11→10) |
+| Core AQ D/P/N | 1/6/1 (CBQ-04 inconsistent) | 1/6/1 (CBQ-04 "not answerable" now justified) |
+| Core QSB | 2,26,4,10,27,14,25,22 (median 18.0) | 3,26,4,1,27,14,25,22 (median 18.0) |
+| Extended AQ | 0/8/0 | 0/8/0 |
+| MD / MDD | 33 / 0.190 | 32 / 0.185 (33 / 0.191 if the adapter-direction MD is added) |
+
+The added MKIs will slightly shift N, RA and SE. They should not move the medians or the AQ distribution.
+
+## OVERALL VERDICT
+**Validated with moderate qualifications**
+
+## NEXT STEP
+**Short correction round**, then a focused re-audit of these items:
+- ANG-A1-01 through ANG-A1-08;
+- ANG-A1-10 and ANG-A1-11;
+- recomputation of all counts.
+***
+We have now applied the corrections from your first audit to the AngularJS 1.x → Angular artifacts. I am attaching the updated set of artifacts. Please perform a focused second-round audit, using your blind source-understanding baseline and the same frozen 61-ESL corpus. Do not rebuild the case from scratch. What we changed
+
+* A1-01: removed `AUTO` from helper/runtime MKIs; all previous MIX helper/API entries are now MANUAL. CBQ-04 now contains only actual assessment/tooling evidence.
+* A1-02: `$postLink` is now `NoDirectMapping`; `ngAfterViewInit` and `ngAfterContentInit` are only possible approximations.
+* A1-03: added `downgradeModule` mutual exclusion, lazy-bootstrap availability, and zone/digest constraints; removed the false UpgradeModule→downgradeModule path implication.
+* A1-04: corrected `downgradeInjectable` orientation around the AngularJS consumer/injector side and added an adapter-direction Modeling Decision.
+* A1-05: removed unsupported final-cleanup claims from the lazy AngularJS host and `LocationUpgradeModule`; route teardown is treated as runtime teardown.
+* A1-06: added AngularJS EOL/support knowledge; ngUpgrade's feature-complete/time-bounded support state remains partial rather than being forced into an incorrect enum; ngMigration Assistant's stale/current status is recorded.
+* A1-07: separated the lazy-route matcher, PhoneCat router-last cutover, and supplementary incremental nested-route migration.
+* A1-08: retired duplicate MKI-003.
+* A1-09: retired the umbrella lifecycle MKI/model element; atomic lifecycle MKIs now include v17 provenance.
+* A1-10: repaired traces to `_pmr0003` and `_c0053`; MKI-095 EFFECT is now SE-2.
+* A1-11: removed the scope-only and automation-coding MDs; added adapter-direction and support-lifecycle MDs.
+* A1-12: retained ngMigration Assistant as RA-U, but MD-029 now explicitly considers and rejects a generic PMR representation because it would lose the tool/assessment semantics.
+* A1-13: added `propagateDigest`, ActivatedRoute unit-test migration, provider cleanup, ESL-049 contextual rationale, and strategy-dependent route-order wording.
+
+Claimed corrected profile — please independently verify
+
+* 61 ESLs
+* 178 MKIs
+* RA: 60 F / 117 P / 0 T / 1 U
+* SE: 369 SE-2 / 168 SE-1 / 3 SE-0, total 540
+* KC: CCR 1/12; median SD 8.0; max 12
+* Core AQ: 1 D / 6 P / 1 N
+* Core QSB: 4, 27, 4, 2, 27, 14, 27, 22
+* Extended AQ: 0 D / 8 P / 0 N
+* Extended QSB: 14, 5, 17, 7, 9, 9, 11, 8
+* 33 MDs; MDD = 0.185
+* model inventory: 147 Features, 12 Mappings, 78 Transformations, 4 Bridges, 12 Preservations, 20 SemanticEffects, 71 OperatorHelp (71 MANUAL / 0 MIX), 7 NoDirectMapping, 29 Conditions, 8 PMRs, 7 Strategies, 28 Steps.
+
+These are claims to verify, not expected answers. Please check
+
+1. Whether each A1-01 through A1-13 is now fully resolved.
+2. Whether our adjudications are source-faithful and methodologically consistent with the Vue/ASP.NET/Java cases.
+3. Whether the corrections introduced any new errors, omissions, duplicate MKIs, bad traces, facet inconsistencies, unsupported model elements, or RAS/QSB problems.
+4. Recompute RA, SE, KC, AQ/QSB, MD/MDD and the model inventory.
+5. Recheck `.ecore` conformance, IDs/references, CSV↔Evidence Record consistency, and model-trace integrity.
+
+For each remaining/new issue, classify it as:
+
+* A — researcher/modeling error
+* B — defensible alternative
+* C — genuine SMDSL limitation
+* D — evaluation-protocol limitation
+
+Please finish with:
+ROUND-1 ISSUE CLOSURE
+For A1-01–A1-13: CLOSED / PARTIALLY CLOSED / NOT CLOSED / SUPERSEDED.
+NEW OR REMAINING MATERIAL ISSUES
+List only substantive issues.
+RECOMPUTED PROFILE
+Report the independently recomputed values.
+OVERALL VERDICT
+Choose exactly one:
+
+* Validated with no material reservations
+* Validated with minor/localized corrections
+* Validated with moderate qualifications
+* Material rework required
+
+NEXT STEP
+Choose exactly one:
+
+* Ready to freeze
+* Short correction round, then freeze verification
+* Further material rework and re-audit
+
+Be strict, but do not reopen an issue merely because another defensible modeling choice exists.
+***
+Now the model file.
+
+I re-audited the round-2 artifacts against my blind baseline and the frozen 61-ESL corpus. All 13 round-1 issues are closed, and every number you reported recomputes exactly. The corrections introduced one real regression and two new near-duplicate MKIs, plus a few small trace gaps; none of them changes the overall picture.
+
+## Integrity and recomputation
+
+- **Ecore conformance:** 0 errors. The model hash matches the Evidence Record (`af10a889…`).
+- **IDs and references:** 427 xmi:ids, all unique. No dangling references, no broken MKI traces.
+- **CSV ↔ Evidence Record:** all five tables match the CSVs exactly (61/178/12/16/33 rows, 0 cell differences). The Source Register is byte-identical to round 1.
+- **Inventory:** matches your claim exactly.
+- **Benchmark answer sets:** each Core answer set equals its facet set, and every ESL contribution recomputes.
+- **Untraced elements:** only `_pmr0006` (see A2-06).
+- **Changes relative to v1:**
+  - removed: `_c0022` and `_ad0018`;
+  - added: 11 elements;
+  - all 8 former MIX values are now MANUAL;
+  - `_c0020` is now a NoDirectMapping with possible approximations `_f0086` and `_f0147`;
+  - `_c0042`'s source is now `_f0031`;
+  - `_c0056` and `_c0059` have cleanupRequired=false;
+  - `_c0026` is renamed.
+
+## Remaining and new issues
+
+**A2-01: `_c0031` lost its targetFeature (regression)**
+- **Class:** A. **Severity:** Moderate. **Confidence:** High.
+- **What happened:** in v1, `_c0031` (downgradeComponent adapter) had `targetFeature="_f0093 _f0083"`. In v2 the attribute is gone; it was probably dropped when `_cond0029` was added.
+- **Why it matters:** `_c0031` is now one of only two Transformations with no target that are not NoDirectMapping (the other, `_c0087`, an IIFE removal, is legitimate). The core Angular→AngularJS adapter no longer says what it exposes. MKI-062 (target facet scored 2, RA-Full), MKI-163 and MKI-184 trace to it.
+- **Minimum fix:** restore `targetFeature="_f0093 _f0083"`. Ecore conformance cannot catch this because targetFeature is optional.
+- **Count impact:** none once restored.
+
+**A2-02: MKI-105 duplicates the expanded MKI-055**
+- **Class:** A. **Severity:** Minor. **Confidence:** High.
+- **What happened:** MKI-055 now states that downgradeModule does not bootstrap AngularJS inside the Angular zone and does not run `$digest` automatically, so manual notification may be required. MKI-105 states only the second part. Both come from ESL-048 and trace to `_c0027`.
+- **Minimum fix, either:**
+  - retire MKI-105 and add MKI-055 to EBQ-04; or
+  - narrow MKI-055 back to the zone/bootstrap clause only.
+- **Count impact (if 105 is retired):**
+  - N 178→177;
+  - RA-Partial 117→116;
+  - SE-1 168→166;
+  - MC-07 dispersion 7→6 (median stays 8.0);
+  - EBQ-04 QSB stays 7 if MKI-055 is added there, otherwise 6.
+
+**A2-03: MKI-111 now nearly duplicates MKI-103**
+- **Class:** A/B. **Severity:** Minor. **Confidence:** Medium.
+- **What happened:** once MKI-111 was restricted to ESL-021, both MKIs state that a custom matcher sends AngularJS-specific URLs to the legacy host, and both trace to `_c0060`. MKI-111 adds only "Angular Router owns routing". My round-1 instruction to "split" contributed to this.
+- **Minimum fix:** reword MKI-111 to the route-ownership partition alone ("in the lazy path, Angular Router owns all routes and AngularJS keeps only the routes it still renders"), or merge it into MKI-103.
+
+**A2-04: The three lifecycle hooks are structurally indistinguishable**
+- **Class:** A. **Severity:** Minor. **Confidence:** High.
+- **What happened:** `_c0090`, `_c0091` and `_c0092` all map `_f0023` "AngularJS component lifecycle hooks" to `_f0085` "Angular lifecycle hooks". The specific hook names exist only in name and relation text, yet MKI-145–147 are scored RA-Full with source and target facets at 2.
+- **Why now:** this predates round 2, but it became visible once the umbrella `_c0022` was retired.
+- **Minimum fix:** add nested features `$onInit`/`$onChanges`/`$onDestroy` and `ngOnInit`/`ngOnChanges`/`ngOnDestroy` (as was already done for `$postLink` and `ngAfterViewInit`). The alternative is to recode the source and target facets to 1, which moves 3 MKIs from RA-Full to RA-Partial.
+
+**A2-05: MKI-100's step facet has no step in its trace**
+- **Class:** A. **Severity:** Minor. **Confidence:** High.
+- **What happened:** the step facet is scored 2, but the trace (`_c0055;_c0056`) contains no Step. This predates round 2 and I missed it in round 1.
+- **Minimum fix:** add `_step0010` to the trace.
+
+**A2-06: `_pmr0006` is still untraced**
+- **Class:** A. **Severity:** Minor. **Confidence:** Medium.
+- **What happened:** MKI-016 has a pre-migration facet scored 1 but no PMR in its trace, while `_pmr0006` (module loader / TypeScript adoption) matches its content and is referenced by no MKI.
+- **Minimum fix:** add `_pmr0006` to MKI-016's trace. MKI-018 may also need it if a pre-migration facet is intended there.
+
+**A2-07: Minor overlaps and granularity choices (no change required)**
+- **Class:** B. **Severity:** Minor.
+- **MKI-112 vs MKI-183:** both describe the same PhoneCat cutover from ESL-033. One is "what happens", the other "when", which is acceptable. Their step facets differ (1 vs 2) only because of the traces.
+- **`_c0114`:** the unit-test mock migration reuses the production features `$routeParams`→ActivatedRoute, identical to `_c0063`, so it cannot be told apart structurally. Sourcing it from the test-asset group (`_f0065`) would be cleaner.
+- **MD-008:** it still lists MKI-059 (host-ownership effect), not an adapter.
+- **downgradeModule MKIs** are spread across MC-04, MC-07 and MC-12.
+- None of these requires a change before freezing.
+
+**Adjudications accepted (source-faithful, consistent with the Vue/ASP.NET/Jakarta cases):**
+- The narrow automation rule.
+- Explicit-only cleanup. `_c0050`'s cleanupRequired=true is acceptable because ESL-034 explicitly removes UpgradeModule.
+- PRE scored 1 by convention.
+- The strict MD definition.
+- `SUPPORT_REMOVED` for AngularJS end of life. The v17 guide says "The end of life of AngularJS is December 31st, 2021".
+- MKI-182's effect facet scored 0. The frozen EffectKind enum has no faithful value for "feature complete, fixes until 2023". Classed C (SMDSL limitation).
+- MKI-175 kept as RA-Unrepresented. Classed B, now documented in MD-029.
+- MKI-184 matches ESL-044's propagateDigest semantics.
+- MKI-181 matches ESL-048 ("You cannot use downgradeModule() and UpgradeModule in the same hybrid application").
+
+---
+
+### ROUND-1 ISSUE CLOSURE
+
+| Issue | Status |
+|---|---|
+| A1-01 automation / CBQ-04 | CLOSED |
+| A1-02 `$postLink` | CLOSED |
+| A1-03 downgradeModule | CLOSED. The expansion created duplicate A2-02. |
+| A1-04 adapter direction | CLOSED for `_c0042`. The `_c0031` regression is tracked as A2-01. |
+| A1-05 cleanup | CLOSED |
+| A1-06 support status | CLOSED |
+| A1-07 routing orders | CLOSED. Leftover overlap is A2-03. |
+| A1-08 duplicate MKI-003 | CLOSED |
+| A1-09 lifecycle | CLOSED. Granularity issue now visible is A2-04. |
+| A1-10 traces | CLOSED |
+| A1-11 MD record | CLOSED |
+| A1-12 ngMigration Assistant | CLOSED (defensible alternative retained) |
+| A1-13 minor omissions | CLOSED |
+
+### NEW OR REMAINING MATERIAL ISSUES
+1. **A2-01:** `_c0031` lost its targetFeature in the v2 edit. Moderate, localized, a one-attribute fix.
+
+The others (A2-02 to A2-06) are minor duplicate and trace corrections. None changes any medians or AQ classes.
+
+### RECOMPUTED PROFILE (independently verified; matches every claimed value)
+
+| Metric | Value |
+|---|---|
+| ESLs | 61 |
+| MKIs | 178 |
+| RA (F/P/T/U) | 60 / 117 / 0 / 1 |
+| SE (2/1/0, total) | 369 / 168 / 3, total 540 (SE-0: source 1, automation 1, effect 1) |
+| KC | CCR 1/12 (8.3%); median dispersion 8.0, max 12 |
+| Model regions per concern | as reported |
+| Core AQ (D/P/N) | 1 / 6 / 1 |
+| Core QSB | 4, 27, 4, 2, 27, 14, 27, 22 (median 18.0) |
+| Extended AQ (D/P/N) | 0 / 8 / 0 |
+| Extended QSB | 14, 5, 17, 7, 9, 9, 11, 8 |
+| MD / MDD | 33 / 0.185 |
+| Model inventory | 427 IDs; 147 Features; 12 Mappings; 78 Transformations; 4 Bridges; 12 Preservations; 20 SemanticEffects; 71 OperatorHelp (all MANUAL); 7 NoDirectMapping; 29 Conditions; 8 PMRs; 7 Strategies; 28 Steps |
+
+After A2-02 (retiring MKI-105), the projected profile is:
+- N 177;
+- RA 60/116/0/1;
+- SE 369/166/3 (538);
+- MDD 33/177 = 0.186.
+
+All other values stay the same.
+
+### OVERALL VERDICT
+**Validated with minor/localized corrections**
+
+### NEXT STEP
+**Short correction round, then freeze verification**. Fix A2-01 (required) and A2-02 to A2-06, then I recompute and confirm before freezing.
+***
+We have now applied the corrections from your second-round audit to the AngularJS 1.x → Angular case. I am attaching the resulting set. Please perform a focused verification. Use your existing blind source-understanding baseline, the frozen 61-ESL corpus, and the same evaluation protocol.
+Round-2 issues addressed
+
+* A2-01: restored `_c0031 targetFeature="_f0093 _f0083"`.
+* A2-02: retired duplicate `ANG-MKI-105`; `ANG-MKI-055` now carries the downgradeModule zone/digest/manual-notification knowledge and is included in EBQ-04.
+* A2-03: narrowed `ANG-MKI-111` to the lazy-path route-ownership partition; `ANG-MKI-103` remains the custom-matcher mechanism.
+* A2-04: added distinct nested Features for `$onInit`, `$onChanges`, `$onDestroy` and `ngOnInit`, `ngOnChanges`, `ngOnDestroy`; `_c0090–_c0092` now connect the exact hooks.
+* A2-05: added `_step0010` to `ANG-MKI-100`'s trace.
+* A2-06: added `_pmr0006` to `ANG-MKI-016`'s trace.
+* A2-07: left the previously identified minor modeling alternatives unchanged because you classified them as defensible and non-blocking.
+
+One regenerated consequence is that, after retiring MKI-105, MC-07 now spans 4 model regions rather than 5.
+Claimed final profile — independently verify
+
+* 61 ESLs
+* 177 scored MKIs
+* 12 Migration Concerns
+* 16 Benchmark Queries
+* 33 Modeling Decisions
+* RA: 60 F / 116 P / 0 T / 1 U
+* SE: 369 SE-2 / 166 SE-1 / 3 SE-0, total 538
+* SE-0: SRC 1 / AUTO 1 / EFFECT 1
+* KC: CCR 1/12 = 8.3%; median SD 8.0; max 12
+* Core AQ: 1 D / 6 P / 1 N
+* Core QSB: 4, 27, 4, 2, 27, 14, 27, 22
+* Extended AQ: 0 D / 8 P / 0 N
+* Extended QSB: 14, 5, 17, 7, 9, 9, 11, 8
+* MDD: 33/177 = 0.186
+
+Model inventory:
+
+* 433 unique XMI IDs
+* 153 Features
+* 12 Mappings
+* 78 Transformations
+* 4 Bridges
+* 12 Preservations
+* 20 SemanticEffects
+* 0 FullAutomation
+* 71 OperatorHelp, all MANUAL
+* 7 NoDirectMapping
+* 29 ApplicabilityConditions
+* 8 PreMigrationRequirements
+* 7 Strategies 
+* 28 Steps.
+* 
+* These are claims to verify, not expected answers.
+
+Please check:
+
+1. whether A2-01–A2-06 are fully closed;
+2. whether the fixes introduced any new source, trace, facet, modeling, RAS/QSB, RA/SE, or arithmetic inconsistency;
+3. whether every model element and MKI trace remains semantically correct;
+4. `.ecore` conformance, IDs/references, cross-file consistency, and model hash;
+5. independently recompute the complete final profile.
+
+Do not reopen a settled issue merely because another defensible modeling choice exists. Report only errors that materially affect correctness, faithfulness, reproducibility, or the evaluation results.
+Please finish with exactly:
+CORRECTION VERIFICATION
+For A2-01–A2-06: VERIFIED / NOT FULLY VERIFIED / FAILED.
+NEW MATERIAL ISSUES
+List only genuinely new or remaining correctness issues, or state: None.
+INDEPENDENTLY RECOMPUTED PROFILE
+Report the final values.
+INTEGRITY / CONFORMANCE
+State whether all metamodel, reference, trace, CSV↔Evidence Record, model-hash, and arithmetic checks pass.
+OVERALL VERDICT
+Choose exactly one:
+
+* Validated and ready to freeze
+* Validated; minor correction still required
+* Further material correction required
+
+Then provide:
+FREEZE STATUS: yes / yes after minor correction / no
+If the status is yes, finish with:
+The AngularJS → Angular case can now be frozen. No further audit round is required.
+***
+I recommend freezing the AngularJS → Angular case. All six round-2 corrections are verified, no new correctness issues turned up, and every number in your claimed profile recomputes exactly.
+
+**CORRECTION VERIFICATION**
+- **A2-01: VERIFIED.** `_c0031` has `targetFeature="_f0093 _f0083"` again. The only Transformation left with no target and no NoDirectMapping is `_c0087` (removal of the IIFE wrapper), which is legitimate.
+- **A2-02: VERIFIED.** MKI-105 no longer appears anywhere in the MKI, concern, query or decision CSVs. It survives only in the Evidence Record's retirement notes.
+  - MKI-055 is now in EBQ-04 (QSB stays 7).
+  - MC-07 dispersion is 6 and its model regions are 4. The region drop is correct: MKI-105's link through `_c0027` was MC-07's only path into `_map0004`.
+  - CBQ-02 (43 items) and CBQ-07 (38 items) recompute, and their QSBs are unchanged.
+- **A2-03: VERIFIED.** MKI-111 now states only the route-ownership split, which matches the v17 lazy-loading section ("The remaining routes in your application are handled by the Angular Router"). MKI-103 keeps the custom matcher. The two are no longer duplicates.
+- **A2-04: VERIFIED.** Six new nested Features (`_f0148`–`_f0153`) were added. `_c0090`–`_c0092` now map `$onInit`→`ngOnInit`, `$onChanges`→`ngOnChanges` and `$onDestroy`→`ngOnDestroy`, and each new Feature is used only by its own correspondence. MD-007 has been updated to match. The RA-Full ratings for MKI-145–147 are now structurally justified.
+- **A2-05: VERIFIED.** `_step0010` is in MKI-100's trace.
+- **A2-06: VERIFIED.** `_pmr0006` is in MKI-016's trace. Every correspondence and pre-migration requirement in the model is now traced by at least one MKI.
+
+The changes between v2 and v3 are exactly these: 6 Features added, and attribute edits on `_c0031` and `_c0090`–`_c0092`. Nothing else in the model changed.
+
+**NEW MATERIAL ISSUES**
+None.
+
+**INDEPENDENTLY RECOMPUTED PROFILE**
+
+| Item | Value |
+|---|---|
+| ESLs | 61 (Source Register unchanged) |
+| Scored MKIs | 177 |
+| Migration Concerns | 12 |
+| Benchmark Queries | 16 (8 Core + 8 Extended) |
+| Modeling Decisions | 33 |
+| RA (F/P/T/U) | 60 / 116 / 0 / 1 |
+| SE (2/1/0, total) | 369 / 166 / 3, total 538 |
+| SE-0 by facet | SRC 1, AUTO 1, EFFECT 1 |
+| KC | CCR 1/12 (8.3%); median dispersion 8.0, max 12 |
+| Model regions per concern | MC-01 2, MC-02 2, MC-03 2, MC-04 3, MC-05 2, MC-06 3, MC-07 4, MC-08 5, MC-09 1, MC-10 3, MC-11 4, MC-12 2 |
+| Core AQ (D/P/N) | 1 / 6 / 1 |
+| Core QSB | 4, 27, 4, 2, 27, 14, 27, 22 (median 18.0) |
+| Extended AQ (D/P/N) | 0 / 8 / 0 |
+| Extended QSB | 14, 5, 17, 7, 9, 9, 11, 8 |
+| MDD | 33/177 = 0.186 |
+
+| Model inventory | Count |
+|---|---|
+| Unique xmi:ids | 433 |
+| Features | 153 |
+| Mappings | 12 |
+| Transformations | 78 |
+| Bridges | 4 |
+| Preservations | 12 |
+| SemanticEffects | 20 |
+| FullAutomation | 0 |
+| OperatorHelp | 71 (all MANUAL) |
+| NoDirectMapping | 7 |
+| ApplicabilityConditions | 29 |
+| PreMigrationRequirements | 8 |
+| Strategies | 7 |
+| Steps | 28 |
+
+**INTEGRITY / CONFORMANCE**
+All checks pass:
+- **Ecore conformance:** 0 errors against the frozen metamodel (SHA `373a9bd3…`).
+- **Model hash:** `1fd8e568…`, matching the Evidence Record.
+- **IDs:** 433 unique; no dangling references; no broken MKI traces.
+- **CSV ↔ Evidence Record:** all five tables match exactly (61/177/12/16/33 rows, 0 cell differences).
+- **Concern assignment:** every MKI belongs to exactly one concern.
+- **Recomputed fields:** concern ESL sets, dispersions and model-region lists all match the record.
+- **Benchmark queries:** each Core answer set equals its facet set; every ESL contribution and QSB recomputes.
+- **Coding consistency:** every RA class agrees with its SE codes, and every facet has a matching code.
+
+**OVERALL VERDICT**
+Validated and ready to freeze
+
+FREEZE STATUS: yes
+
+The AngularJS → Angular case can now be frozen. No further audit round is required.
+***
+We have now frozen the corrected AngularJS 1.x → Angular evaluation case (find the artifacts attached). You previously:
+
+* independently reviewed the frozen 61-ESL AngularJS → Angular corpus before seeing our researcher artifacts;
+* formed a blind understanding of the migration, including AngularJS and Angular concepts, ngUpgrade, hybrid coexistence, DOM ownership, DI, change detection, routing/location, migration ordering, testing, cleanup, and alternative strategies;
+* independently learned the SMDSL representation used in this study;
+* audited our extracted MKIs, semantic facets, Migration Concerns, RASs, Extended Benchmark Queries, Modeling Decisions, concrete SMDSL model, and evaluation results;
+* challenged source grounding, version scope, automation coding, NoDirectMapping cases, Bridge/Transformation choices, cleanup, routing order, downgradeModule semantics, lifecycle modeling, traceability, and metric calculations across multiple audit rounds;
+* rechecked the corrected artifacts after adjudication;
+* finally confirmed that the v3 case is faithful to the frozen corpus, internally consistent, reproducible, conformant to the frozen SMDSL metamodel, and ready to freeze with no remaining correctness issues.
+
+We are not performing another corpus-completeness or detailed audit. The evaluation is explicitly scoped to the frozen 61-ESL Source Register. Please now provide a concise final independent validation report. The goal is to synthesize your final judgement of the corrected and frozen AngularJS → Angular case.
+1. Framework understanding
+In one short paragraph, state whether the final evaluation procedure and its main units—
+
+* Migration Knowledge Item (MKI);
+* semantic facet;
+* Migration Concern;
+* Reference Answer Set (RAS);
+* Modeling Decision;
+* Representational Adequacy (RA);
+* Structural Explicitness (SE);
+* Knowledge Consolidation (KC);
+* Analytical Queryability (AQ);
+* Modeling Judgement (MJ);
+
+—are sufficiently clear and coherent for this case.
+2. Within-corpus migration understanding
+State whether the final frozen artifacts substantially reflect the migration knowledge present in the frozen AngularJS → Angular corpus. Briefly comment on whether any material:
+
+* within-corpus omissions remain;
+* factual inaccuracies remain;
+* unsupported interpretations remain;
+* unresolved source ambiguities, conflicts, or version-scope issues materially affect the case.
+
+Do not broaden the corpus beyond the frozen Source Register. Pay particular attention to the preserved distinctions between:
+
+* the v17 `UpgradeModule` hybrid path;
+* lazy AngularJS loading;
+* `downgradeModule`;
+* Angular Elements as a separate industrial alternative;
+* v17 guidance versus later/current Angular guidance.
+
+3. MKIs and Migration Concerns
+State whether:
+
+* the 177 scored MKIs are substantially complete for the frozen corpus;
+* their granularity is reasonable and sufficiently atomic for this evaluation;
+* their semantic facets are applied coherently;
+* the 12 Migration Concerns follow their intended source/domain-driven definition rather than being organized merely around SMDSL elements.
+
+Do not reopen minor defensible alternatives unless they materially affect the conclusion.
+4. Evidence → SMDSL model connection
+This is the central question.
+"Did the final frozen artifacts correctly connect the source-grounded AngularJS → Angular migration knowledge to the SMDSL representation?"
+Comment briefly on:
+
+* faithfulness of the concrete SMDSL model;
+* appropriateness of the principal constructs used:
+   * Transformation;
+   * Bridge;
+   * Preservation;
+   * SemanticEffect;
+   * NoDirectMapping;
+   * ApplicabilityCondition;
+   * PreMigrationRequirement;
+   * Strategy/Step;
+* whether source evidence and modeling judgement remain properly separated;
+* whether Modeling Decisions make non-trivial choices sufficiently explicit;
+* traceability from MKIs to model elements;
+* whether difficult migration knowledge was left partial or unrepresented rather than being forced into an unsuitable SMDSL concept;
+* whether genuine SMDSL weaknesses remain visible rather than being hidden through favorable modeling.
+
+In particular, consider whether the model fairly handles:
+
+* ngUpgrade coexistence;
+* DOM ownership;
+* dependency-injection boundaries;
+* change-detection synchronization;
+* component/service adapters;
+* routing/location transition;
+* `downgradeModule`;
+* Angular Elements;
+* lifecycle correspondences;
+* unsupported directive/filter constructs;
+* assessment tooling;
+* final decommissioning.
+
+5. Evaluation results
+State whether the final RA, SE, KC, AQ and MJ results are reproducible and defensible under the frozen evaluation protocol. Use the following frozen profile:
+
+* N_MKI = 177
+* RA = 60 F / 116 P / 0 T / 1 U
+* SE = 369 SE-2 / 166 SE-1 / 3 SE-0 across 538 facet occurrences
+* SE-0 by facet = SRC 1 / AUTO 1 / EFFECT 1
+* KC = CCR 1/12 = 8.3%
+* median Source Dispersion = 8.0
+* maximum Source Dispersion = 12
+* Core AQ = 1 D / 6 P / 1 N
+* Core QSB = 4, 27, 4, 2, 27, 14, 27, 22
+* Extended AQ = 0 D / 8 P / 0 N, exploratory
+* Extended QSB = 14, 5, 17, 7, 9, 9, 11, 8
+* MJ = 33 Modeling Decisions
+* MDD = 33/177 = 0.186
+
+Briefly state whether these values accurately characterize the final case. In particular, comment on whether the very low KC and predominantly Partial AQ results are genuine findings of this migration/model combination rather than evaluation failures.
+6. Genuine SMDSL limitations observed
+Briefly identify the most important limitations that remain visible after all corrections. Distinguish clearly between:
+A. Limitations of SMDSL itself
+Where relevant, consider:
+
+* alternative migration strategies and decision structures are not first-class;
+* Strategy is hosted only by Transformation;
+* reverse-direction interoperability adapters have no dedicated construct;
+* DOM ownership and injector-boundary semantics are not first-class relations;
+* change-detection coupling and runtime ownership rules are only partly structural;
+* PMRs and individual Steps cannot carry rich first-class applicability semantics;
+* migration ordering/dependency graphs are not first-class;
+* tool identity, tool status, assessment outputs, and recommendation semantics are not first-class;
+* `Bridge` does not directly encode all relevant source/target feature relationships;
+* adapter-specific cleanup is difficult because `cleanupRequired` belongs to Bridge rather than ordinary Transformations;
+* migration phase/end-state is not first-class;
+* support lifecycle states such as “feature complete with fixes until a specific date” do not fit the available effect taxonomy cleanly;
+* some predicates, performance implications, ownership rules, and behavioral consequences remain textual even when their broad category is represented.
+
+B. Modeler errors or modeling omissions
+State whether any material modeler errors remain after correction.
+C. Evaluation-protocol limitations
+Briefly identify remaining limitations such as:
+
+* reliance on one primary researcher/modeler plus LLM auditing rather than independent human inter-rater coding;
+* QSB being a provenance/breadth proxy rather than measured query effort;
+* Extended BQs being exploratory because their original pre-model freeze timing cannot be independently verified;
+* sensitivity of QSB to the rule that all ESLs cited by an RAS item count even when an ESL supports another facet of that MKI;
+* Modeling Decisions being researcher-recorded;
+* semantic-sufficiency judgements such as SE-1 versus SE-2 still requiring interpretation.
+
+Focus only on limitations that remain after the final corrections.
+7. Independent modeler judgement
+Answer this explicitly:
+If you were an experienced modeler who understood both AngularJS → Angular migration and SMDSL, and you were independently given the same frozen corpus, would the final frozen model be a reasonable concrete SMDSL model that you could have produced yourself?
+Choose exactly one:
+
+* Yes, substantially the same model
+* Yes, with some defensible alternative modeling choices
+* Partly; I would model significant parts differently
+* No; the model is materially inconsistent with my understanding
+
+Explain in no more than one short paragraph. Also answer explicitly:
+"Is the final model broadly consistent with the independent understanding of AngularJS → Angular migration that you formed during the blind source-review stage, before seeing our researcher artifacts?"
+Answer:
+YES or NO
+followed by at most two sentences.
+8. Reproducibility judgement
+Answer explicitly:
+"Given the frozen corpus, Source Register, MKI/facet definitions, Modeling Decision rules, SMDSL metamodel, and evaluation protocol, is the path
+evidence → MKIs → concerns → RAS/EBQs → SMDSL model → RA/SE/KC/AQ/MJ
+sufficiently explicit that another competent modeler could reproduce a substantially comparable evaluation?"
+Choose exactly one:
+
+* Yes, highly reproducible with little meaningful modeler variation
+* Yes, reasonably reproducible, although some defensible modeling variation would remain
+* Only partly reproducible; substantial judgement could materially change the result
+* No; important parts of the evaluation cannot be independently reproduced
+
+Interpret reproducibility as substantial semantic and evaluation comparability, not exact XMI identity or identical element decomposition. Explain in no more than one short paragraph.
+9. Final independent verdict
+Choose exactly one:
+
+* Strongly validated
+* Validated with minor qualifications
+* Validated with moderate qualifications
+* Material concerns remain
+
+Then provide no more than two short paragraphs explaining the verdict. Your verdict should clearly distinguish between:
+
+* correctness of the frozen AngularJS → Angular case;
+* genuine weaknesses exposed in SMDSL;
+* limitations of the evaluation protocol.
+
+Please keep the full response concise and focused.
+***
+# Final independent validation report: AngularJS 1.x → Angular v17 (frozen v3)
+
+The frozen artifacts are byte-identical to the v3 set I verified in the last round (model SHA `1fd8e568…`), so everything below refers to that version.
+
+## 1. Framework understanding
+The procedure and its units are clear and coherent for this case:
+- **MKI:** an atomic, source-grounded knowledge statement.
+- **Semantic facet:** a typed aspect of an MKI (source, target, relation, condition, pre-migration requirement, bridge, preservation, effect, step, cleanup, automation).
+- **Migration Concern:** a domain-driven grouping of MKIs.
+- **RAS:** an answer set derived from facets.
+- **Modeling Decision:** a recorded choice between non-trivial representations.
+- **RA:** derived from SE.
+- **SE:** coded per facet as 2/1/0.
+- **KC:** Source Dispersion vs. model regions.
+- **AQ / QSB:** query answerability and source breadth.
+- **MJ:** MD and MDD.
+
+The audit rounds sharpened three interpretive conventions, which are now applied consistently with the Vue, ASP.NET and Jakarta cases:
+- automation is coded only on explicit tooling evidence;
+- cleanup is coded only on an explicit removal obligation;
+- a pre-migration requirement is scored SE-1.
+
+## 2. Within-corpus migration understanding
+Yes. The frozen artifacts substantially reflect the migration knowledge in the 61-ESL corpus.
+- **Omissions:** none material remain. Gaps found during the audit were added: support status and end of life, downgradeModule constraints, propagateDigest, and the ActivatedRoute test mock.
+- **Factual errors:** none remain. I re-checked the statements most at risk against v17 and API wording: `$postLink` "no direct mapping", "nearly exact equivalents" for the other hooks, `replace:true`, the downgradeModule mutual exclusion and zone behaviour, and the 2021/2023 support dates.
+- **Unsupported interpretations:** none remain. The inferred cleanup flags on the lazy host and LocationUpgradeModule were removed.
+- **Ambiguity and version scope:** these are handled explicitly. One example is House of Angular's statement that ngMigration Assistant is stale, against its historical official status.
+- **Preserved distinctions:** the five paths stay separate:
+  - the v17 UpgradeModule hybrid, where AngularJS owns the root and Angular bootstraps first;
+  - lazy AngularJS loading, where Angular Router owns routing and AngularJS gets a host route and is torn down on exit;
+  - downgradeModule, a separate current-API model that is mutually exclusive with UpgradeModule;
+  - Angular Elements, a decoupled industrial alternative;
+  - v17 guidance versus current guidance, kept scoped rather than merged.
+
+## 3. MKIs and Migration Concerns
+- **Completeness:** the 177 MKIs are substantially complete for the frozen corpus.
+- **Granularity:** atomic enough. The duplicates found during the audit (MKI-003, 042, 105) were retired, and MKI-111 vs MKI-103 was resolved.
+- **Facets:** applied coherently. Every RAS matches its facet set, and there are no mismatches between facets and SE codes.
+- **Concerns:** the 12 concerns are domain-driven (bootstrap and coexistence, cross-framework components and DOM, DI, change detection and lazy loading, routing, templates, testing, decommissioning, alternatives). They are not organised around SMDSL elements, which is why most of them span several mappings.
+
+## 4. Evidence → SMDSL model connection
+Yes. The frozen artifacts connect the source-grounded knowledge to SMDSL correctly and faithfully.
+
+**Construct use:**
+- **Bridge** is used where the sources describe migration-specific coexistence: ngUpgrade (whole migration, with cleanup), change-detection synchronisation, the lazy route host, and LocationUpgradeModule (no cleanup claimed).
+- **Transformation** covers concrete rewrites and adapters.
+- **Preservation** covers singleton identity, host directives, projected content and the AOT build.
+- **SemanticEffect** covers DOM ownership, DI architecture, root ownership, AngularJS end of life (`SUPPORT_REMOVED`) and risks.
+- **NoDirectMapping** covers compile, `replace:true`, priority, terminal, `filter`/`orderBy` and `$postLink`, with approximations only where the sources give them.
+- **ApplicabilityCondition** covers path scoping and the ABSENT exclusivity of downgradeModule.
+- **PreMigrationRequirement** is mandatory only for the two UpgradeModule-path prerequisites.
+- **Strategy/Step** separates PhoneCat (router last), lazy loading, final cutover, Capital One and the synthesized overall path (synthesized steps scored 1).
+
+**Specific areas:**
+- **Lifecycle hooks:** now feature-exact.
+- **Reverse-direction adapters:** oriented honestly, with MD-034 recording why.
+- **ngMigration Assistant:** left unrepresented rather than forced into a construct.
+- **ngUpgrade support window:** effect facet left at SE-0 rather than mislabelled.
+
+**Separation and traceability:**
+- Source evidence (MKI statements) and modelling judgement (interpretation fields and the 33 MDs) stay separate.
+- Every correspondence and requirement in the model is traced to at least one MKI.
+
+**SMDSL weaknesses** stay visible; they were not hidden by favourable modelling.
+
+## 5. Evaluation results
+The frozen profile recomputes exactly and characterises the case accurately. Every value you listed matches my recomputation.
+
+**Low KC (1/12) is a genuine finding.** The concerns are cross-cutting runtime and architecture topics (coexistence, ownership, DI, change detection, routing), and their knowledge legitimately spreads across several mappings. Only the template-rewrite concern (MC-09) sits in one region.
+
+**Mostly-Partial AQ is also genuine.** The categories of an answer can be recovered structurally (Bridge, condition, effect, step), but the essential predicates and consequences remain in expression and rationale text. CBQ-04 is "not answerable" for a correct reason: the only automation evidence is an assessment tool, and SMDSL has no construct for tools. Neither result is an evaluation failure.
+
+## 6. Genuine SMDSL limitations observed
+**A. Limitations of SMDSL itself.** All of the listed limitations were observed in this case:
+- No first-class set of alternative strategies or decisions (ngUpgrade vs Elements vs rewrite vs downgradeModule).
+- Strategy can only be attached to a Transformation.
+- No construct for reverse-direction interoperability adapters.
+- DOM ownership and injector boundaries are effects, not relations.
+- Change-detection coupling, and conditions on requirements and Steps, are only partly structural.
+- No ordering or dependency graph (route order differs by strategy).
+- No construct for tools or assessments.
+- Bridge does not encode source/target relations.
+- `cleanupRequired` exists only on Bridge, so cleanup specific to an ordinary adapter cannot be structured.
+- No construct for migration phase or end state.
+- The effect taxonomy has no value for "feature complete, fixes until a date".
+- Predicates, performance implications and ownership rules remain textual.
+
+**B. Modeler errors or omissions.** None material remain after correction.
+
+**C. Evaluation-protocol limitations:**
+- One primary modeler plus LLM auditing, with no independent human inter-rater coding.
+- QSB is a provenance/breadth proxy, not measured effort. It is also sensitive to the rule that every ESL cited by an RAS item counts.
+- The Extended BQs are exploratory, because their pre-model freeze cannot be independently verified.
+- Modeling Decisions are recorded by the researcher.
+- The SE-1/SE-2 boundary and the narrow automation and cleanup rules still involve interpretation.
+
+## 7. Independent modeler judgement
+**Yes, with some defensible alternative modeling choices.** I would have built essentially the same structure: the ngUpgrade Bridge, adapter Transformations under it, NoDirectMappings for unsupported constructs, separate strategies for each path, and downgradeModule and Elements scoped as alternatives. I might have decomposed a few places differently, all non-material:
+- per-adapter Bridges instead of Transformations under one Bridge;
+- the source side of the downgradeComponent adapter (`_c0031`);
+- test-specific features for `_c0114`;
+- the overlap between MKI-112 and MKI-183.
+
+"Is the final model broadly consistent with the independent understanding of AngularJS → Angular migration that you formed during the blind source-review stage?"
+
+**YES.** The hard areas I anticipated in the blind stage are all represented in line with the sources: the three coexistence models, Elements as a separate strategy, v17 vs current scope, direct vs approximate lifecycle mappings, constructs with no equivalent, assessment-only tooling, and the different migration orders.
+
+## 8. Reproducibility judgement
+**Yes, reasonably reproducible, although some defensible modeling variation would remain.** The chain from evidence to metrics is explicit and mechanically checkable:
+- registered ESLs;
+- per-MKI ESL citations, facets and traces;
+- answer sets derived from facets;
+- 33 documented decisions;
+- metrics that recompute exactly.
+
+Another competent modeler would get comparable semantics and comparable RA, SE, KC and AQ results. The remaining variation would come mainly from MKI granularity, adapter decomposition and SE-1/SE-2 calls.
+
+## 9. Final independent verdict
+**Validated with minor qualifications**
+
+The frozen AngularJS → Angular case is correct, faithful to the 61-ESL corpus, internally consistent, conformant to the frozen metamodel and fully traceable. Every issue raised in three audit rounds was resolved, and no correctness issues remain. The minor qualifications do not concern the case's correctness. They are the remaining defensible modelling variants and the protocol limits in section 6C: a single modeler with LLM auditing, QSB as a proxy, and exploratory Extended BQs.
+
+The case gives a credible view of SMDSL. It exercises Bridge, NoDirectMapping and ApplicabilityCondition strongly and handles them well. It also exposes real gaps: alternative strategies, reverse-direction adapters, ownership and injector relations, ordering, tooling, end state and support-lifecycle semantics. These gaps show up in the low KC, the mostly-Partial AQ, the single RA-Unrepresented item and the three SE-0 facets. They should be reported as findings about SMDSL, not as defects of the case.
+***

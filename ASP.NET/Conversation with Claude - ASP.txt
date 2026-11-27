@@ -1,0 +1,869 @@
+We are starting a new migration case:
+ASP.NET Framework → ASP.NET Core
+The migration intent is to capture the knowledge required to migrate an existing ASP.NET Framework application toward ASP.NET Core / modern .NET, including incremental/coexistence strategies, System.Web-dependent capabilities, authentication/session/HttpContext migration, hosting and middleware changes, supporting-library modernization, tooling assistance, temporary compatibility mechanisms, and eventual cleanup.
+The frozen corpus for this case is:
+https://learn.microsoft.com/en-us/aspnet/core/migration/fx-to-core/?view=aspnetcore-10.0
+https://learn.microsoft.com/en-us/aspnet/core/migration/fx-to-core/start?view=aspnetcore-10.0
+https://learn.microsoft.com/en-us/aspnet/core/migration/fx-to-core/areas/?view=aspnetcore-9.0
+https://learn.microsoft.com/en-us/aspnet/core/migration/fx-to-core/tooling?view=aspnetcore-10.0
+https://learn.microsoft.com/en-us/dotnet/core/porting/upgrade-assistant-overview
+https://www.freecodecamp.org/news/migrate-from-asp-net-to-asp-net-core/
+Use the same frozen SMDSL evaluation framework, definitions, Q1–Q8 clarifications, and methodological safeguards established during the Vue case.
+This is a blind source-understanding stage. Please independently analyze the frozen corpus and internally form your own understanding of:
+-ESLs and important source locations;
+-migration knowledge items and their appropriate granularity;
+-semantic facets;
+-Migration Concerns;
+-Core Benchmark Query reference answers;
+-important prerequisites, conditions, automation/tooling support, strategies, Bridges, Preservations, SemanticEffects and cleanup obligations;
+-source conflicts or genuinely ambiguous interpretations;
+-how you, as a modeler who understands SMDSL, would expect this migration knowledge to be represented later.
+Do not use or request our ASP.NET artifacts yet. Do not reveal your detailed extraction, candidate MKIs, concern inventory, model, or evaluation results in this turn. Keep that independent understanding internally so it can later serve as a cross-check against our artifacts.
+Do not broaden the corpus beyond these sources.
+Please respond only with:
+CORPUS REVIEWED: yes / blocker
+BLIND SOURCE UNDERSTANDING: established / incomplete
+IMPORTANT SOURCE AMBIGUITIES: none, or a very short note
+READY TO RECEIVE RESEARCHER ARTIFACTS FOR CROSS-CHECK: yes / no
+***
+I'll read the six frozen sources.
+
+CORPUS REVIEWED: yes
+
+BLIND SOURCE UNDERSTANDING: established
+
+IMPORTANT SOURCE AMBIGUITIES:
+1. **Thin coverage of key areas.** The Areas page is a link index only. It gives no migration statements, strategies or alternatives for any listed area; only titles and links. Your stated scope includes authentication, session, HttpContext, modules and hosting. Within this corpus those are supported only as cross-cutting concerns and conditional configuration items on the overview and Start pages; there is no detailed guidance for them here. I recommend deciding this before the cross-check rather than adding pages.
+2. **Tooling currency.** The Upgrade Assistant page states the tool "is officially deprecated" and recommends the GitHub Copilot modernization chat agent instead. The tooling page does not mention Upgrade Assistant at all. Any automation evidence attributed to Upgrade Assistant should carry this qualifier.
+3. **No explicit cleanup obligation.** In the official pages I found no explicit instruction to remove the YARP proxy, the System.Web adapters or the Framework app; the Start page's next steps end with "Iterate until the migration is complete." CLEANUP and CBQ-05 cleanup answers may therefore be thin or rest on interpretation.
+4. **Version and freeze metadata.**
+   - The Areas page's in-page links use aspnetcore-9.0, while its canonical metadata uses aspnetcore-10.0 and lists aspnetcore-12.0.
+   - The tooling page was updated after its displayed "Last updated" date.
+   - I read the live pages on 2026-11-12. Please confirm the corpus freeze date.
+5. **Practitioner source conflicts on target version.** The freeCodeCamp article recommends .NET 6 or later and uses a 6.0 base image, which conflicts with the official .NET 8 or later SDK prerequisite. As a supplementary source, it should not override the official guidance.
+
+READY TO RECEIVE RESEARCHER ARTIFACTS FOR CROSS-CHECK: yes
+***
+Before I send you our researcher-created ASP.NET artifacts, I want to clarify the exact frozen corpus boundary. The six URLs I initially provided were the main entry points, not the complete ESL inventory. Please find attached the Source Register containing the 64 Evidence Source Locations (ESLs) actually used for this case. The frozen corpus includes the linked technology-specific Microsoft migration pages for areas such as:
+-authentication;
+-ClaimsPrincipal/current user access;
+-hosting / HttpApplicationHost;
+-HttpContext;
+-HTTP modules and handlers;
+-machine-key interoperability;
+-Membership → Identity;
+-OWIN;
+-session;
+-Web API / MVC;
+-configuration;
+-remote-app / YARP setup;
+-supporting-library and tooling guidance.
+Corpus last visit date: 2026-11-06.
+Source-role rule:
+-official Microsoft migration documentation = primary/reference evidence;
+-official source/target/platform documentation = corroborating evidence;
+-tooling documentation = automation evidence;
+-freeCodeCamp = supplementary only and must not override official guidance.
+Please update your blind source understanding using the complete Source Register and its linked ESLs. Do not inspect or request our MKIs, concerns, RASs, Modeling Decisions, SMDSL model, or evaluation results yet. Please keep your detailed extraction internal.
+Respond only with:
+FULL ESL CORPUS REVIEWED: yes / blocker
+BLIND SOURCE UNDERSTANDING UPDATED: yes / no
+EARLIER “THIN COVERAGE” CONCERN: resolved / partially resolved / remains
+OTHER MATERIAL CORPUS AMBIGUITIES: none, or briefly list
+READY TO RECEIVE RESEARCHER ARTIFACTS: yes / no
+***
+I'll read the additional migration-area pages first.
+
+Next batch: machine key, membership, miscellaneous, OWIN, session, Web API, MVC/configuration examples, and porting overview.
+
+FULL ESL CORPUS REVIEWED: **blocker.** I reviewed 58 of the 64 ESLs. Six pages could not be fetched from this workspace at their registered URLs:
+- ESL-053 (examples/overview) and ESL-054 (examples/configuration). Both are primary migration sources.
+- ESL-055 (aspnet/overview), ESL-056 (the bb398986 handlers/modules page), ESL-057 (MVC 5 lifecycle) and ESL-058 (core/overview). These are corroborating sources.
+
+Search only turned up older or localized versions of ESL-053 and ESL-054, so I did not use them as substitutes. ESL-017 (framework-overview) was blocked at its registered URL too. I read it through an identical page under another locale (da-dk), which is written in English. Please attach PDF or HTML snapshots of the six missing pages as of 2026-11-06.
+
+BLIND SOURCE UNDERSTANDING UPDATED: **yes**, for the 58 ESLs I reviewed. The understanding is still provisional for the MVC controllers/views/static content and web.config→appsettings parts, which come from ESL-053 and ESL-054.
+
+EARLIER "THIN COVERAGE" CONCERN: **partially resolved.** The topic pages now cover authentication, ClaimsPrincipal.Current, hosting, HttpContext, modules, handlers, machine key, Membership, misc, OWIN, session and Web API in depth. The MVC and configuration examples are still missing.
+
+OTHER MATERIAL CORPUS AMBIGUITIES:
+- **No source says cleanup is required.** The YARP fallback, System.Web adapters, OWIN integration, remote app/session and the leftover Framework app are only called "temporary" or "migration-only", or the pages say "not too long", "eventually", "plan to convert over time" or "consider". The session page has no cleanup statement at all.
+- **The sources disagree on Upgrade Assistant.** The tooling and Upgrade Assistant pages mark it deprecated. ESL-017 lists it, without calling it deprecated, as the fallback when Copilot modernization isn't available.
+- **Versions are mixed within the primary sources.**
+  - Web API: walkthroughs for .NET 6 and .NET Core 3.1, including `Startup`-based code.
+  - Membership: targets Core 2.0 Identity with VS2017.
+  - Handlers and HttpContext: link aspnetcore-9.0 views.
+  - Middleware, configuration and DI: the aspnetcore-10.0 URLs returned pages labelled as older or unsupported versions.
+- **The Membership page contradicts itself.** It says IsLockedOut doesn't map to LockoutEnabled, yet its script maps one to the other. It recommends a null password, but the script sets an empty string.
+- **The User Secrets item has no content.** The misc page sends readers to an external GitHub issue that isn't in the corpus.
+- **The code samples conflict.** The two machine-key samples use different application names, and the sample key paths are temp directories that the page itself says are not for production.
+- **I read the live pages on 2026-11-12, after the 2026-11-06 freeze.** I can't confirm they were unchanged on the freeze date.
+- **freeCodeCamp conflicts with the official guidance.** It is based on .NET 6 and advises first upgrading to the latest .NET Framework. Following the source-role rule, I treat it as supplementary only.
+
+READY TO RECEIVE RESEARCHER ARTIFACTS: **no.** I need ESL-053 and ESL-054 first. ESL-055 to 058 are preferred but not blocking.
+***
+Corpus clarification: The attached PDFs are local copies of the registered ESL-053 through ESL-058 sources that your workspace could not fetch reliably. They correspond to the URLs already listed in the Source Register. Please use them only to complete the blind source-understanding stage; do not treat them as additional corpus sources.
+Please complete your blind review using the full Source Register plus these six attached PDFs. Preserve the ambiguities and source conflicts you already identified rather than resolving them silently.
+Respond only with:
+FULL ESL CORPUS REVIEWED: yes / blocker
+BLIND SOURCE UNDERSTANDING FINALIZED: yes / no
+MATERIAL SOURCE AMBIGUITIES RETAINED: brief list only
+READY TO RECEIVE RESEARCHER ARTIFACTS: yes / no
+***
+FULL ESL CORPUS REVIEWED: **yes.** I reviewed all 64 ESLs. I used the attached PDFs only as copies of the registered ESL-053 to 058, not as extra sources. ESL-017 was read from an identical English page under a different locale.
+
+BLIND SOURCE UNDERSTANDING FINALIZED: **yes**
+
+MATERIAL SOURCE AMBIGUITIES RETAINED:
+- **No source says cleanup is required.** The YARP fallback, System.Web adapters, OWIN integration, remote app/session and the leftover Framework app are only called "temporary", "migration-only", "not too long", "eventually" or "plan to convert". The session page has no cleanup statement.
+- **The sources disagree on Upgrade Assistant.** The tooling and Upgrade Assistant pages call it deprecated. ESL-017 lists it, without calling it deprecated, as the fallback when Copilot modernization isn't available.
+- **Primary sources describe different target versions.**
+  - ESL-053 and 054 use .NET Core 3.1 and put startup in `Startup.cs`. The hosting and overview pages use `WebApplication`/`Program.cs`.
+  - The Web API page has walkthroughs for both .NET 6 and .NET Core 3.1.
+  - Membership targets Core 2.0 Identity.
+  - Some aspnetcore-10.0 URLs returned content labelled as an older version.
+- **The two configuration sources don't match.** ESL-054's sample puts the connection string under `Data:DefaultConnection:ConnectionString`. ESL-060 and the Membership page use `ConnectionStrings:DefaultConnection`.
+- **The Membership page contradicts itself.** It says IsLockedOut doesn't map to LockoutEnabled, yet its script maps one to the other. It recommends a null password, but the script sets an empty string.
+- **The User Secrets item has no content.** The misc page points to an external GitHub issue that isn't in the corpus.
+- **The code samples conflict.** The two machine-key samples use different application names, and the sample key paths are temp directories the page says are not for production.
+- **Some Framework app types in the corpus have no migration guidance.** ESL-055 lists Web Forms and Web Pages, and the tooling page picks a Core template for Web Forms. No ESL says how to migrate Web Forms pages or controls.
+- **I read the live pages after the freeze.** The read was on 2026-11-12, after the 2026-11-06 freeze. Several pages show later "last updated" dates (ESL-058: 07/22/2026; ESL-054: 12/30/2025).
+- **freeCodeCamp conflicts with the official guidance.** It is based on .NET 6 and advises first upgrading to the latest .NET Framework. Following the source-role rule, I treat it as supplementary only.
+
+READY TO RECEIVE RESEARCHER ARTIFACTS: **yes**
+***
+One final corpus clarification before I send the researcher artifacts.
+Please find attached a local copy of the registered ESL-017 source. Use this copy in place of the identical alternate-locale version you previously reviewed. It is not an additional source; it corresponds to the ESL-017 entry already present in the frozen Source Register.
+Please do not redo or reveal the blind analysis. Simply confirm whether reviewing the exact registered ESL-017 changes any part of your finalized independent understanding.
+Respond only with:
+ESL-017 REGISTERED COPY REVIEWED: yes / blocker
+BLIND UNDERSTANDING CHANGED: yes / no
+IF CHANGED: one-line description only
+READY TO RECEIVE RESEARCHER ARTIFACTS: yes / no
+***
+ESL-017 REGISTERED COPY REVIEWED: yes
+
+BLIND UNDERSTANDING CHANGED: no
+
+IF CHANGED: n/a. The registered copy matches the da-dk version I reviewed earlier in content, including the ordered DO/CONSIDER list and the Upgrade Assistant shown as a non-deprecated fallback. Both of the ambiguities I already logged still stand: Upgrade Assistant deprecated vs. a fallback, and mixed versions (this page says to consider .NET 8 LTS).
+
+READY TO RECEIVE RESEARCHER ARTIFACTS: yes
+***
+You now formed an independent blind understanding of the frozen ASP.NET Framework → ASP.NET Core migration corpus. I am now providing our researcher-created ASP.NET artifacts. Treat the source corpus as the authoritative migration evidence and treat our artifacts as claims to audit.
+Using the same methodology you used for the final Vue validation, determine:
+Did we correctly connect the source-grounded ASP.NET migration knowledge to SMDSL?
+
+Please verify:
+-whether important migration knowledge from the frozen corpus is missing;
+-MKI accuracy, completeness, duplication and granularity;
+-semantic-facet assignments;
+-Migration Concern boundaries;
+-RAS completeness and grounding;
+-Modeling Decisions;
+-model faithfulness and construct usage;
+-`.ecore` conformance;
+-MKI→model traceability;
+-RA, SE, KC, AQ and MJ coding;
+-all IDs, counts, percentages, QSBs and derived metrics.
+Clearly distinguish:
+-researcher/modeling errors;
+-defensible alternative interpretations;
+-genuine SMDSL limitations;
+-evaluation-protocol limitations.
+Do not recommend changes merely to improve SMDSL's results. Genuine weaknesses should remain visible. Keep the audit concise and issue-focused. At the end, give:
+OVERALL VERDICT:
+Validated with no material reservations
+Validated with minor/localized corrections
+Validated with moderate qualifications
+Material rework required
+and answer:
+Are these ASP.NET artifacts sufficiently faithful, reproducible, internally consistent and SMDSL-conformant to freeze after any identified corrections?
+***
+# ASP.NET Framework → ASP.NET Core: independent audit of the researcher artifacts (v4/v5 pre-Claude)
+
+## Bottom line
+
+The artifacts are reproducible and conform to the metamodel. Every reported count matched when I recomputed it. The problems are in the evidence: some claims are not grounded, some query answer sets are not scoped correctly, and some migration knowledge is missing. They are concentrated in four of the eight core queries (CBQ-01, 03, 04, 05).
+
+## What I checked and confirmed
+
+- **Metamodel:** the `.ecore` hash matches the frozen SHA-256. Generic conformance check: 0 errors (unknown attributes, bounds, reference types, enum literals).
+- **IDs and records:** 384 unique `xmi:id`s, no duplicates, no unresolved references. The Markdown Evidence Record matches the five CSVs exactly (0 diffs across 182 MKIs, 12 concerns, 16 queries, 26 decisions, 64 ESLs).
+- **Element counts:** 123 Features, 12 Mappings, 48 Transformations, 16 Bridges, 9 Preservations, 27 SemanticEffects, OperatorHelp 43 MANUAL + 2 MIX, 3 NoDirectMapping (all without a targetFeature), 29 conditions, 13 PMRs, 14 Strategies, 39 Steps. All match the report.
+- **Metrics:** RA 45/136/0/1. SE 290/134/43 = 467. SE-0 by facet {TGT 12, STEP 12, SRC 9, COND 7, REL 3}. Every source-dispersion (SD) and model-region (MR) value matches; median SD = 6; CCR = 10/12. All 16 QSBs match their per-ESL contributions; median core QSB = 17.5. MDD = 26/182 = 0.143.
+- **Coding consistency:** every RA class follows from its SE codes. Every RAS equals its facet set. Every SE ≥ 1 code has a backing construct.
+
+## Issues
+
+**ASP-01 — Cleanup obligations not supported by the sources** (unsupported inference)
+- **Severity / confidence:** Major / High.
+- **Artifact claim:** all 16 Bridges carry `cleanupRequired=true`. MKIs 065, 066, 107, 122, 132, 134, 178 and 179 are coded CLEANUP:2, and 176 and 178–180 are RA-F.
+- **Remote authentication and shared cookies:** No statement in the page says that remote authentication or shared cookie authentication is temporary, should be removed or retired, or can be kept long-term.
+- **HTTP-module adapters:** the page doesn't call this support temporary or say it should be removed later.
+- **Session:** the page has no cleanup steps or temporary-migration statements. The machine-key page says nothing about retiring the bridge either.
+- **YARP:** the start page says nothing about retiring, decommissioning, or removing the proxy or the Framework app. MKI-013/176 ("no longer needed once all routes migrate") is a reasonable interpretation, not an explicit obligation.
+- **What is grounded:** the hosting final swap (051/056), ClaimsPrincipal adapters ("temporary", 096), OWIN ("not too long", 138–139/180), and HttpContext adapters (soft wording, "consider eventually", 076/177).
+- **Why it matters:** the CLEANUP facet is defined as an *explicit* requirement. CBQ-05 asks which mechanisms need cleanup, so its AQ-D answer currently reports cleanup that the sources do not support.
+- **Action:** remove CLEANUP from the 8 unsupported MKIs. Remove or reclassify MKI-178 and 179. Downgrade 013/176 to an interpretation. Add a Modeling Decision explaining how `cleanupRequired` is set where the sources are silent. Do not set `cleanupRequired=true` without evidence.
+- **Impact:** changes CBQ-05, the SE CLEANUP counts, and the RA of 178/179.
+
+**ASP-02 — CBQ-01 ("no direct target equivalent") is missing several explicit items** (possible omission)
+- **Severity / confidence:** Major / High for the first three below, Medium (scope question) for the fourth.
+- **Bundling and minification (ESL-053):** the page says ASP.NET Core doesn't provide a native solution, and `@Styles.Render`/`@Scripts.Render` are replaced.
+- **Cookieless sessions (ESL-062):** The ASP.NET Framework feature was dropped because it's insecure and enables session fixation.
+- **Membership passwords (ESL-040):** No password mapping exists. Password criteria and salts don't migrate between the two schemas. The article recommends leaving the password null and having users reset their passwords. Neither CBQ-01 nor CBQ-07 contains this.
+- **Unavailable technologies (ESL-017):** application domains, Remoting: Because it depends on application domains, it isn't supported. Also CAS, security transparency and COM+, and Windows Workflow Foundation (WF): Not supported in .NET. ESL-053 also says .NET Framework is no longer a supported target for ASP.NET Core 3.0+, which is likewise missing.
+- **Related:** MKI-105 (custom authentication module) is a researcher inference. The source does name a target: "ASP.NET Core: Custom middleware or authentication handlers". NoDirectMapping is a defensible alternative reading, but it is not stated in the source.
+- **Impact:** expands the CBQ-01 and CBQ-07 answer sets and QSBs.
+
+**ASP-03 — CBQ-04 answers with tool descriptions instead of migration items, and AUTO evidence is missed** (methodological inconsistency, omission)
+- **Severity / confidence:** Major / Medium-High.
+- **Current state:** the CBQ-04 answer set contains only tool-capability MKIs (165–169, 172).
+- **Missed evidence on actual migration items:** the start page says Copilot "can help you identify which ones need to change and automate a number of steps in the process." ESL-017 says to convert `packages.config` with Visual Studio. `try-convert` converts a project or solution to the .NET SDK.
+- **Consequence:** MKIs 021, 025 and 026 lack the AUTO facet, and `_c0005`/`_c0006` are MANUAL. That contradicts the project's own rule in ASP-MD-025.
+- **Action:** decide what "migration item" means for CBQ-04. Add AUTO where tooling is explicitly attached to a migration item. Keep pure tool-description MKIs out, or justify including them.
+
+**ASP-04 — CBQ-03 treats soft guidance as mandatory** (unsupported inference)
+- **Severity / confidence:** Moderate / High.
+- **Source wording:** cross-cutting concerns say "Configure only the ones that apply to your application". The rest are introduced by "Depending on your application, you may also need to address:".
+- **Artifact claim:** MKIs 043, 044, 046, 048 and 050 say "must", and `_pmr0006` is `mandatory=true`. `_pmr0011` (secrets) rests on a page that only says User Secrets "require special handling."
+- **Action:** correct the modality and either use `mandatory=false` or drop these items from CBQ-03.
+
+**ASP-05 — Remote-app setup and authentication knowledge is missing** (possible omission)
+- **Severity / confidence:** Moderate / High.
+- **ESL-014 is only cited for an unsupported cleanup claim.** Its actual content is not extracted: the fallback has the lowest priority, Local routes take precedence, and `.ShortCircuit()`.
+- **SystemWebAdapterModule:** This module configuration is required for IIS hosting scenarios.
+- **SSL and proxy-only access:** these recommendations are missing.
+- **Remote authentication limits:** Windows authentication is not supported by this feature. Also, logon and logoff still need to be routed through the ASP.NET app.
+- **Impact:** affects CBQ-02/03 and EBQ-04.
+
+**ASP-06 — Conflicts between sources are not recorded** (methodological inconsistency)
+- **Severity / confidence:** Moderate / High.
+- Upgrade Assistant: ESL-016 says deprecated, while ESL-017 lists it as a fallback (MKI-170/171).
+- `packages.config`: ESL-008 says "consider", ESL-017 says "DO" (MKI-025).
+- Lockout mapping: the prose says IsLockedOut doesn't map to LockoutEnabled, but the migration script sets `LockoutEnabled` from `aspnet_Membership.IsLockedOut` (MKI-121).
+- FormsAuthentication: the decision guide routes Forms authentication to remote authentication, which contradicts "rewrite needed".
+- Target versions: .NET Core 3.1, .NET 6 and .NET 8 across ESL-053, 051 and 005.
+- **Action:** add a source-conflict log and note the affected MKIs.
+
+**ASP-07 — Wrong or weak citations** (clear error / unsupported citation)
+- **Severity / confidence:** Moderate / High.
+- MKI-158 (IIS still uses `web.config`) cites ESL-054 and ESL-058, which say nothing about IIS. The supporting text is in ESL-035: "Modules, `Global.asax.cs`, *Web.config* (except for IIS configuration) and the application life cycle are gone". ESL-060 and ESL-051 also support it.
+- ESL-057, the MVC 5 lifecycle stub, supports only the source-side lifecycle. It is cited for migration claims in MKI-071 and 072.
+- **Impact:** CBQ-01, CBQ-07 and EBQ-08 contributions and QSBs change; MC-04 dispersion may change.
+
+**ASP-08 — Construct usage** (plausible alternative / construct stretch)
+- **Severity / confidence:** Moderate / High.
+- `_c0100` is a Transformation whose source is a *target-platform* Feature (Upgrade Assistant), the only one of its kind.
+- `_c0079` and `_c0099` invent a "modernization outcome" Feature just to host a MIX automation degree, so AUTO:1 rests on synthetic correspondences.
+- `_c0048` preserves only OWIN cookies, yet MKI-110 (remote authentication) works for any Framework authentication.
+- Minor: `_c0095`/`_c0096` are group-to-group Transformations; `_f0098` models an absence ("No Framework-style session locking") as a Feature.
+- **Action:** record these as Modeling Decisions or simplify. Correct the preservedFeatures of `_c0048`.
+
+**ASP-09 — SE miscoding in both directions** (methodological inconsistency)
+- **Severity / confidence:** Moderate / High.
+- **Inflated:** MKIs 034–036 code REL:2 for dependency ordering. REL is the source→target relation, and ASP-MD-003 itself says this ordering is not first-class.
+- **Wrongly attributed to SMDSL:** MKI-056 has SRC/TGT/REL:0, but `_f0072` and the unused `_f0067` (WebApplication) would support a Transformation. MKI-040 is in the same position with the unused `_f0020`. These are modeler omissions, not language limits.
+- **Under-coded:** MKI-131 is STEP:0, but `_step0021` ("Validate concurrent-request behavior") exists. MKI-073 is similar via `_st0003`.
+
+**ASP-10 — MKI-001 coded RA-U inconsistently** (methodological inconsistency)
+- **Severity / confidence:** Moderate / Medium.
+- MKI-002, 004 and 005, which are equivalent difficulty or risk statements, are modeled as `RISK_INTRODUCED` SemanticEffects.
+- MKI-001 is instead coded SRC/TGT/REL and declared to have "no faithful abstraction".
+- **Why it matters:** RA-U = 1 is a coding choice, not evidence of an SMDSL limitation.
+- **Action:** code MKI-001 like MKI-002–005, or exclude it as non-actionable framing.
+
+**ASP-11 — Minor**
+- The validation `.txt` is labeled v5 while the file names say v4.
+- ASP-MD-025 lists "SMDSL.ecore" as Evidence, which is not an ESL.
+- The Evidence Record calls ESL-053/054 "corroboration", but the Source Register gives them the primary role.
+- MKI-138 and MKI-142 are near-duplicates.
+
+## Classification
+
+- **Researcher/modeling errors:** ASP-01 (most items), 04, 07, 09, 10, the `_c0048` part of ASP-08, the omissions in ASP-02, 03 and 05, and ASP-11.
+- **Defensible alternatives:** NoDirectMapping for MKI-105; treating YARP cleanup as implied (013/176); migration strategies as target Features (ASP-MD-001); MC-01 MR = 2 (risk effects placed in `_map0002`); MC-12 as a deliberately cross-cutting concern; whether unavailable .NET technologies are in scope (ASP-02).
+- **Genuine SMDSL limitations (confirmed):** no construct for alternative strategies or decisions; Strategy only under Transformation (STEP:0 for procedures on Bridges, effects and PMRs); no conditions on PMRs or Steps; no dependency graph; no tool identity; Bridges carry no source/target; no migration-phase or end-state construct; predicates are only text.
+- **Evaluation-protocol limitations:** the CLEANUP facet assumes explicit wording, but the official corpus uses soft wording; "migration item" is ambiguous for CBQ-04; QSB is sensitive to how finely corroborating ESLs are cited; the corpus contradicts itself; pages were read live while the corpus freeze date is 2026-11-06; EBQs are correctly marked exploratory.
+
+## Effect of the corrections on metrics
+
+These changes are not in favour of SMDSL, and some go against it.
+- The CBQ-01, 03, 04, 05 and 07 answer sets and QSBs all change.
+- CLEANUP SE-2 drops by about 8 and REL SE-2 by 3. STEP and SRC/TGT codes rise for 131, 073, 056 and 040.
+- RA-F falls for 178–179 (removed or recoded). RA-U probably becomes 0.
+- Adding the missing NoDirectMapping, effect and PRE items will raise N_MKI.
+
+## Overall verdict
+
+**OVERALL VERDICT: Material rework required.** The rework is targeted at the evidence and query layer, not a rebuild of the model.
+
+**Can these artifacts be frozen after the corrections?** Not as they are. The structure, conformance, traceability and arithmetic are already solid and reproducible. The faithfulness problems are the unsupported cleanup claims, the under-recall in CBQ-01, the scoping of CBQ-04 and AUTO, and the overstated modality in CBQ-03; they change core answer sets and metrics. After the ASP-01 to ASP-07 corrections and a recompute, one more verification round like the Vue v7 freeze check should be enough to freeze.
+***
+Please find attached the corrected v5 ASP.NET Framework → ASP.NET Core artifacts produced after adjudicating your first audit. Use the same frozen corpus, frozen SMDSL metamodel, evaluation protocol, definitions, Q1–Q8 clarifications, and audit rules you used previously.
+This is a second-round verification, not a new blind corpus review. Please verify that the first-audit findings have been addressed correctly and that the corrections did not introduce new inconsistencies.
+In particular, check:
+-unsupported CLEANUP claims were removed or downgraded appropriately;
+-the new CBQ-01 no-direct-target items are source-grounded and correctly represented;
+-CBQ-04 now captures task-level AUTO evidence without conflating tool descriptions with migration tasks;
+-CBQ-03 includes only genuinely mandatory or conditional prerequisites;
+-missing remote-app setup / remote-authentication knowledge was added correctly;
+-source conflicts/ambiguities are preserved rather than silently resolved;
+-weak citations were corrected without incorrectly dropping legitimate corroborating ESLs;
+-tool-support modeling and `_c0048`-style preservation issues were repaired;
+-SE corrections distinguish modeler omissions from genuine SMDSL limitations;
+-MKI-001 is now treated consistently;
+-all MKIs, facets, ModelElementIDs, MDs, concerns, RASs and QSBs remain coherent;
+-the concrete model fully conforms to the frozen `.ecore`;
+-all IDs, `xmi:id`s, references, traces and counts resolve;
+-RA, SE, KC, AQ and MJ recompute exactly.
+Please also inspect the attached first-audit adjudication record and tell me if you disagree with any ACCEPT / PARTIALLY ACCEPT / rejected sub-decisions.
+Desired output
+1. Overall verdict
+Choose one:
+Artifacts validated and ready for final freeze check
+Validated with minor remaining corrections
+Validated with moderate remaining corrections
+Material rework still required
+2. First-audit issue verification
+For ASP-01 through ASP-11, report briefly:
+Resolved
+Partially resolved
+Not resolved
+Adjudication disagreement
+Only explain where something is not fully resolved or where you disagree with our adjudication.
+3. Remaining/new issues
+For each actual issue:
+-affected artifact / IDs;
+-severity;
+-reason/evidence;
+-recommended correction;
+-expected metric impact.
+If none, explicitly state:
+No remaining inconsistencies identified.
+4. Recomputed evaluation profile
+Independently recompute and compare with v5:
+-N_MKI;
+-RA-F/P/T/U;
+-SE-2/1/0 and total facet occurrences;
+-SD/MR/CCR;
+-Core AQ D/P/N and all Core QSBs;
+-Extended AQ D/P/N;
+-valid MD count and MDD.
+5. Freeze recommendation
+Answer explicitly:
+Are the corrected v5 ASP.NET artifacts sufficiently faithful to the frozen corpus, internally consistent, reproducible, and conformant to the frozen SMDSL metamodel to proceed to a final freeze verification?
+
+Answer YES or NO, with a short justification.
+Please keep the response concise and issue-focused. Do not broaden the corpus and do not reopen already resolved modeling alternatives unless they materially affect correctness.
+***
+# ASP.NET Framework → ASP.NET Core: second-round verification of the v5 artifacts
+
+## 1. Overall verdict
+
+**Validated with minor remaining corrections.**
+
+The v5 artifacts conform fully to the frozen metamodel: 0 conformance errors and no duplicate or unresolved IDs among 440 `xmi:id`s. Every MKI→model trace resolves. The Markdown Evidence Record matches all CSVs exactly (0 diffs). Every count I recomputed matches v5.
+
+The first-audit findings are substantively fixed. What remains is a small coding-consistency problem in the EFFECT codes plus a few minor points.
+
+## 2. First-audit issue verification
+
+| Issue | Status |
+|---|---|
+| ASP-01 Cleanup | Resolved, with one adjudication disagreement (N3) |
+| ASP-02 CBQ-01 omissions | Resolved |
+| ASP-03 AUTO / CBQ-04 | Resolved (minor residual in N6) |
+| ASP-04 Soft guidance treated as mandatory | Resolved |
+| ASP-05 Remote-app / remote-auth omissions | Resolved |
+| ASP-06 Source conflicts | Resolved (minor residual in N5) |
+| ASP-07 Citations | Resolved |
+| ASP-08 Construct usage | Partially resolved (N2) |
+| ASP-09 SE miscoding | Resolved |
+| ASP-10 MKI-001 | Partially resolved (part of N1) |
+| ASP-11 Minor | Resolved |
+
+What was checked:
+
+- **ASP-01:** `cleanupRequired=true` now appears only on `_c0011` (Generic Host) and the four OWIN Bridges. CLEANUP is on 8 MKIs, each grounded in the hosting swap or the OWIN wording. MKI-176 to 179 are retired cleanly with no dangling references.
+- **ASP-02:** MKI-183 to 186 are grounded in the sources. ESL-053 says "ASP.NET Core doesn't provide a native bundling and minification solution" and names WebOptimizer. Each new item is a NoDirectMapping with no targetFeature. Dropping MKI-105 from CBQ-01 is correct.
+- **ASP-04:** `_pmr0011` is removed. MKIs 046, 048 and 049 are downgraded to COND.
+- **ASP-07:** keeping ESL-057 for source-side lifecycle provenance is acceptable.
+- **ASP-08:** `_c0100` and `_f0098` are removed, and `_c0048` now preserves a generic identity Feature (`_f0130`).
+- **ASP-11:** I agree with the adjudication that MKI-138 and MKI-142 are distinct items.
+
+I accept every other adjudication decision.
+
+## 3. Remaining/new issues
+
+**N1 — EFFECT coding standard drifted between old and new MKIs** (methodological inconsistency)
+- **Severity / confidence:** Moderate but localized / High.
+- **Affected IDs:** MKI-001, 002, 004, 005, 164, 170, 171, 187, 188.
+- **What happened:** the new and edited MKIs are coded EFFECT:2, while comparable older MKIs stay EFFECT:1 under the same rule. Specifically:
+  - MKI-170 is EFFECT:1 and MKI-171 is EFFECT:2, yet both rest on the same `_c0078` SUPPORT_DEPRECATED effect. MKI-171's "still listed as a fallback" part is not structural at all.
+  - MKI-001 is EFFECT:2 (RA-F), while MKI-002, 004 and 005 use the same `RISK_INTRODUCED` pattern and stay EFFECT:1. That is the very inconsistency ASP-10 was meant to remove.
+  - MKI-164 is EFFECT:2 although its substance is delegated to a source outside the corpus.
+  - MKI-187 and 188 (YARP fallback priority and `ShortCircuit`) are configuration steps, not source→target semantic effects. `_c0110` and `_c0111` are typed BEHAVIOR_CHANGE with target Features only.
+- **Correction:** apply one criterion to all items. Set MKI-171 → 1, MKI-170 → 2, and MKI-164 → 1. Align MKI-001 with MKI-002, 004 and 005, either all 1 or all 2. Remove EFFECT from MKI-187/188 and either delete `_c0110`/`_c0111` or record them as an MD.
+- **Impact:** about ±3 to 5 SE-2 codes. RA-F changes by about −1 to −2. The CBQ-07 answer set loses 187 and 188, so QSB drops from 30 to 29 (ESL-014 no longer contributes). The median core QSB stays at 16.5. No conclusion changes.
+
+**N2 — `_c0115` takes its sourceFeature from the target platform** (construct stretch)
+- **Severity / confidence:** Minor / High.
+- **What happened:** the sourceFeature is "Generic Host inside Framework" (`_f0072`), which sits in the target platform. This repeats the target→target pattern that ASP-08 removed for `_c0100`.
+- **Correction:** move `_f0072` under the source platform, or record the choice as an MD.
+- **Impact:** none on the metrics.
+
+**N3 — ClaimsPrincipal cleanup threshold** (adjudication disagreement)
+- **Severity / confidence:** Minor, flagged Uncertain / Medium. My reading of the wording comes from the blind review; I could not re-fetch the page in this round.
+- **What happened:** ESL-026 calls the static-principal adapters a temporary solution. That is about as explicit as the OWIN "don't stay in this state too long" wording, yet `_c0038` is `cleanupRequired=false` and MKI-096 has no CLEANUP facet.
+- **Correction:** either apply the same threshold here or document why it differs (an MD-024 note).
+- **Impact:** CBQ-05 cleanup tuple +1 and CLEANUP +1 if it is changed.
+
+**N4 — MKI-072 still carries TGT:2 inside the CBQ-01 answer set** (carried over)
+- **Severity:** Minor.
+- **What happened:** MKI-072 is a NoDirectMapping with no targetFeature, while the other five CBQ-01 items carry no TGT facet.
+- **Correction:** drop TGT from MKI-072, or justify keeping it (its statement does name middleware as the destination).
+- **Impact:** −1 SE-2.
+
+**N5 — One source conflict is not logged**
+- **Severity:** Minor.
+- **What happened:** the authentication page lists Windows auth as a use case for remote authentication in its comparison table, but its known-limitations section says Windows auth is unsupported. MKI-192 records the limitation, but the conflict is missing from the ambiguity log.
+- **Correction:** add one line to the log.
+- **Impact:** none.
+
+**N6 — Possible AUTO omission on MKI-031**
+- **Severity:** Minor.
+- **What happened:** MKI-172 (from ESL-016) says the tooling automates deprecated-API replacement, but MKI-031 (replace deprecated APIs) has no AUTO facet.
+- **Correction:** add AUTO to MKI-031, or state why it is out of scope (Upgrade Assistant is deprecated).
+- **Impact:** CBQ-04 answer set +1 if added.
+
+**Not an issue: MC-12 MR = 2.** This is caused only by MKI-180 (OWIN) remaining in MC-12. Both concern placements are defensible, and I make no recommendation.
+
+## 4. Recomputed evaluation profile
+
+Everything matches v5 exactly.
+
+| Metric | Recomputed value | Same as v5 |
+|---|---|---|
+| N_MKI | 189 (176–179 retired; IDs up to 193) | ✓ |
+| RA F / P / T / U | 53 (28.0%) / 136 (72.0%) / 0 / 0 | ✓ |
+| SE-2 / 1 / 0 | 316 (66.0%) / 132 (27.6%) / 31 (6.5%); total 479 | ✓ |
+| SE-0 by facet | STEP 9, TGT 9, COND 6, SRC 6, REL 1 | ✓ |
+| SD (MC-01…12) | 8, 7, 6, 8, 9, 10, 5, 3, 7, 3, 3, 4; median 6.5; max 10 | ✓ |
+| MR > 1 | MC-01 = 2, MC-12 = 2 | ✓ |
+| CCR | 10/12 = 83.3% | ✓ |
+| Core AQ D / P / N | 4 (CBQ-01, 05, 06, 07) / 4 (CBQ-02, 03, 04, 08) / 0 | ✓ |
+| Core QSBs (CBQ-01…08) | 7, 32, 13, 5, 20, 10, 30, 23; median 16.5 | ✓ |
+| Extended AQ D / P / N | 0 / 8 / 0; EBQ QSBs 2, 3, 15, 9, 7, 2, 3, 3 | ✓ |
+| MD count / MDD | 28 / 189 = 0.148 | ✓ |
+
+Model inventory, all matching v5: 130 Features, 55 Transformations, 16 Bridges (5 with cleanup), 11 Preservations, 36 SemanticEffects, OperatorHelp 44 MANUAL + 5 MIX, 6 NoDirectMapping (all without targetFeature), 34 conditions, 13 PMRs, 19 Strategies, 53 Steps (49 plus 4 nested).
+
+My facet checker flagged MKI-187 and 188 for STEP:2 without a backing Step. That is a false positive: their Steps are nested steps under `_st0001`, which the checker doesn't scan.
+
+The one unused leaf Feature is `_f0119` (GitHub Copilot app modernization). MKI-165 and 171 cite it, so this is acceptable.
+
+## 5. Freeze recommendation
+
+**YES.** The v5 artifacts are faithful to the frozen corpus, reproducible, internally consistent, and fully conformant to the metamodel. Proceed to final freeze verification once N1 is applied; N2 to N6 are optional or need only a line of documentation. Expected changes are a few SE codes, the CBQ-07 QSB (30 → 29), and possibly RA-F by 1 to 2. None of them changes the evaluation's conclusions.
+***
+Please find attached the corrected v6 ASP.NET Framework → ASP.NET Core artifacts produced after adjudicating the second-round audit. Use the same frozen corpus, frozen SMDSL metamodel, evaluation protocol, definitions, Q1–Q8 clarifications, and audit rules from the previous ASP.NET rounds. This is a third-round verification, not a new corpus review. Please verify that the N1–N6 concerns from your previous audit were addressed correctly and that no new inconsistencies were introduced. Pay particular attention to:
+-consistency of EFFECT coding across comparable MKIs;
+-the revised Generic Host representation and `_c0115`;
+-the documented CLEANUP threshold for ClaimsPrincipal/System.Web adapters;
+-MKI-072 and its retained TGT facet / NoDirectMapping representation;
+-the newly logged Windows-authentication source tension;
+-AUTO support added to MKI-031;
+-all resulting RAS/QSB changes;
+-`.ecore` conformance;
+-all IDs, `xmi:id`s, references and MKI→model traces;
+-RA/SE consistency;
+-KC, AQ and MJ recomputation.
+Please also inspect the attached second-audit adjudication record and flag any adjudication decision you still disagree with.
+Desired output
+1. Overall verdict
+Choose one:
+Artifacts validated and ready for final freeze check
+Validated with minor remaining corrections
+Validated with moderate remaining corrections
+Material rework still required
+2. Verification of N1–N6
+For each item report only:
+Resolved
+Partially resolved
+Not resolved
+Adjudication disagreement
+Explain only where necessary.
+3. Remaining/new issues
+Report only actual issues.
+For each:
+-affected IDs/artifact;
+-severity;
+-reason;
+-recommended correction;
+-metric impact.
+If none, write:
+No remaining inconsistencies identified.
+4. Recomputed evaluation profile
+Independently recompute:
+N_MKI;
+RA-F/P/T/U;
+SE-2/1/0 and total facets;
+SD/MR/CCR;
+Core AQ D/P/N and QSB values;
+Extended AQ D/P/N;
+MD count and MDD.
+5. Freeze recommendation
+Answer explicitly:
+Are the v6 ASP.NET artifacts sufficiently faithful to the frozen corpus, internally consistent, reproducible, and conformant to the frozen SMDSL metamodel to proceed to final freeze verification?
+
+Answer YES or NO, with a short justification.
+Please keep the response concise and issue-focused. Do not broaden the corpus or reopen already-resolved modeling alternatives unless they materially affect correctness.
+***
+# ASP.NET Framework → ASP.NET Core: third-round verification of the v6 artifacts
+
+## 1. Overall verdict
+
+**Validated with minor remaining corrections.** One EFFECT code is still out of line with the new criterion; everything else checks out.
+
+- **Metamodel:** 0 conformance errors against the frozen `.ecore`.
+- **IDs and traces:** 441 unique `xmi:id`s, no duplicates or unresolved references. Every MKI→model trace resolves. The Markdown Evidence Record matches all CSVs exactly.
+- **Recomputation:** every reported count, RAS and QSB matches.
+
+## 2. Verification of N1–N6
+
+| Item | Status |
+|---|---|
+| N1 EFFECT coding drift | Partially resolved |
+| N2 Generic Host / `_c0115` | Resolved |
+| N3 ClaimsPrincipal cleanup threshold | Resolved |
+| N4 MKI-072 TGT facet | Resolved |
+| N5 Windows-authentication tension | Resolved |
+| N6 AUTO on MKI-031 | Resolved |
+
+- **N1:** the stated criterion is now applied to 46 of the 47 EFFECT MKIs. MKI-001 to 005 are aligned at 1, MKI-170 is now 2 and MKI-171 is 1, MKI-164 is 1, and `_c0110`/`_c0111` are removed. The one exception is MKI-193 (see R1).
+- **N2:** `_f0072` now sits under the source platform, and no correspondence references a Feature from the wrong platform.
+- **N3:** I withdraw my disagreement. The threshold is now documented in MD-024, citing ESL-026, and applied consistently: a "temporary" label alone does not count as a cleanup obligation, while explicit transition-away wording does.
+- **N4:** keeping TGT:2 because `possibleApproximation` is a first-class reference is defensible, and it is documented in MD-006.
+- **N5:** the tension is recorded in the ambiguity log, MD-027 and MKI-192.
+- **N6:** `_c0120` is a genuine source→target Transformation with MIX. MKI-031 now has REL:2 and AUTO:2.
+
+I have no remaining disagreement with the adjudication record.
+
+## 3. Remaining/new issues
+
+**R1 — MKI-193 EFFECT code is inconsistent with the new criterion**
+- **Severity:** Minor.
+- **Reason:** `_c0113` is a generic BEHAVIOR_CHANGE. The specific meaning (logon and logoff must still go through the Framework app) exists only in the rationale text. Every other BEHAVIOR_CHANGE item is coded EFFECT:1, and the criterion in the CBQ-07 rationale gives SE=1 when the kind identifies only the effect class.
+- **Correction:** set MKI-193 to EFFECT:1, which makes it RA-P.
+- **Metric impact:** RA becomes 50 F / 139 P (26.5% / 73.5%). SE becomes 313 / 135 / 30, still 478 in total. No AQ or QSB changes.
+
+**Protocol observation (not an error):** under the stated rule that a query's QSB counts all of an item's cited ESLs, ESL-016 (Upgrade Assistant) now counts toward CBQ-03, the prerequisites query. It enters only through MKI-031's automation provenance. The rule is applied consistently and documented; report it as a QSB-sensitivity limitation.
+
+My facet checker flags MKI-187 and 188 as STEP:2 without a backing Step. That is a false positive: their Steps (`_step0050`, `_step0051`) are nested steps, which the checker doesn't scan.
+
+## 4. Recomputed evaluation profile
+
+Everything matches v6.
+
+| Metric | Recomputed value | Same as v6 |
+|---|---|---|
+| N_MKI | 189 | ✓ |
+| RA F / P / T / U | 51 (27.0%) / 138 (73.0%) / 0 / 0 | ✓ |
+| SE-2 / 1 / 0 | 314 (65.7%) / 134 (28.0%) / 30 (6.3%); total 478 | ✓ |
+| SE-0 by facet | STEP 9, TGT 9, COND 6, SRC 6 | ✓ |
+| SD (MC-01…12) | 8, 8, 6, 8, 9, 10, 5, 3, 7, 3, 3, 4; median 6.5; max 10 | ✓ |
+| MR > 1 | MC-01 = 2, MC-12 = 2 | ✓ |
+| CCR | 10/12 = 83.3% | ✓ |
+| Core AQ D / P / N | 4 / 4 / 0 | ✓ |
+| Core QSBs (CBQ-01…08) | 7, 32, 14, 6, 20, 10, 29, 23; median 17 | ✓ |
+| Extended AQ D / P / N | 0 / 8 / 0; EBQ QSBs 2, 3, 15, 9, 7, 2, 3, 3 | ✓ |
+| MD count / MDD | 28 / 189 = 0.148 | ✓ |
+
+Model inventory, all matching v6: 131 Features, 56 Transformations, 16 Bridges (5 with cleanup), 11 Preservations, 34 SemanticEffects, OperatorHelp 44 MANUAL + 6 MIX, 6 NoDirectMapping, 34 conditions, 13 PMRs, 19 Strategies, 53 Steps.
+
+If R1 is applied, only these change: RA 50 / 139 / 0 / 0, and SE 313 / 135 / 30.
+
+## 5. Freeze recommendation
+
+**YES.** The v6 artifacts are faithful to the frozen corpus, internally consistent, reproducible, and fully conformant to the metamodel. The single remaining item (R1) is a one-cell coding fix that changes only RA by one and SE by one. Apply it before or during the final freeze verification.
+***
+Please find attached the corrected v7 ASP.NET Framework → ASP.NET Core artifacts. These artifacts incorporate the remaining correction from the third-round audit, especially the MKI-193 EFFECT semantic-sufficiency issue.  Use the same frozen corpus, frozen SMDSL metamodel, evaluation protocol, definitions, Q1–Q8 clarifications, and audit rules from all previous ASP.NET rounds. This is intended to be the final freeze verification, not another broad audit or corpus expansion.
+Please verify:
+-MKI-193 now correctly uses EFFECT:1 and therefore RA-P;
+-the EFFECT SE rule is applied consistently across the entire EFFECT-bearing MKI population;
+-MKI-187/188 are correctly supported by their nested Steps and should not be treated as missing STEP structures;
+-all MKIs, facets, ModelElementIDs, RASs and Modeling Decisions remain mutually consistent;
+-all xmi:ids, references and traces resolve;
+-the concrete model fully conforms to the frozen .ecore;
+-RA, SE, KC, AQ, QSB and MJ recompute correctly;
+-no correction introduced a new inconsistency.
+Please independently verify the expected final profile:
+N_MKI = 189
+RA = 50 F / 139 P / 0 T / 0 U
+SE = 313 SE-2 / 135 SE-1 / 30 SE-0 across 478 facets
+CCR = 10/12 = 83.3%
+Core AQ = 4 D / 4 P / 0 N
+Core QSB = 7, 32, 14, 6, 20, 10, 29, 23
+Extended AQ = 0 D / 8 P / 0 N, exploratory
+MJ = 28 MDs; MDD = 0.148
+
+Desired output
+Return only:
+MODEL CONFORMANCE: pass / fail
+TRACE / ID CONSISTENCY: pass / fail
+EFFECT SEMANTIC-SUFFICIENCY CHECK: pass / fail
+NESTED-STEP CHECK: pass / fail
+METRICS RECOMPUTE: pass / fail
+REMAINING ISSUES: none, or briefly list them
+READY TO FREEZE ASP.NET CASE: YES / NO
+If YES, add one short paragraph confirming that the v7 artifacts are sufficiently faithful to the frozen corpus, internally consistent, reproducible, and conformant to the frozen SMDSL metamodel to be frozen as the final ASP.NET evaluation case. Do not broaden the corpus or reopen already-adjudicated modeling alternatives unless a genuine new inconsistency is discovered.
+***
+**MODEL CONFORMANCE: pass.** The model has 0 conformance errors against the frozen `.ecore`. It is byte-identical to the v6 model, which already conformed.
+
+**TRACE / ID CONSISTENCY: pass.**
+- All 441 `xmi:id`s are unique, and every reference and every MKI→model trace resolves.
+- Every RAS matches its facet set exactly.
+- The concern, query and decision CSVs are unchanged from v6. The MKI CSV differs only in the MKI-193 row.
+
+**EFFECT SEMANTIC-SUFFICIENCY CHECK: pass.**
+- MKI-193 is now EFFECT:1 and RA-P.
+- All 47 EFFECT-bearing MKIs are backed by a typed SemanticEffect.
+- Only six are coded EFFECT:2: MKI-170, 183, 184, 185, 186 and 192. Each is an atomic support-status statement (deprecated, externalized or removed), which is what the stated rule allows.
+- Every BEHAVIOR_CHANGE, RISK_INTRODUCED, VALIDATION_REQUIRED and CONFIGURATION_SEMANTICS_CHANGED item is coded EFFECT:1.
+
+**NESTED-STEP CHECK: pass.**
+- MKI-187 and 188 point to `_step0050` (order 1) and `_step0051` (order 2), nested under `_step0003` in `_st0001` on Transformation `_c0001`.
+- MKI-190 and 191 point to `_step0048` and `_step0049`, nested under `_step0002` in the same strategy.
+- So STEP:2 is backed by real structure. My facet script's earlier flag was a false positive, because it doesn't scan nested steps.
+
+**METRICS RECOMPUTE: pass.** Every value matches your expected profile.
+
+| Metric | Recomputed value |
+|---|---|
+| N_MKI | 189 |
+| RA F / P / T / U | 50 / 139 / 0 / 0 |
+| SE-2 / SE-1 / SE-0 | 313 / 135 / 30 (478 facets) |
+| SE-0 by facet | STEP 9, TGT 9, COND 6, SRC 6 |
+| SD per concern (MC-01…12) | 8, 8, 6, 8, 9, 10, 5, 3, 7, 3, 3, 4 |
+| MR > 1 | MC-01 and MC-12 only |
+| CCR | 10/12 = 83.3% |
+| Core AQ D / P / N | 4 / 4 / 0 |
+| Core QSB (CBQ-01…08) | 7, 32, 14, 6, 20, 10, 29, 23 (median 17) |
+| Extended AQ D / P / N | 0 / 8 / 0 (exploratory); EBQ QSBs 2, 3, 15, 9, 7, 2, 3, 3 |
+| MJ | 28 MDs; MDD = 0.148 |
+
+**REMAINING ISSUES: none that affect correctness.** One cosmetic point: in MKI-193's Interpretation, the Markdown Evidence Record says "carried by rationale/text" while the CSV says "carried by the rationale/text". That is the only CSV↔Markdown difference. Since the Evidence Record is meant to be a lossless rendering, align the wording if you want exact parity. It changes no metric.
+
+**READY TO FREEZE ASP.NET CASE: YES.**
+
+The v7 artifacts are faithful enough to the frozen corpus, internally consistent, reproducible and conformant to the frozen SMDSL metamodel to be frozen as the final ASP.NET evaluation case. Every first- and second-round finding has been resolved or documented with a source-grounded justification. The MKI-193 correction was applied without side effects. Every reported count, RAS, QSB and derived metric matches my recalculation from the underlying records. The SMDSL limitations the case exposes remain visible in the coding rather than being modeled away:
+- no construct for choosing between alternative strategies;
+- Strategy is only available under Transformation;
+- PMRs and Steps cannot carry first-class conditions;
+- no dependency graph;
+- no tool identity;
+- Bridges carry no source or target Features;
+- predicates exist only as text.
+***
+We have now frozen the corrected v7 ASP.NET Framework → ASP.NET Core evaluation case. You previously:
+-independently learned the evaluation framework;
+-independently reviewed the frozen ASP.NET migration corpus before seeing our SMDSL artifacts;
+-independently learned SMDSL from its paper, figure, and frozen `.ecore`;
+-audited our extracted MKIs, semantic facets, Migration Concerns, RASs, Modeling Decisions, concrete SMDSL model, and evaluation results;
+-challenged our interpretations and corrections across several audit rounds;
+-identified source-grounding, facet-coding, model-realization, SE-coding, QSB, cleanup, automation, and traceability issues;
+-rechecked the corrected artifacts after adjudication;
+-finally confirmed that v7 is faithful to the frozen corpus, internally consistent, reproducible, and conformant to the frozen SMDSL metamodel, with no remaining correctness issues.
+
+We are not performing a broader corpus-completeness audit. The evaluation is explicitly scoped to the frozen documentation corpus used in this case. Please now provide a concise final independent validation report. The goal is not to repeat the previous audit rounds. Instead, synthesize your final judgement of the corrected and frozen ASP.NET case.
+1. Framework understanding
+In one short paragraph, state whether the final evaluation procedure and its main units—
+-Migration Knowledge Item (MKI),
+-semantic facet,
+-Migration Concern,
+-Reference Answer Set (RAS),
+-Modeling Decision,
+-Representational Adequacy (RA),
+-Structural Explicitness (SE),
+-Knowledge Consolidation (KC),
+-Analytical Queryability (AQ),
+-Modeling Judgement (MJ),
+—are sufficiently clear and coherent for this case.
+2. Within-corpus migration understanding
+State whether the final v7 artifacts substantially reflect the migration knowledge present in the frozen ASP.NET Framework → ASP.NET Core corpus. Briefly comment on whether any material:
+-within-corpus omissions remain;
+-factual inaccuracies remain;
+-unsupported interpretations remain;
+-unresolved source ambiguities/conflicts materially affect the case.
+Do not broaden the corpus beyond the frozen Source Register.
+3. MKIs and Migration Concerns
+State whether:
+-the 189 MKIs are substantially complete for the frozen corpus;
+-their granularity is reasonable and sufficiently atomic for the evaluation;
+-their semantic facets are applied coherently;
+-the 12 Migration Concerns follow their intended source/domain-driven definition rather than being constructed merely around SMDSL elements.
+Do not reopen minor defensible alternatives unless they materially affect the conclusion.
+4. Evidence → SMDSL model connection
+This is the central question. Did the final v7 artifacts correctly connect the source-grounded ASP.NET migration knowledge to the SMDSL representation? Comment briefly on:
+-faithfulness of the concrete SMDSL model;
+-appropriateness of the main SMDSL constructs used;
+-whether source evidence and modeling judgement remain properly separated;
+-whether Modeling Decisions make non-trivial representation choices sufficiently explicit;
+-traceability from MKIs to model elements;
+-whether genuine SMDSL weaknesses remain visible rather than being hidden by favorable modeling choices.
+5. Evaluation results
+State whether the final RA, SE, KC, AQ and MJ results are reproducible and defensible under the frozen evaluation protocol. Use the following frozen v7 profile:
+N_MKI = 189
+RA = 50 F / 139 P / 0 T / 0 U
+SE = 313 SE-2 / 135 SE-1 / 30 SE-0 across 478 facet occurrences
+SE-0 by facet = STEP 9 / TGT 9 / COND 6 / SRC 6
+KC = CCR 10/12 = 83.3%
+Core AQ = 4 D / 4 P / 0 N
+Core QSB = 7, 32, 14, 6, 20, 10, 29, 23
+Extended AQ = 0 D / 8 P / 0 N, exploratory
+Extended QSB = 2, 3, 15, 9, 7, 2, 3, 3
+MJ = 28 Modeling Decisions; MDD = 0.148
+Briefly state whether these values accurately characterize the final case.
+6. Genuine SMDSL limitations observed
+Briefly identify the most important limitations that remain visible after all corrections. Distinguish clearly between:
+A. Limitations of SMDSL itself
+For example, where relevant:
+-alternative migration-strategy/decision structures are not first-class;
+-Strategy is hosted only by Transformation;
+-PMRs and individual Steps cannot carry first-class applicability conditions;
+-dependency graphs / postorder migration dependencies are not first-class;
+-tool identity and tool status are not first-class;
+-Bridge does not directly encode source/target Features;
+-migration phase/end-state is not first-class;
+-some predicates and detailed behavioral consequences remain textual even when their broad category is represented.
+B. Modeler errors or modeling omissions
+State whether any material modeler errors remain after correction.
+C. Evaluation-protocol limitations
+Briefly identify limitations such as:
+-reliance on one researcher/modeler plus LLM auditing rather than independent human inter-rater coding;
+-QSB being a provenance/breadth proxy rather than a measured effort metric;
+-Extended BQs being exploratory because their original pre-model freeze timing cannot be independently verified;
+-sensitivity of QSB to the rule that all ESLs cited by an RAS item count, even when an ESL supports another facet of that MKI;
+-Modeling Decisions being researcher-recorded;
+-semantic-sufficiency judgements such as SE-1 versus SE-2 still requiring interpretation.
+Focus only on limitations that remain after the final corrections.
+7. Independent modeler judgement
+Answer this explicitly:
+If you were an experienced modeler who understood both the ASP.NET Framework → ASP.NET Core migration and SMDSL, and you were given the same frozen corpus, would the final v7 model be a reasonable concrete SMDSL model that you could have produced yourself?
+
+Choose exactly one:
+Yes, substantially the same model
+Yes, with some defensible alternative modeling choices
+Partly; I would model significant parts differently
+No; the model is materially inconsistent with my understanding
+Explain in no more than one short paragraph.
+Also answer explicitly:
+Is the final model broadly consistent with the independent understanding of the ASP.NET Framework → ASP.NET Core migration that you formed before seeing our artifacts?
+
+Answer YES or NO, followed by at most two sentences.
+8. Final independent verdict
+Choose exactly one:
+Strongly validated
+Validated with minor qualifications
+Validated with moderate qualifications
+Material concerns remain
+Then provide no more than two short paragraphs explaining the verdict. Your verdict should distinguish between:
+-correctness of the frozen ASP.NET case;
+-genuine weaknesses exposed in SMDSL;
+-limitations of the evaluation protocol.
+Please keep the full response concise and focused. This response is intended to serve as the final archived independent LLM cross-check of the frozen ASP.NET Framework → ASP.NET Core case, not as another detailed audit.
+***
+# ASP.NET Framework → ASP.NET Core (frozen v7): final independent validation report
+
+**1. Framework understanding**
+
+The final procedure is clear and coherent enough for this case. MKIs are atomic statements grounded in the sources. Semantic facets type each MKI's content without reference to SMDSL. Migration Concerns group MKIs by domain. Each RAS is derived from the evidence-coded facets, and Modeling Decisions record the non-trivial representation choices. RA, SE, KC, AQ and MJ are computed from those records. Over the audit rounds a few rules needed to be made explicit, and all of them are now stated in the protocol and applied consistently:
+- the narrow AUTO rule, kept separate from the mandatory automation degree;
+- the explicit-obligation threshold for CLEANUP;
+- the SE-1 versus SE-2 criterion for EFFECT;
+- the provenance rule for counting QSB.
+
+**2. Within-corpus migration understanding**
+
+Yes. The v7 artifacts substantially reflect the migration knowledge in the frozen corpus.
+- **Omissions:** none material remain. The ones found in round 1 were added: bundling/minification, cookieless session, Membership passwords, unavailable .NET technologies, remote-app setup, and the remote-authentication limits.
+- **Factual errors:** none remain that I am aware of.
+- **Unsupported interpretations:** the unsupported cleanup claims were removed, and claims are no longer stronger than the source wording.
+- **Source conflicts:** packages.config modality, Upgrade Assistant status, Membership lockout, Windows authentication, and mixed target versions are logged and kept visible rather than silently resolved. None of them distorts the results.
+
+**3. MKIs and Migration Concerns**
+
+- The 189 MKIs are substantially complete for the frozen corpus.
+- Their granularity is reasonable and atomic enough. A few splits are fine-grained, such as the dependency-order MKIs 034–036, but they remain defensible.
+- Facets are now applied coherently.
+- The 12 concerns follow the domain and source structure of the corpus, not SMDSL elements. The two concerns that are not consolidated (MC-01, MC-12) reflect real cross-cutting content; they were not constructed for a result.
+
+**4. Evidence → SMDSL model connection**
+
+Yes, v7 connects the source-grounded knowledge to SMDSL correctly.
+- **Faithfulness and constructs:** the model is faithful and uses the constructs appropriately:
+  - Transformations for real source→target relations;
+  - Bridges for coexistence mechanisms, with `cleanupRequired` only where the source explicitly calls for a transition away;
+  - Preservations over the correct Features;
+  - typed SemanticEffects;
+  - NoDirectMapping for documented absences, with approximations kept out of `targetFeature`;
+  - PMRs for genuine prerequisites.
+- **Evidence vs. judgement:** source evidence and modeling judgement stay separate. MKI Interpretation fields carry the evidence, and the 28 Modeling Decisions make the significant choices explicit.
+- **Traceability:** every MKI→model trace resolves.
+- **Weaknesses:** genuine SMDSL weaknesses remain visible. Where a construct is missing, the coding stays at SE-0 or SE-1 rather than being worked around.
+
+**5. Evaluation results**
+
+The frozen v7 profile is reproducible and defensible, and it characterizes the case accurately. I recomputed every value from the underlying records and each matched:
+- N_MKI 189;
+- RA 50 F / 139 P / 0 T / 0 U;
+- SE 313 / 135 / 30 across 478 facet occurrences;
+- SE-0 by facet STEP 9, TGT 9, COND 6, SRC 6;
+- CCR 10/12 = 83.3%;
+- Core AQ 4 D / 4 P / 0 N, with core QSBs 7, 32, 14, 6, 20, 10, 29, 23;
+- Extended AQ 0 D / 8 P / 0 N (exploratory), with extended QSBs 2, 3, 15, 9, 7, 2, 3, 3;
+- MJ 28 MDs, MDD 0.148.
+
+**6. Genuine SMDSL limitations observed**
+
+**A. Limitations of SMDSL itself**
+- There is no first-class structure for choosing between alternative strategies, so the migration-path, authentication, session and library-target choices become separate conditioned correspondences.
+- Strategy can only hang under a Transformation, so procedures attached to Bridges, effects and PMRs stay at STEP:0.
+- PMRs and Steps cannot carry conditions, which leaves COND:0 on several conditional prerequisites.
+- Library dependency order (dependency graph, postorder traversal) is not first-class.
+- Tool identity and tool status are not first-class.
+- A Bridge carries no source or target Features, which accounts for most of the SRC:0 and TGT:0 codes.
+- There is no migration-phase or end-state construct.
+- Predicates, Transformation `relation`, and detailed consequences remain text even when the broad category is typed.
+
+**B. Modeler errors or omissions**
+
+None material remain.
+
+**C. Evaluation-protocol limitations**
+- The coding was done by a single researcher and checked by an LLM; there was no independent human inter-rater coding.
+- QSB measures breadth of provenance, not effort. It is also sensitive to the rule that every ESL cited by an RAS item counts (for example, ESL-016 entering CBQ-03).
+- Extended BQs are exploratory.
+- Modeling Decisions are recorded by the researcher.
+- The SE-1/SE-2 and CLEANUP thresholds still involve interpretation. One example: my reading of ESL-026 rests on the blind review, and I could not re-fetch it during the audit.
+- The corpus contradicts itself in places and was read live after its freeze date.
+- CCR is sensitive to where boundary MKIs are placed among concerns.
+
+**7. Independent modeler judgement**
+
+**Yes, with some defensible alternative modeling choices.** I would have produced a closely comparable model. I might have chosen differently in a few places, none of which changes the conclusions:
+- MKI-072's TGT facet on a NoDirectMapping item;
+- treating migration strategies as Features;
+- representing tool support as application-level MIX Transformations;
+- the ClaimsPrincipal cleanup threshold;
+- placing MKI-180 in MC-12.
+
+**Is the final model broadly consistent with my independent pre-artifact understanding? YES.** It captures the incremental Strangler Fig/YARP architecture, the System.Web adapters and remote-app bridges, the semantic differences in modules, session and HttpContext, the authentication strategies and their limits, and the tooling status I identified blind. Its avoidance of unsupported cleanup claims and its logging of source conflicts now match the ambiguities I recorded before seeing the artifacts.
+
+**8. Final independent verdict: Validated with minor qualifications.**
+
+The frozen ASP.NET case is correct and reproducible. It is faithful to the frozen corpus, conforms to the metamodel, and every reported metric recomputes exactly. The remaining qualifications are not errors; they are interpretive thresholds (SE-1 vs. SE-2, CLEANUP, the TGT facet on approximations) that are now documented and applied consistently.
+
+What the case exposes about SMDSL is real and stays visible: there is no alternative-strategy, phase, dependency-graph or tool construct; Strategy is attached only to Transformations; PMRs and Steps cannot carry conditions; and predicates are text only. The evaluation-protocol limits are separate from case correctness: single-modeler coding with LLM audit, QSB as a provenance proxy, exploratory EBQs, and interpretive coding thresholds. They should be reported alongside the results, not as defects of this case.
+***

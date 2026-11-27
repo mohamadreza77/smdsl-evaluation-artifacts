@@ -1,0 +1,732 @@
+This is a new migration case:
+Android Support Library 28.0.0 → AndroidX 1.0.0
+I am attaching the Source Register CSV containing the frozen Evidence Source Locations (ESLs) for this case. Please perform a blind source analysis before seeing any of our researcher-created MKIs, Migration Concerns, Benchmark Queries, Modeling Decisions, SMDSL model, or evaluation results.
+Your task is to:
+
+* retrieve and carefully review every registered ESL in the Source Register;
+* treat the registered ESL set as the frozen corpus boundary;
+* understand both Support Library 28.0.0 and AndroidX 1.0.0 sufficiently to interpret the migration correctly;
+* build your own independent understanding of:
+   * the source→target mappings;
+   * namespace/class/artifact changes;
+   * preserved behavior and compatibility claims;
+   * prerequisites and migration sequence;
+   * Android Studio migration tooling;
+   * Jetifier and third-party dependency handling;
+   * testing/validation;
+   * manual exceptions and failure modes;
+   * lifecycle/versioning/support-status changes;
+   * any source conflicts, qualifications, or version-scope issues.
+
+The official Android migration guide and its official mapping material are the primary reference evidence. Supplementary/current/practitioner sources must not silently redefine the 28.0.0 → 1.0.0 target boundary. For now, do not reveal your detailed findings or propose an SMDSL model. Form and retain an independent internal migration understanding that we can later use to audit our artifacts without hindsight bias. Only report:
+
+1. whether all registered ESLs were successfully reviewed;
+2. any ESLs that were unavailable or only partially retrievable;
+3. any source-boundary/version-scope problem that prevents a fair blind analysis.
+
+If the blind review is complete, finish exactly with:
+READY FOR RESEARCHER ARTIFACTS
+***
+**1. Were all registered ESLs reviewed?**
+
+No. I reviewed 67 of the 71 registered ESLs: ANDX-ESL-001–059 and ANDX-ESL-064–071. ANDX-ESL-060–063 have not been reviewed, so the blind review is not complete.
+
+**2. Unavailable or partly retrieved ESLs**
+
+*Unavailable*
+- **ANDX-ESL-060–063** are registered as "Attached PDF: Medium – Migrate an existing old project to AndroidX — Pallaw Pathak (Apr 6, 2020)". The PDF was not attached to the blind-stage message. I could not find it among the uploaded files, and searching for the article online did not turn it up either.
+
+*Retrieved only in part, as summaries or partial reads* (none of these stops the blind analysis):
+- **ESL-031–039 (official class mapping tables):** the page is about 319,000 characters long. I read it in several sections plus a CSV sample, so I have its structure, the main patterns and the exceptions, but I did not read every row.
+- **ESL-006–009 (AndroidX overview)** and **ESL-015–022 (Android Developers Blog posts):** the page-reading tool would not reproduce them in full. I got summaries plus short targeted quotes.
+- **ESL-048–059 (Medium practitioner articles):** retrieved as detailed summaries rather than full text.
+- **ESL-040–042 (Android Studio 3.2 release notes):** the registered URL (/studio/releases/archives) could not be fetched directly. The same release-notes content was read at /studio/releases/past-releases/as-3-2-0-release-notes. The content is the same; only the address differs.
+- **ESL-071 (androidx.core release notes):** the page was cut off on first retrieval. I read the relevant early entries (1.0.2 / 1.1.0 / 1.2.0) by starting further into the page.
+
+**3. Source-boundary or version-scope problems**
+
+Nothing I found stops a fair blind analysis of 28.0.0 → 1.0.0. The official migration guide (ESL-001–005), the artifact and class mapping tables, and the Android Studio 3.2 release notes give enough primary evidence for the target boundary.
+
+Several registered sources describe things after the 28.0.0 → 1.0.0 target, or say things that differ from the official guide. I am treating these as context only, not as defining the target:
+- **Current official pages (updated 2026):** the migration page's current advice on Jetifier, and the AndroidX overview's flag defaults for Android Gradle Plugin 9/10. The current migration page also no longer includes the Android Studio migration steps.
+- **Mapping tables labelled "current mappings":** they include some artifact names from alpha releases.
+- **Alpha-era Hello World blog post:** describes the alpha releases, before 1.0.0.
+- **Post-target fixes:** ESL-071 describes an IPC (inter-process communication) compatibility fix in core 1.0.2 / 1.1.0.
+- **Practitioner advice to pin newer versions:** for example 1.0.2 instead of 1.0.0.
+- **ESL-067 (ditectrev):** says all AndroidX libraries share one version number, which conflicts with the official independent per-library versioning.
+
+These are tensions to raise when I audit your artifacts, not barriers to the blind stage.
+
+**What's needed to finish**
+
+Please attach the Pallaw Pathak PDF so I can review ESL-060–063 and close the blind stage. If it can't be supplied, you could explicitly confirm that the blind stage should close without ESL-060–063. In that case I would record them as unreviewed and flag any of your artifacts that rely only on them.
+***
+I am now attaching the Pallaw Pathak Medium PDF corresponding to ANDX-ESL-060–063, which were the only registered ESLs you could not review. Please review the PDF and complete the blind source analysis for those four ESLs only. Maintain the same rules:
+- do not inspect or infer anything from our researcher-created MKIs, concerns, queries, Modeling Decisions, SMDSL model, or evaluation results;
+- treat only the registered ESL-060–063 sections as part of the frozen corpus;
+- note whether the PDF confirms, adds to, qualifies, or conflicts with your existing blind understanding;
+- keep practitioner guidance subordinate to the official migration/reference sources.
+You do not need to repeat the full blind analysis.
+Please report only:
+## ESL-060–063 VERIFICATION
+Briefly state what was reviewed and whether all four are now covered.
+## CHANGE TO BLIND UNDERSTANDING
+State either **No material change** or briefly describe any material addition/qualification.
+## UPDATED RETRIEVAL STATUS
+Confirm whether all 71 registered ESLs have now been reviewed sufficiently for the blind stage.
+## READINESS
+If complete, finish exactly with:
+READY FOR RESEARCHER ARTIFACTS
+***
+## ESL-060–063 VERIFICATION
+I read the full text of the attached PDF, Pallaw Pathak's "Migrate an existing old project to AndroidX" (Medium, Apr 6, 2020, 3-min read). All four registered sections are now covered:
+- **ESL-060** (what/why AndroidX; 28.0.0 "equivalent to androidX 1.0.0"): reviewed.
+- **ESL-061** (preparation: backup, minimize or freeze development, dedicated branch): reviewed.
+- **ESL-062** (steps: update to Support 28, then set `useAndroidX`/`enableJetifier`, then update third-party dependencies, then run Android Studio's Refactor > Migrate to AndroidX): reviewed.
+- **ESL-063** (Bash script or manual mapping alternative; manual work for version variables, ProGuard files and build scripts): reviewed.
+
+The rest of the page is Medium navigation and recommended articles. It sits outside the registered sections and I did not use it. The article also links to official docs, the Plaid write-up and migration bugs; I did not treat those links as part of ESL-060–063.
+
+## CHANGE TO BLIND UNDERSTANDING
+**No material change.** The PDF confirms what I already had, mainly from the Medium tips article (ESL-048–055). Pathak's article is a shorter version of the same migration sequence and the same list of manual exceptions. It adds no new failure modes, tooling behaviour or version-scope facts.
+
+There are two minor qualifications, kept below the official sources:
+- **"API changes" sentence (ESL-062).** Pathak writes that migrating "doesn't mean only changing the namespace but it also consists of API changes." Read alongside the official sources, this explains why to move to 28 first: the API changes are between older Support versions and 28. It is not evidence of API changes between 28.0.0 and 1.0.0. It does not override the official guide's statement that only names change between 28.0.0 and AndroidX 1.0.0 (ESL-001/003). I will flag it if a researcher artifact reads it the other way.
+- **Bash script reference (ESL-063).** The "official migration bash script" is mentioned, but the script itself is not a registered ESL. It is therefore outside the frozen corpus.
+
+## UPDATED RETRIEVAL STATUS
+All 71 registered ESLs (ANDX-ESL-001–071) have now been reviewed well enough for the blind stage. The partly retrieved sources I listed last time stay as listed: the class-mapping tables, the AndroidX overview, the blog posts, the Medium summaries, and the release notes reached at a different address. None of them prevents a fair blind analysis.
+
+The version-scope cautions I reported last time still apply. Material that comes after the 28.0.0 → 1.0.0 target, or conflicts with the official guide, is treated as context only.
+
+## READINESS
+READY FOR RESEARCHER ARTIFACTS
+***
+You have now completed the blind review of all 71 frozen ESLs for the Android Support Library 28.0.0 → AndroidX 1.0.0 case. I am now attaching our researcher/modeler artifacts:
+
+* Source Register
+* Evidence Record
+* MKI Record
+* Migration Concern Record
+* Benchmark Query Record
+* Modeling Decision Record
+* concrete SMDSL `.model`
+* validation report
+
+Please perform the first independent audit of these artifacts against your blind source-understanding baseline. Audit the full chain:
+frozen sources → MKIs/facets → Migration Concerns → RAS/EBQs → Modeling Decisions → SMDSL model → RA/SE/KC/AQ/MJ
+Be strict about:
+
+* source grounding, version scope, and unsupported interpretations;
+* missing, duplicate, over-combined, or poorly atomic MKIs;
+* correctness of semantic facets;
+* concern grouping;
+* quality/completeness of Core RASs and AndroidX-specific EBQs;
+* correctness of Transformation / Bridge / Preservation / SemanticEffect / Condition / PMR / Strategy usage;
+* Android Studio and Jetifier automation coding;
+* Support 28.0.0 → AndroidX 1.0.0 parity claims;
+* artifact/class mapping compression;
+* special destinations such as `androidx.legacy` and `com.google.android.material`;
+* third-party/code-generation/manual-exception knowledge;
+* traceability and RA/SE coding;
+* KC, AQ/QSB, MD count/MDD, model inventory, `.ecore` conformance, IDs/references, and cross-file consistency.
+
+Do not create a better model from scratch. Audit our modeling choices, and distinguish:
+
+* A — researcher/modeling error
+* B — defensible alternative
+* C — genuine SMDSL limitation
+* D — evaluation-protocol limitation
+
+For actual errors, give the minimum concrete correction. Finish with:
+MATERIAL ISSUES
+Priority-ordered issues only.
+RECOMPUTED PROFILE
+Independently recompute all metrics and model inventory.
+OVERALL VERDICT
+Choose exactly one:
+
+* Validated with no material reservations
+* Validated with minor/localized corrections
+* Validated with moderate qualifications
+* Material rework required
+
+NEXT STEP
+Choose:
+
+* freeze
+* short correction round
+* substantial revision and re-audit
+
+Be critical, source-faithful, and concise.
+***
+# First audit: Android Support Library 28.0.0 → AndroidX 1.0.0, researcher artifacts v1
+
+The artifacts are internally consistent, but two systematic problems would change the evaluation numbers. First, practitioner and industrial evidence is attributed to the wrong source sections. Second, the MKI set contains duplicates and items that are commentary rather than migration knowledge. Both are mechanical to fix. My verdict is **Validated with moderate qualifications**, and the next step is a **short correction round**.
+
+## What checked out (as submitted)
+
+| Check | Result |
+|---|---|
+| Source Register vs the blind-stage register | Identical (71 ESLs) |
+| `.ecore` and `.model` SHA-256 vs the Evidence Record | Both match |
+| `.ecore` conformance | 0 errors: types, multiplicities and enum literals all valid; 209 IDs, all unique; no unresolved references |
+| Evidence Record tables vs the CSVs | 0 cell differences in all 5 tables |
+| MKI → ESL / model element references | All resolve; every MKI belongs to exactly one concern |
+| Reported metrics (RA, SE, SD, MR, CCR, QSB, MDD) | All reproduce exactly; no case of RA-F alongside an SE-1 or SE-0 facet |
+
+Several core modeling choices match my blind baseline:
+- deprecation is coded as "deprecated", not "removed";
+- binary equivalence is kept, with a separately scoped effect for the IPC break (ESL-071);
+- Design → `com.google.android.material` and support-v4 → `androidx.legacy` are explicit, ordinary mappings, not "no direct mapping";
+- Jetifier is optional (a condition, not a mandatory prerequisite);
+- the ditectrev single-version claim is rejected;
+- the tool's choice of alpha versions does not redefine the 1.0.0 target.
+
+## MATERIAL ISSUES
+
+**AX-01: Supplementary evidence attributed to the wrong ESLs**
+- **Category:** A, provenance (clear error)
+- **Severity:** Major. **Confidence:** High.
+- **Source evidence:** Register sections ESL-048 to ESL-068, checked against my reading of each section.
+- **Artifacts involved:** MKI Record, Benchmark Query Record, Migration Concern Record, Modeling Decision Record.
+- **What the artifacts say:** Many supplementary items cite a section two places away from the one that carries the evidence; some are off by one, some cite unrelated sections. Examples:
+  - MKI-095 cites ditectrev (ESL-064) for Pathak's procedure.
+  - MKI-091 cites GfG (ESL-068) for "Jetifier slows builds".
+  - MKI-085 and MKI-060 cite Pathak's preparation section (ESL-061) for Plaid cleanup and test validation.
+  - MKI-080 and MKI-081 cite Plaid preparation (ESL-056) for ProGuard and build scripts.
+  - ESL-055, the main manual-exceptions section, is cited only once.
+- **Why this is a problem:** Provenance is part of what is being evaluated. These errors distort Source Dispersion and QSB values.
+- **Recommended action:** Replace the citations below.
+
+| MKI | Wrong ESL(s) | Correct ESL(s) |
+|---|---|---|
+| 007 | 071 | 013 |
+| 014 | 063 | 061 |
+| 015 | 064 | 056; 062 (keep 052; 058) |
+| 017 / 060 / 092 | 048; 061; 068 | 059; 066 |
+| 065 | 065 | 057; 063 |
+| 079 | 060 | 058; 059; 063 |
+| 080 / 081 | 056; 065 | 055; 063 |
+| 083 | 057; 060 | 055; 058 |
+| 084 | 060 | 058 |
+| 085 | 061 | 059 |
+| 086 | 062 | 060 (and add 012) |
+| 091 | 068 | 066 |
+| 093 | 059 | 056; 057 |
+| 071 | — | add 069 |
+
+  The Modeling Decision Record has the same errors:
+
+| MD | Wrong ESL(s) | Correct ESL(s) |
+|---|---|---|
+| MD-009 | 056 | 058 |
+| MD-017 | 056; 065 | 055; 063 |
+| MD-018 | 056 | 055; 063 |
+| MD-020 | 057 | 055; 058 |
+| MD-024 | 060 | 058 |
+| MD-025 | 059 | 056; 057 |
+| MD-028 | 048; 061 | 059; 066 |
+| MD-030 | 048; 057 | 049–055 |
+
+- **Changes counts?** Yes. Source Dispersion changes for MC-02, MC-08, MC-10, MC-11 and MC-12. QSB changes for CBQ-05, CBQ-06, CBQ-08 and EBQ-01, -05, -06, -07, -08.
+- **Caveat:** For MKI-013 I could not confirm where "compile, then pass tests" comes from; I left it unchanged.
+
+**AX-02: Duplicate, composite and commentary items scored as MKIs**
+- **Category:** A, duplicate/overlap and methodological inconsistency
+- **Severity:** Major. **Confidence:** High.
+- **What the artifacts say:**
+  - Five exact duplicates: 016 = 071 (generated-code limitation); 022 = 059 (`android.support.test` → `androidx.test`); 037 = 052 (Design → Material artifact, also modeled twice as `_c0018` and `_c0029` with identical endpoints); 017 = 092 (end state); 089 restates the second clause of 088.
+  - MKI-060 is subsumed by 092.
+  - MKI-095 is a seven-step summary of one source, overlapping 009/011/012/014/015/061.
+  - MKI-110 and MKI-111 assess the ditectrev source rather than state migration knowledge. 111 duplicates MD-023 and the Evidence Record's source-tension note.
+- **Why this is a problem:** These inflate the MKI count, RA-F and RAS sizes. Because the duplicates sit in different concerns, they also artificially fragment those concerns.
+- **Recommended action:** Merge each duplicate into one survivor and union the ESLs. Delete 095, 110 and 111. Delete `_c0018` and point the surviving MKI to `_c0029`.
+- **Changes counts?** Yes: MKIs go from 111 to 102. MC-04 and MC-07 boundaries change (see the recomputed profile).
+
+**AX-03: Wrong traces and SE over-coding (the "no SE-0" claim does not hold)**
+- **Category:** A, unsupported coding
+- **Severity:** Moderate. **Confidence:** High.
+- **What the artifacts say and what the model supports:**
+  - MKI-008 (v4/v7 names do not indicate minimum API) and MKI-043 (artifacts split into many groups) are both traced to `_c0003`. Its rationale is only about independent versioning, so neither EFFECT facet is in the model: both should be SE-0. MKI-043 should instead be traced to its `_map0004` Transformations.
+  - COND facets are coded SE-1 even though no ApplicabilityCondition or other structural marker exists. The condition lives only in rationale or relation text for MKI-070, 083 and 091, so they should be SE-0.
+  - MKI-090 (the ESL-071 IPC break) has an essential scope that is textual: it applies only to keyed bundle data exchanged between code built with Support 28 and AndroidX, and was fixed after 1.0.0. It should gain COND:1 and move from RA-F to RA-P.
+- **Why this is a problem:** The reported "SE-0 = {}" is not supported.
+- **Changes counts?** Yes: SE-0 goes from 0 to 5; RA-F decreases by 1; MC-04 becomes consolidated (one model region).
+
+**AX-04: Some query (BQ) classifications and reference answer sets are wrong**
+- **Category:** A
+- **Severity:** Moderate. **Confidence:** High.
+- **What the artifacts say and what is supported:**
+  - **CBQ-04** is AQ-D, but four RAS members (065, 074, 082, 110) have AUTO coded SE-1. Also, querying the structure returns 28 manual "developer" OperatorHelp entries that are not in the RAS. It should be **AQ-P**.
+  - **EBQ-02** is AQ-D, but its legacy set lists only support-v4. ESL-029 also maps support-v13, support-core-ui, support-core-utils and preference-v14 to `androidx.legacy`. The query's "why are these distinct" part is answerable only from text. It should be **AQ-P**.
+  - **EBQ-03** explicitly asks about Architecture Components, but its RAS omits MKI-044 to 048 and Espresso (057). Add them; QSB goes from 5 to 8.
+  - **CBQ-05** includes 077, a duplicate-class risk, which is not a compatibility mechanism. Remove it.
+- **Changes counts?** Yes: Core AQ D/P goes from 3/5 to 2/6; Extended from 2/6 to 1/7.
+
+**AX-05: Automation coding contradicts itself**
+- **Category:** A, methodological inconsistency
+- **Severity:** Moderate. **Confidence:** Medium-High.
+- **Source evidence:** ESL-020 (source refactoring covers Gradle configuration); ESL-054, ESL-055 and ESL-058 (the tool rewrites dependencies and even picks alpha versions).
+- **What the model says:** All 23 artifact Transformations (`_c0012` to `_c0034`) and `_c0001` are OperatorHelp MANUAL by the developer. Meanwhile `_c0036` (same endpoints as `_c0001`) says Android Studio automates source and dependency refactoring.
+- **Recommended action:** Change the artifact Transformations to OperatorHelp MIX with operators `_op0002` and `_op0001`. Remove `_c0001` or recode it to match.
+- **Changes counts?** No metric changes, but automation queries over the model currently return the wrong answer.
+
+**AX-06: Parity is overstated and reference-table exceptions are missing**
+- **Category:** A, possible omission and unsupported inference
+- **Severity:** Moderate. **Confidence:** Medium. My class-table reading was a summarized multi-part read, but these specific rows were recorded.
+- **Source evidence:** Class mapping tables (ESL-031 to 039) and ESL-016.
+- **What the model says:**
+  - `_c0005` (names syntactically preserved) and MKI-018 ("every `android.support.*` maps to `androidx.*`") are absolute.
+  - `_c0004` preserves *application behavior* (`_f0009`/`_f0049`). ESL-003 claims only binary equivalence of artifacts, and ESL-071 shows one behavioral exception.
+- **What the evidence supports:**
+  - Classes whose names change: `SupportActivity` → `androidx.core.app.ComponentActivity`; Room's `DatabaseVerificaitonErrors` typo is corrected.
+  - Types that stay in `android.support`: CustomTabs AIDL interfaces, most `v4.media.*` classes, `IconCompatParcelizer`, media2.
+  - `android.databinding` → `androidx.databinding` (ESL-016) has no MKI.
+- **Recommended action:** Add three atomic MKIs (renamed classes, types kept in `android.support`, databinding). Point `_c0004` at artifact/API features, or qualify its reason text.
+- **Changes counts?** Yes: about 3 more MKIs, and the CBQ-06 and EBQ-01 RAS grow.
+
+**AX-07: Concern grouping**
+- **Category:** B or A
+- **Severity:** Moderate. **Confidence:** Medium.
+- **What the record says:** MC-12 groups items by *source type* ("industrial corroboration"); concerns are supposed to be practitioner problems. MC-07 mixes test-validation (060) with the test package mapping. Third-party dependency knowledge is split between MC-02 (015) and MC-09 (078). Jetifier build overhead (091) sits in MC-11 instead of MC-09.
+- **Recommended action:** Rename MC-12 to "Validation and end state". Decide any moves before KC scoring, and report the consequences honestly: moving 091 into MC-09 would un-consolidate MC-09.
+- **Changes counts?** Possibly CCR.
+
+**AX-08: Registered evidence left unused**
+- **Category:** A, possible omission
+- **Severity:** Minor. **Confidence:** Medium.
+- **What the records show:**
+  - Seven ESLs are unused: 007, 011, 025, 039, 047, 069 and 070. 047 and 070 are legitimately context-only. The others carry migration content:
+    - ESL-011: the 28.0.0 features are mirrored in 1.0.0, which is direct parity evidence.
+    - ESL-025: the ConstraintLayout artifact mapping. The coverage ledger nonetheless claims ESL-023 to 030 are covered.
+    - ESL-039: Wear and remaining class mappings.
+    - ESL-069: the generated-code limitation (added to MKI-071 in AX-01).
+  - No MKI covers the Android Studio 3.2+ tooling prerequisite (ESL-040, ESL-069).
+
+**AX-09: Model hygiene**
+- **Category:** A
+- **Severity:** Minor. **Confidence:** High.
+- **What the model shows:**
+  - `_pmr0004` (a test-baseline prerequisite) has no MKI and no evidence.
+  - `_c0006` and `_step0003` are not traced from any MKI.
+  - `_op0003` (Jetifier operator) is declared but never used.
+  - All Steps are type M, although step 5 is tool-automated.
+  - Nothing in the model records that the Migrate command sets `enableJetifier`, so MKI-062's TGT:2 is generous.
+  - MKI-005 and MKI-006 are release dates/boundary metadata. The date is not in the model, yet both are scored RA-F. Exclude them or justify keeping them.
+  - ESL-040 to 042 locator: the content is on the AS 3.2.0 past-release-notes page, not `/studio/releases/archives`.
+
+**Defensible as is**
+- **B, defensible alternatives:**
+  - Jetifier modeled as both a BUILD Bridge and a Transformation (MD-011).
+  - `cleanupRequired=false` (MD-031). The 2018 corpus has no removal obligation; "disable when unneeded" comes only from current-context sources.
+  - Empty CBQ-01 (MD-029).
+  - Mandatory 28.0.0 baseline prerequisite.
+  - Separate standalone-Jetifier path.
+  - IDE vs Bash paths as separate Transformations.
+- **C, SMDSL limitations:** no construct for tool or file-format capability; no end-state construct; Strategy can only hang off a Transformation; no typed version ranges.
+- **D, evaluation-protocol limitations:**
+  - PRE is fixed at SE-1 by cross-case convention.
+  - Model Regions count only Mappings, so top-level prerequisites are ignored. MC-09's consolidation depends on this.
+  - The "representative" mapping MKIs are trivially RA-F: 34 of the 82 RA-F items.
+  - Core RASs are derived mechanically from the researcher's facets.
+
+## RECOMPUTED PROFILE
+
+**As submitted (independently recomputed; every value matches the report)**
+- MKIs: 111. RA F/P/T/U: 82/29/0/0.
+- SE 2/1/0: 256/37/0, total 293.
+- CCR 2/12 = 16.7%; median Source Dispersion 8.0; max 12.
+- Core AQ D/P/N: 3/5/0. Core QSB: [0, 12, 2, 12, 4, 9, 26, 20], median 10.5.
+- Extended AQ D/P/N: 2/6/0. Extended QSB: [16, 11, 5, 12, 10, 8, 12, 20].
+- MD 32; MDD 0.288.
+- Model: 209 IDs; 83 Features (10 top-level, 73 nested); 12 Mappings; 38 Transformations; 1 Bridge; 3 Preservations; 11 SemanticEffects; 2 FullAutomation; 36 OperatorHelp; 0 NoDirectMapping; 3 Conditions; 4 PMRs; 1 Strategy; 8 Steps; 4 Operators (the report omits the Operator count).
+
+**Indicative, after the minimal corrections in AX-01 to AX-04 (AX-06's new MKIs not included)**
+
+| Metric | As submitted | After corrections |
+|---|---|---|
+| MKIs | 111 | 102 |
+| RA F/P | 82/29 | 77/25 (75.5% / 24.5%) |
+| SE 2/1/0 | 256/37/0 of 293 | 244/27/5 of 276 (88.4% / 9.8% / 1.8%) |
+| SE-0 by facet | none | COND 3, EFFECT 2 |
+| CCR | 2/12 (16.7%) | 3/11 (27.3%) |
+| Source Dispersion median / max | 8.0 / 12 | 5.5 / 12 |
+| Core AQ D/P/N | 3/5/0 | 2/6/0 |
+| Core QSB | [0,12,2,12,4,9,26,20], median 10.5 | [0,12,2,12,3,10,26,17], median 11 |
+| Extended AQ D/P/N | 2/6/0 | 1/7/0 |
+| Extended QSB | [16,11,5,12,10,8,12,20] | [17,11,8,12,8,10,13,17] |
+| MDD | 32/111 = 0.288 | 32/102 = 0.314 |
+| Model | 209 IDs, 38 Transformations, 36 OperatorHelp | 207 IDs, 37 Transformations, 35 OperatorHelp (after deleting `_c0018`) |
+
+The CCR change comes from:
+- MC-04 becoming consolidated once MKI-043 is traced correctly;
+- MC-07 becoming single-source (not applicable) once MKI-059 and MKI-060 leave it.
+
+If you keep MKI-059 and drop MKI-022 instead, MC-07 stays at 2 model regions and CCR becomes 3/12 (25%).
+
+## OVERALL VERDICT
+**Validated with moderate qualifications.**
+
+The 28.0.0 → 1.0.0 migration semantics, the version-scope discipline and the core modeling choices agree with my blind baseline. The two Major issues are systematic but mechanical. After correction, the headline results stay qualitatively the same: high RA, high SE and low-to-moderate CCR. Several specific claims do change: there are SE-0 facets, Core AQ-D drops to 2, and CCR rises.
+
+## NEXT STEP
+**Short correction round:** AX-01 to AX-05 required; AX-06 strongly recommended; then a verification re-audit.
+***
+We have now applied the corrections from your first audit to the Android Support Library 28.0.0 → AndroidX 1.0.0 artifacts. I am attaching the updated set. Please perform a focused second-round audit against your blind source-understanding baseline and the same frozen 71-ESL corpus.
+Please verify whether the first-round issues are now correctly resolved:
+
+* AX-01: supplementary-source provenance corrected;
+* AX-02: duplicate/composite/commentary MKIs removed or merged;
+* AX-03: traces and SE coding corrected, including legitimate SE-0 facets;
+* AX-04: Core/Extended RASs and AQ classifications corrected;
+* AX-05: Android Studio/artifact-mapping automation made internally consistent;
+* AX-06: parity claims qualified; class-table exceptions and databinding added;
+* AX-07: concerns regrouped around migration concerns rather than source type;
+* AX-08: meaningful unused evidence added where appropriate;
+* AX-09: model-hygiene issues corrected, including traces, operators, PMRs, steps, and tooling configuration.
+
+Also check whether these corrections introduced any new errors, omissions, duplicate MKIs, provenance problems, unsupported model elements, bad traces, facet inconsistencies, or metric/RAS/QSB errors. Please independently recompute the final profile and model inventory rather than trusting our reported numbers. Finish with:
+ROUND-1 ISSUE CLOSURE
+For AX-01–AX-09: CLOSED / PARTIALLY CLOSED / NOT CLOSED.
+NEW OR REMAINING ISSUES
+List only substantive issues.
+RECOMPUTED PROFILE
+Report RA, SE, KC, AQ/QSB, MD/MDD, and model inventory.
+OVERALL VERDICT
+Choose exactly one:
+
+* Validated with no material reservations
+* Validated with minor/localized corrections
+* Validated with moderate qualifications
+* Material rework required
+
+NEXT STEP
+Choose exactly one:
+
+* Ready to freeze
+* Short correction round, then freeze verification
+* Further material rework and re-audit
+
+Be strict, source-faithful, and concise. Do not reopen issues merely because another defensible modeling choice exists.
+***
+# Second-round audit: Android Support Library 28.0.0 → AndroidX 1.0.0 (v2)
+
+All nine round-1 issues are addressed. AX-06 is only partly closed because two of the new MKIs are coded more strongly than the model supports. I also found one Major problem that was already in v1 and that I missed in round 1: 24 MKIs naming specific classes or artifacts are scored RA-F, but none of those names appear anywhere in the model. The fix is mechanical, so my verdict is **Validated with moderate qualifications**, with a **short correction round, then freeze verification**.
+
+**What checked out**
+- Model SHA-256 matches the Evidence Record (`f9e216aa…`).
+- `.ecore` conformance: 0 errors; 226 IDs, all unique; no unresolved references.
+- The Evidence Record's tables match all five CSVs exactly.
+- No orphan correspondences, prerequisites or steps; no unused features or operators.
+- The only correspondences with identical endpoints are the two defensible pairs: IDE vs Bash path, and build-time vs standalone Jetifier.
+- RA follows from SE for every MKI; every MKI belongs to exactly one concern.
+- Every Source Dispersion, Model Region count and QSB reproduces from the underlying records.
+- Source Register: the only change is the corrected URL for ESL-040 to 042, which I had recommended; no ESL content changed.
+
+## ROUND-1 ISSUE CLOSURE
+
+| Issue | Status | Verification |
+|---|---|---|
+| AX-01 provenance | **CLOSED** | Every MKI and MD citation I listed is corrected. New citations are sound: MKI-002 +048, MKI-077 +065, MKI-117 040/069, MKI-115 025, MKI-118 029. |
+| AX-02 duplicates/commentary | **CLOSED** | 016, 017, 022, 037, 060, 089, 095, 110 and 111 are retired; `_c0018` is deleted. Retiring 005/006 as boundary metadata is consistent with my round-1 note. |
+| AX-03 traces/SE | **CLOSED** | MKI-008 EFFECT:0; MKI-043 now traced to the artifact Transformations with EFFECT:0; COND:0 for 070, 083 and 091; MKI-090 gains COND:1 through the new `_cond0005`. |
+| AX-04 RAS/AQ | **CLOSED** | CBQ-04 and EBQ-02 are AQ-P; EBQ-03 now covers Architecture Components and Espresso; MKI-077 is out of CBQ-05. The new over-inclusion in EBQ-03 is listed as N-02. |
+| AX-05 automation | **CLOSED** | Artifact, Architecture Components, test and design Transformations, plus `_c0001`, are now MIX (Android Studio + developer). The 6 MANUAL entries remaining are the right ones. |
+| AX-06 parity/exceptions | **PARTIALLY CLOSED** | `_c0004` now preserves artifact families; `_c0005` is qualified; `_c0057`, `_c0058` and `_c0056` are added. But MKI-112 and MKI-113 are coded RA-F although their specific classes/types are only in relation text or absent (see N-01). |
+| AX-07 concerns | **CLOSED** | Third-party, codegen and Jetifier-overhead items now sit in MC-09; MC-12 is "Validation and end state". The CCR consequence of the move is reported honestly. |
+| AX-08 unused evidence | **CLOSED** | ESL-007, 011, 025, 039 and 069 are now used. Only 047, 067 and 070 are unused, and all three are declared context-only. |
+| AX-09 hygiene | **CLOSED** | `_pmr0004` and `_op0003` are removed; `_c0006` and `_step0003` are traced; step 5 is type A; `_c0036` targets both flags and carries the Android Studio 3.2+ condition. |
+
+## NEW OR REMAINING ISSUES
+
+**N-01: Named classes and artifacts scored RA-F although the model never contains them**
+- **Category:** A, unsupported coding / bad trace
+- **Severity:** Major. **Confidence:** High.
+- **Note:** This was present in v1 and I missed it in round 1; it is not caused by your corrections.
+- **What the record says:** These MKIs are coded SRC:2/TGT:2/REL:2 and RA-F:
+  - Class mappings 025–030 and 104–109, plus Wear classes (116), all traced to the generic `_c0011` ("Java/Kotlin and XML references…").
+  - 049–051 (ViewModel, Room `Dao`, `SupportSQLiteDatabase`), traced to the generic `_c0008` plus `_c0005`.
+  - Artifact mappings 096–103, traced to correspondences for *other* artifacts. For example, animated-vector-drawable points to the AppCompat Transformation (`_c0012`); drawerlayout, viewpager, swiperefreshlayout, media-compat and transition point to support-v4 (`_c0013`); annotations to support-compat (`_c0014`); gridlayout to CardView (`_c0016`).
+- **What the model supports:** None of the named source or target classes/artifacts appears anywhere in the model, not even in text; I checked this by script.
+  - MKI-112 and MKI-113 are a weaker version of the same problem. The specific class names in 112 exist only in `_c0057`'s relation text, and the retained types in 113 are named nowhere. That makes their SRC/TGT facets SE-1 at best.
+  - MKI-029 and MKI-049 both describe the same ViewModel table row.
+- **Why it matters:** RA-F (81) and SE-2 are overstated by up to 24 MKIs (and 26 counting 112/113). Before freezing, the evaluation would be reporting representation for knowledge that is not in the model.
+- **Minimum correction (choose one):**
+  1. **(Preferred) Add the missing elements.** For each artifact MKI 096–103, add a source/target feature pair and a MIX Transformation in `_map0004`, following the pattern of `_c0054`. For the class representatives, 049–051 and 116, add exact Transformations inside the mapping that already hosts their family Transformation (`_map0003`), so Model Region counts do not change. Name the specific classes in features for 112/113. Merge 029 into 049. With this option, metrics stay essentially as reported.
+  2. **Recode.** Set SRC/TGT to SE-0 (SE-1 for 112/113) and move these MKIs to RA-P. RA-F would then fall to about 55–57.
+- **Changes counts?** Yes, under option 2; under option 1, only the model inventory changes.
+
+**N-02: EBQ-03's answer set now includes class-level MKIs**
+- **Category:** A
+- **Severity:** Moderate. **Confidence:** High.
+- **What the record says:** EBQ-03 asks about *Maven artifact families*, but its RAS now includes 049–051 (class preservation) and 059 (test package mapping).
+- **Correction:** Remove those four MKIs. QSB goes from 12 to 8 (ESL-016, 031, 032 and 038 drop out).
+- **AQ note:** AQ-D holds only once N-01 option 1 is applied. If you choose option 2, EBQ-03 becomes AQ-P.
+
+**N-03: Small provenance and wording gaps**
+- **Category:** A
+- **Severity:** Minor. **Confidence:** High.
+- MKI-087's added clause about class-table exceptions cites only ESL-001. Add ESL-032 and ESL-033, or drop the clause, since MKI-112 already carries it.
+- MKI-018's clause about types retained in `android.support` omits ESL-039.
+- Stale concern definitions: MC-07 still mentions "post-migration test validation" and MC-11 still mentions "current Jetifier overhead", although those MKIs have moved.
+- **Changes counts?** Adding ESL-039 to MKI-018 does not change MC-03's Source Dispersion (ESL-039 is already in that concern). Adding ESL-032/033 to MKI-087 would raise MC-11's from 10 to 12.
+
+**Not reopened:** MKI-013's evidence (low confidence, as I said in round 1); Jetifier `cleanupRequired=false`; the empty CBQ-01; Model Regions ignoring top-level prerequisites (a protocol limitation).
+
+## RECOMPUTED PROFILE (v2 as submitted; every value matches your report)
+
+| Dimension | Value |
+|---|---|
+| MKIs / concerns / queries / MDs | 107 / 12 / 16 / 33 |
+| RA F/P/T/U | 81 / 26 / 0 / 0 (75.7% / 24.3%) |
+| SE 2/1/0 | 260 / 28 / 5 of 293 (88.7% / 9.6% / 1.7%) |
+| SE-0 by facet | EFFECT 2, COND 3 |
+| KC | CCR 2/12 = 16.7% (MC-03, MC-04 consolidated); median Source Dispersion 6.0, max 18 |
+| Core AQ D/P/N | 2 / 6 / 0 |
+| Core QSB | [0, 14, 2, 13, 4, 16, 28, 17], median 13.5 |
+| Extended AQ D/P/N | 1 / 7 / 0 |
+| Extended QSB | [22, 12, 12, 18, 9, 14, 14, 17] |
+| MD / MDD | 33 / 0.308 |
+
+**Model inventory:** 226 IDs; 93 Features (10 top-level + 83 nested); 12 Mappings; 41 Transformations; 1 Bridge; 4 Preservations; 11 SemanticEffects; 2 FullAutomation; 39 OperatorHelp (33 MIX, 6 MANUAL); 0 NoDirectMapping; 5 Conditions; 3 PMRs; 1 Strategy; 8 Steps; 3 Operators.
+
+**Expected effect of the corrections:**
+- N-01 option 1: about 106 MKIs after the 029/049 merge (RA-F 80); EBQ-03 QSB 8; CCR unchanged if the new elements go into their existing host mappings; Transformations rise to about 61. MDD becomes 33/106 = 0.311, or 0.318 if you add an MD to record the N-01 decision.
+- N-01 option 2: RA-F about 55–57 and EBQ-03 AQ-P.
+
+## OVERALL VERDICT
+**Validated with moderate qualifications.**
+
+## NEXT STEP
+**Short correction round, then freeze verification.** Required: N-01 and N-02. N-03 is optional cleanup.
+***
+We have now applied the second-round corrections to the Android Support Library 28.0.0 → AndroidX 1.0.0 case. I am attaching the updated artifacts.  Verify that the remaining issues from your second audit are fully resolved:
+
+* N-01: exact named class/artifact mappings now have explicit source/target Features and exact Transformations; duplicate MKI-029 was merged into MKI-049; MKI-112/113 are structurally explicit.
+* N-02: EBQ-03 now contains only Maven artifact-family mappings.
+* N-03: provenance/wording and stale concern definitions were corrected.
+
+Please also check for any regressions or genuinely new correctness issues, and independently recompute the profile, model inventory, hashes, traces, RAS/QSB, RA/SE, KC, AQ, and MDD.
+Claimed profile to verify:
+
+* 71 ESLs
+* 106 MKIs
+* 12 concerns
+* 16 queries
+* 33 MDs; MDD = 0.311
+* RA = 80 F / 26 P / 0 T / 0 U
+* SE = 257 SE-2 / 28 SE-1 / 5 SE-0, total 290
+* KC = CCR 2/12; median SD 6.0; max 18
+* Core AQ = 2 D / 6 P / 0 N
+* Core QSB = 0, 14, 2, 13, 4, 16, 28, 17
+* Extended AQ = 1 D / 7 P / 0 N
+* Extended QSB = 22, 12, 8, 18, 9, 14, 14, 17
+
+Please finish with:
+CORRECTION VERIFICATION
+N-01 / N-02 / N-03: VERIFIED / NOT FULLY VERIFIED / FAILED
+NEW MATERIAL ISSUES
+List only genuine remaining/new correctness issues, or state None.
+RECOMPUTED PROFILE
+Report the independently verified final values.
+INTEGRITY / CONFORMANCE
+Confirm metamodel conformance, IDs/references, traces, cross-file consistency, and hashes.
+OVERALL VERDICT
+Choose exactly one:
+
+* Validated and ready to freeze
+* Validated; minor correction still required
+* Further material correction required
+
+Then state:
+FREEZE STATUS: yes / yes after minor correction / no
+***
+# Freeze verification: Android Support Library 28.0.0 → AndroidX 1.0.0 (v3)
+
+All three round-2 corrections are in place, I found no regressions or new correctness issues, and every claimed number reproduces exactly. The case is ready to freeze.
+
+## CORRECTION VERIFICATION
+
+| Issue | Status | What I checked |
+|---|---|---|
+| **N-01** | **VERIFIED** | My script compares each class or artifact named in an MKI statement with the features of the elements it traces to. It now finds no gaps; in v2 it found 21. The fixes in detail: <br>• Artifact MKIs 096–103 each have their own source feature, target feature and MIX Transformation (`_c0059`–`_c0066`) in `_map0004`. <br>• Class MKIs 025–028, 030 and 104–109 have exact Transformations `_c0067`–`_c0071` and `_c0075`–`_c0080`. <br>• MKIs 049–051 trace to `_c0072`–`_c0074`, and the name-preserving Preservation `_c0005` now includes their exact class features. <br>• MKI-112 traces to two named Transformations: `_c0057` (SupportActivity → ComponentActivity) and `_c0082` (the DatabaseVerificaitonErrors spelling fix). <br>• MKI-113's retained types are named in `_c0058`'s features (CustomTabs AIDL; v4.media / IconCompatParcelizer / media2). <br>• MKI-029 is retired and merged into 049, and no artifact still references it. <br>• All new class Transformations sit in the mapping that already hosted their family Transformation (`_map0003`), so no concern gained a model region. MC-05 stays at 3 regions, as in v2. |
+| **N-02** | **VERIFIED** | EBQ-03 now holds 30 MKIs, all Maven artifact or artifact-family mappings; 049–051 and 059 are gone. QSB is 8. AQ-D is now justified because every member maps to named artifact features. |
+| **N-03** | **VERIFIED** | MKI-018 now cites ESL-039. MKI-087 drops the exceptions clause (112 and 113 carry it). The MC-07 and MC-11 definitions match their current members. |
+
+## NEW MATERIAL ISSUES
+**None.**
+
+One cosmetic point, with no effect on results: the Migration Concern Record's filename lacks the `v3_` version tag that the other v3 files carry.
+
+The items I already accepted as defensible or as protocol limitations are unchanged and not reopened:
+- MKI-013's evidence (low confidence);
+- Jetifier `cleanupRequired=false`;
+- the empty CBQ-01;
+- PRE facets fixed at SE-1 by convention;
+- model regions counting only mappings, not top-level prerequisites.
+
+## RECOMPUTED PROFILE (independently verified; all values match your claims)
+
+| Dimension | Value |
+|---|---|
+| ESLs / MKIs / concerns / queries / MDs | 71 / 106 / 12 / 16 (8 Core + 8 Extended) / 33 |
+| RA F/P/T/U | 80 / 26 / 0 / 0 (75.5% / 24.5%) |
+| SE 2/1/0 | 257 / 28 / 5 of 290 (88.6% / 9.7% / 1.7%) |
+| SE-0 by facet | EFFECT 2, COND 3 |
+| KC | CCR 2/12 = 16.7% (MC-03 and MC-04 consolidated); median Source Dispersion 6.0; max 18 |
+| Core AQ D/P/N | 2 / 6 / 0 |
+| Core QSB | [0, 14, 2, 13, 4, 16, 28, 17], median 13.5 |
+| Extended AQ D/P/N | 1 / 7 / 0 |
+| Extended QSB | [22, 12, 8, 18, 9, 14, 14, 17] |
+| MD / MDD | 33 / 0.311 |
+
+**Model inventory:** 328 IDs; 147 Features (10 top-level + 137 nested); 12 Mappings; 65 Transformations; 1 Bridge; 4 Preservations; 11 SemanticEffects; 2 FullAutomation; 63 OperatorHelp (57 MIX, 6 MANUAL); 0 NoDirectMapping; 5 Conditions; 3 PMRs; 1 Strategy; 8 Steps; 3 Operators.
+
+## INTEGRITY / CONFORMANCE
+- **Hashes:** `.model` SHA-256 is `d15dfb6b…8a06b7b` and `.ecore` is `373a9bd3…a06797`; both match the Evidence Record.
+- **Conformance:** 0 errors against the frozen `.ecore`, covering types, multiplicities and enum literals.
+- **IDs and references:** 328 IDs, all unique; no unresolved references; no orphan correspondences or prerequisites; no unused features or operators. The only Transformation pairs with identical endpoints are the two defensible alternative-path pairs (IDE vs Bash, build-time vs standalone Jetifier).
+- **Traces:** every MKI's ESLs and model elements resolve; no retired MKI ID appears in any record; every MKI belongs to exactly one concern.
+- **Cross-file consistency:** the Evidence Record's tables match all five CSVs exactly. The Source Register is unchanged from v2. Core answer sets match the facet-bearing MKIs exactly; CBQ-03 correctly excludes the non-mandatory prerequisites. Every Source Dispersion, Model Region count and QSB recomputes to the recorded value.
+
+## OVERALL VERDICT
+**Validated and ready to freeze**
+
+**FREEZE STATUS: yes**
+***
+The Android Support Library 28.0.0 → AndroidX 1.0.0 case is now frozen after your verification:
+Validated and ready to freeze — FREEZE STATUS: yes
+I would now like one final independent reproducibility and semantic-faithfulness assessment, using the blind migration understanding you formed before seeing our artifacts. Please assess the frozen case at the level of the research question.
+Specifically:
+
+1. Does the frozen SMDSL model fairly and correctly represent the important migration knowledge you independently learned from the 71-source corpus?
+2. Is the model substantially consistent with your original blind understanding of the Support Library 28.0.0 → AndroidX 1.0.0 migration?
+3. Have we interpreted the migration evidence conservatively, without forcing unsupported semantics into SMDSL constructs?
+4. If you were an independent modeler who understood both Support Library 28.0.0 and AndroidX 1.0.0 and were given the same frozen corpus and SMDSL metamodel, would you produce a substantially comparable semantic model, even if individual decomposition, naming, or correspondence choices differed?
+5. Which differences would you expect to be legitimate modeler variation rather than evidence of irreproducibility?
+6. Does this case expose any genuine SMDSL representational limitations that explain the remaining Partial/SE-1/SE-0 results?
+
+Please finish with:
+BLIND-BASELINE CONSISTENCY
+High / Moderate / Low
+SEMANTIC REPRODUCIBILITY
+High / Moderate / Low
+EXPECTED MODELER VARIATION
+Briefly identify legitimate areas of variation.
+GENUINE SMDSL LIMITATIONS
+List only limitations revealed by this case.
+FINAL INDEPENDENT JUDGMENT
+State whether another competent modeler would likely produce a substantially comparable semantic/evaluation result, and whether the frozen case is a fair representation of the migration evidence. Be critical and independent.
+***
+# Final assessment: Android Support Library 28.0.0 → AndroidX 1.0.0 (frozen case)
+
+The frozen case fairly represents the migration as I understood it from the 71 sources before seeing any of your artifacts. I would expect another competent modeler to reach the same semantic content and the same qualitative results, while differing on a few metric values, CCR most of all.
+
+The files you re-uploaded are byte-identical to the v3 artifacts I verified; the model hash is `d15dfb6b…8a06b7b`. The concern record's filename now carries the `v3_` tag, which closes the one cosmetic point from verification.
+
+## 1. Does the model fairly represent the important migration knowledge?
+
+Yes. I checked each tension and key fact recorded in my blind notes against the frozen model:
+
+| Blind-baseline item | Frozen model |
+|---|---|
+| Package and Maven-name refactoring; class, method and field names unchanged | Family Transformations plus `_c0005` (name preservation), with explicit exceptions `_c0057`, `_c0082` and `_c0058` |
+| Name-change exceptions and types retained in `android.support`, from the class tables | Represented (MKI-112, MKI-113) |
+| Special destinations: Material, `androidx.legacy`, Browser (CustomTabs), databinding, ConstraintLayout | All represented |
+| Architecture Components moving to `androidx`, with Room/SQLite simplified | Represented |
+| Binary equivalence, qualified by the later IPC break (ESL-071) | Preservation `_c0004`, plus a separate behavior-change effect with its scope condition |
+| Prerequisite: update to Support 28.0.0 first | Represented as a prerequisite and as a strategy step |
+| Android Studio 3.2 Migrate command, the two Gradle flags, Jetifier optional | Represented, including the 3.2+ condition |
+| Jetifier scope: rewrites dependency bytecode; does not touch app source or generated code; codegen libraries must be AndroidX-compatible | Represented |
+| Standalone Jetifier | Represented as a separate tool path |
+| Partial or mixed migration fails with duplicate-class errors | Represented as a risk |
+| Manual exceptions: version variables, ProGuard, build scripts, tool picking alpha versions, fully qualified name cleanup | Represented |
+| Support Library deprecated (not removed) | `SUPPORT_DEPRECATED` |
+| Independent per-artifact versioning; ditectrev single-version claim rejected | Represented / rejected |
+| Current-era Jetifier caution kept out of the 2018 target | Scoped as current context |
+
+Four items from my baseline are absent or slightly flattened. None changes the overall picture.
+- **CoordinatorLayout exception.** In the class table, Design Library classes generally move to `com.google.android.material`, but `CoordinatorLayout` moves to `androidx.coordinatorlayout`. MKI-053 says Design packages map to Material without noting this. Confidence: medium; it comes from my summarized read of the class table.
+- **ProGuard wildcard behaviour.** The standalone Jetifier page (ESL-046) says wildcards do not always map directly, so the tool emits every eligible substitution. Only the custom-type part of that section is modeled.
+- **Alpha-only targets.** Some mapping-table rows point to alpha artifacts (`car-alpha5`, media2), and a practitioner source advises pinning stable 1.0.2. Neither is represented.
+- **Incompatibility with new Jetpack.** ESL-012 says old Support artifacts cannot be used with new Jetpack libraries. This is only implied by MKI-003/004.
+
+## 2. Is it consistent with my blind understanding?
+
+Yes, substantially. The model's ordering, its scoping decisions and its main tensions match what I recorded before seeing any researcher artifacts. Two conflicts that a less careful reading could have resolved wrongly were resolved the same way I would: the ditectrev versioning claim, and current-era Jetifier advice versus the 2018 path.
+
+## 3. Was the evidence interpreted conservatively?
+
+Yes, with two judgement calls that remain defensible:
+- **Jetifier as a BUILD Bridge.** The 2018 sources describe a build-time translation, not explicitly a "temporary" mechanism. Treating it as a Bridge is an interpretation, but `cleanupRequired=false` keeps it honest.
+- **Prerequisite marked mandatory.** `_pmr0001` has `mandatory=true` while MKI-009 says Google "recommends" the update. The official guide does list it under Prerequisites, so this is defensible.
+
+Everything else leans toward under-claiming rather than over-claiming:
+- no NoDirectMapping entries were invented;
+- `SUPPORT_REMOVED` was rejected in favour of `SUPPORT_DEPRECATED`;
+- Plaid findings are kept project-scoped;
+- current-context items are marked as such;
+- SE-0 and SE-1 are applied where structure is genuinely missing.
+
+The rounds of audit corrections pulled RA-F claims down where the model did not contain the knowledge; they never pushed them up.
+
+## 4. Would an independent modeler produce a comparable model?
+
+Yes for the semantic content. I would expect the same backbone:
+- family Transformations for packages and artifacts;
+- Preservations for parity, with exceptions handled separately;
+- Jetifier as automated dependency translation with an applicability condition;
+- Android Studio as mixed tool-plus-manual automation;
+- the 28.0.0 baseline as a prerequisite;
+- manual-exception Transformations;
+- risk effects for mixed migration and tool version drift;
+- a linear Strategy for the procedure.
+
+The evaluation numbers would agree only in shape: high RA-F, SE-2 dominant, AQ mostly P, low-to-moderate CCR. They would not reproduce exactly.
+
+## 5. Variation I would expect from legitimate modeler choices
+
+These differences would not signal irreproducibility:
+- **How many mapping-table rows are scored.** This is the largest driver. More or fewer representative rows shift the MKI count and the RA-F percentage, because each sampled row is almost automatically RA-F.
+- **Concern boundaries.** CCR is computed over only 12 concerns, so moving three or four MKIs can change it by one or two consolidated concerns, i.e. 8–17 percentage points.
+- **Jetifier coding.** Bridge plus Transformation, Transformation only, or Bridge only.
+- **Tool-specific prerequisites** (standalone Jetifier needing 28.0.0; Android Studio 3.2+) coded as conditions or as prerequisites.
+- **Industrial and practitioner observations** (Plaid MKIs 084/093/094) and **current-context items** (MKI-091) scored or left as context.
+- **Artifact replacement automation** coded as MIX or MANUAL.
+- **Strategy step granularity and order.** The sources' orderings differ slightly; for example, the official tool sets both flags itself.
+- **Whether CBQ-01 is empty**, or picks up retained types or alpha-only targets.
+
+## 6. SMDSL limitations that explain the remaining Partial, SE-1 and SE-0 results
+
+The 26 RA-P MKIs and 33 SE-1/SE-0 facets trace mostly to the six limitations listed under "Genuine SMDSL limitations" below. One part of the residue is a protocol convention rather than a metamodel gap: PRE facets are fixed at SE-1 across cases. Another part, motivational context such as MKI-008, is simply outside migration semantics.
+
+## BLIND-BASELINE CONSISTENCY
+**High**
+
+## SEMANTIC REPRODUCIBILITY
+**High** for the migration semantics. Metric-level reproducibility is moderate for KC/CCR and the RA-F percentage, because both depend on concern boundaries and how many mapping rows are sampled.
+
+## EXPECTED MODELER VARIATION
+- How many mapping rows are scored, and MKI granularity generally.
+- Concern boundaries, which drive CCR.
+- Jetifier as Bridge and/or Transformation.
+- Tool-specific prerequisites as condition or prerequisite.
+- Whether practitioner, industrial and current-context items are scored.
+- MIX vs MANUAL for artifact replacement.
+- Strategy decomposition.
+- Whether CBQ-01 is empty.
+
+## GENUINE SMDSL LIMITATIONS
+1. **No typed version or release constraints.** Baseline versions, "Android Studio 3.2+" and "fixed after the initial release" all live in feature names, notes or condition strings (PRE and COND at SE-1).
+2. **No time-scoped effects.** The IPC break holds only between the initial AndroidX release and later fixes, and a SemanticEffect cannot carry a validity window (MKI-090 COND:1).
+3. **No construct for tool capability or scope.** Input formats, what a tool rewrites, and especially what it does *not* rewrite stay textual or unstructured (MKI-074/075 SE-1; MKI-070 COND:0).
+4. **No rule-based or table-driven correspondences.** There is no way to state "rewrite this package prefix, except for these entries", or a one-to-many artifact split. Large mapping tables must be sampled or collapsed into placeholder families (MKI-043 EFFECT:0).
+5. **No construct for versioning policy.** Independent per-artifact semantic versioning reduces to `CONFIGURATION_SEMANTICS_CHANGED` plus text (MKI-088 EFFECT:1).
+6. **Single strategy, hosted only by a Transformation.** Alternative paths (Android Studio vs CSV/Bash vs manual) and post-migration cleanup steps cannot be expressed as branches (MKI-065/082/085/093 STEP:1).
+
+## FINAL INDEPENDENT JUDGMENT
+Another competent modeler, given the same 71 sources and metamodel, would very likely produce a substantially comparable semantic model and the same qualitative evaluation: high representational adequacy, mostly first-class structure, partial answerability, low consolidation. Exact MKI counts, the RA-F percentage and CCR would vary within the ranges above.
+
+The frozen case is a fair and conservative representation of the evidence. Official sources govern; current-era and practitioner material is scoped; the parity claim is correctly qualified by the IPC caveat and the class-table exceptions. The minor omissions in section 1 (CoordinatorLayout, ProGuard wildcards, alpha-only targets, incompatibility with new Jetpack) do not change any conclusion. If you mention them at all, a limitations note in the write-up is the right place.
+***
