@@ -1,0 +1,12 @@
+Case: ASP.NET
+Ecore_SHA256_verified: yes
+QName_type_bounds_reference_static_check: PASS
+Original_model_unchanged_except_listed_PMRS: PASS
+All_MKI_traces_and_facets: PASS
+All_BQ_RAS_and_QSB_unions: PASS
+Concern_source_dispersion_and_region_sets_unchanged: PASS
+EMF_loader: NOT_RUN (not installed)
+Old_model_sha256: d46412c0dd8df8c942194c12405e474630fc17187d6e92b6d630bd0fbe996593
+Candidate_model_sha256: 5347ca9b2e478020053b67908230e7b0e37df7e3b9bf12a787c6c341023085a8
+
+Static validation is not an EMF-compatible load; independent loader verification is required for changed models.

@@ -1,0 +1,7 @@
+Case: Vue
+Frozen Ecore SHA256: 373a9bd337ee8d1c6648434da6845f90a52d7691b35da52c8d9cd0628aa06797
+Model SHA256: 462610ecca7bcc423dd2de887f7fa4ab979926ebad6fd3d2c0a18b12a914b78a
+Model byte-identical to independently loader-verified candidate: PASS (exact byte comparison to archived Stage2 candidate).
+Local checks: XML parse, unique IDs, QName prefix resolution, MKI traces and facet/code sets, RAS membership and full ESL provenance/QSB, concern membership and source dispersion, unchanged linked region sets: PASS.
+EMF loader: Claude reported all six candidate models loaded against the frozen Ecore in targeted verification; not rerun locally. No model bytes changed after that verification.
+Final record deltas and source-context limitations: see package Final_adjudication.csv and README.md.

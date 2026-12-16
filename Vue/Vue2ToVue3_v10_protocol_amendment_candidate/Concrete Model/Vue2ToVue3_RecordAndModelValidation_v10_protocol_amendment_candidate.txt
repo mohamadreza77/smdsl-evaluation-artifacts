@@ -1,0 +1,12 @@
+Case: Vue
+Ecore_SHA256_verified: yes
+QName_type_bounds_reference_static_check: PASS
+Original_model_unchanged_except_listed_PMRS: PASS
+All_MKI_traces_and_facets: PASS
+All_BQ_RAS_and_QSB_unions: PASS
+Concern_source_dispersion_and_region_sets_unchanged: PASS
+EMF_loader: NOT_RUN (not installed)
+Old_model_sha256: d10defe3f55edc62d03585b190ed4f8140cb1add64b50b0582f47e719f8b6d6d
+Candidate_model_sha256: 462610ecca7bcc423dd2de887f7fa4ab979926ebad6fd3d2c0a18b12a914b78a
+
+Static validation is not an EMF-compatible load; independent loader verification is required for changed models.

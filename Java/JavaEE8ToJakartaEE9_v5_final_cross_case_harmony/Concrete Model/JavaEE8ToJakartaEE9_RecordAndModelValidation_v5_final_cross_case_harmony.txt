@@ -1,0 +1,67 @@
+Java EE 8 -> Jakarta EE 9 Evidence Record + SMDSL Model Validation (v5_final_cross_case_harmony)
+================================================================================
+
+Final cross-case harmony correction
+- Accepted Claude finding: JAK-MKI-114, JAK-MKI-115, JAK-MKI-116, and JAK-MKI-117 change RA-P -> RA-F.
+- Reason: after the v4 COND correction, each item is coded SRC:2;TGT:2;REL:2;COND:2.
+  No essential facet remains below SE-2, and these statements do not contain the separate portability-consequence
+  claim carried by JAK-MKI-071 through JAK-MKI-074.
+- No facet, model, benchmark-query, source, concern, or modeling-decision change was required.
+
+Canonical records
+- Source Register: 60 ESLs (byte-identical to v4)
+- MKI Record: 114 scored MKIs (v5_final_cross_case_harmony)
+- Retired/internal extraction IDs: JAK-MKI-005, JAK-MKI-076, JAK-MKI-079, JAK-MKI-080, JAK-MKI-092, JAK-MKI-095, JAK-MKI-098
+- Migration Concern Record: 12 concerns (byte-identical to v4)
+- Benchmark Query Record: 16 queries (8 core + 8 extended) (byte-identical to v4)
+- Modeling Decision Record: 24 non-trivial representational decisions (byte-identical to v4)
+
+Concrete model inventory (byte-identical to v4)
+- SHA-256: aaacf77983859d3fc49086a4ab43ead5e1923053a5eb334620d754ba93c5f24f
+- Unique xmi:ids: 330
+- Features: 132
+- Top-level mappings: 11
+- Transformations: 65
+- Bridges: 0
+- Preservations: 7
+- SemanticEffects: 12
+- FullAutomation: 4
+- OperatorHelp: 53
+- NoDirectMapping: 8
+- ApplicabilityConditions: 17
+- PreMigrationRequirements: 3
+- Strategies: 3
+- Steps (including nested): 11
+
+Evaluation profile
+- N_MKI: 114
+- RA: F=66 (57.9%), P=47 (41.2%), T=1 (0.9%), U=0
+- SE: SE-2=302 (84.4%), SE-1=53 (14.8%), SE-0=3 (0.8%), total=358
+- SE-0 by facet: {'PRES': 1, 'EFFECT': 1, 'CLEANUP': 1}
+- KC: 4/12 consolidated (CCR=33.3%); median SD=5.0; max SD=30
+- Core AQ: D=1, P=7, N=0
+- Core QSB (CBQ-01..08): 4, 23, 8, 8, 3, 13, 16, 5; median=8.0
+- Extended AQ: D=0, P=8, N=0 (exploratory)
+- Extended QSB (EBQ-01..08): 32, 10, 9, 8, 5, 4, 14, 7
+- MJ: MD=24, MDD=0.211
+
+Integrity checks
+- XML parses successfully and the concrete model is byte-identical to v4.
+- All 330 xmi:ids remain unique.
+- Every scored MKI model-element reference resolves.
+- Exactly four RA classifications changed: JAK-MKI-114 through JAK-MKI-117, all RA-P -> RA-F.
+- JAK-MKI-114 through JAK-MKI-117 remain SRC:2;TGT:2;REL:2;COND:2.
+- No RA-P item remains whose complete coded facet set is entirely SE-2.
+- SE counts are unchanged.
+- Benchmark Query Record is byte-identical to v4; therefore RAS/AQ/QSB are unchanged.
+- Source Register, Migration Concern Record, Modeling Decision Record, and model are byte-identical to v4.
+- Concrete model SHA-256 remains aaacf77983859d3fc49086a4ab43ead5e1923053a5eb334620d754ba93c5f24f.
+
+Artifact SHA-256
+- Source Register: 755cf7560ba15eda091f1f01a66a97386fc342e304db372df45bc156dbb92c3c
+- Migration Concern Record: ef7953356aa2928fb81473794acfd41942f9a33c04a64e374ac80a7d903590b5
+- MKI Record: 7d58ef72175c817107f140bfa1c23b0e0ede65eee1d1ca37b117d8a435262407
+- Benchmark Query Record: 4886f5f42747de7bbb669ffc46a92e547ad55e52628a1eeeff6540718ace4bcd
+- Modeling Decision Record: 9e105fb4c5a5d36a80afc62c2e946e1c65ff6a143efcf25b17f88e19dfece13b
+- Concrete model: aaacf77983859d3fc49086a4ab43ead5e1923053a5eb334620d754ba93c5f24f
+- Evidence Record: 9e82511aa7a321ca38cf65a4aad73daf8f46cb58b7a86d0a64fb867baa78ad87

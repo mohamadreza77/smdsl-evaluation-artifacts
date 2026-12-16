@@ -1,0 +1,12 @@
+Case: Angular
+Ecore_SHA256_verified: yes
+QName_type_bounds_reference_static_check: PASS
+Original_model_unchanged_except_listed_PMRS: PASS
+All_MKI_traces_and_facets: PASS
+All_BQ_RAS_and_QSB_unions: PASS
+Concern_source_dispersion_and_region_sets_unchanged: PASS
+EMF_loader: NOT_RUN (not installed)
+Old_model_sha256: 1fd8e5689c46a90ef0cdcc9c1ef4f5c783f082537db2b7acae9cb3c9687f22c8
+Candidate_model_sha256: 1fd8e5689c46a90ef0cdcc9c1ef4f5c783f082537db2b7acae9cb3c9687f22c8
+
+Static validation is not an EMF-compatible load; independent loader verification is required for changed models.

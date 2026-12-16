@@ -1,0 +1,7 @@
+Case: Angular
+Frozen Ecore SHA256: 373a9bd337ee8d1c6648434da6845f90a52d7691b35da52c8d9cd0628aa06797
+Model SHA256: 1fd8e5689c46a90ef0cdcc9c1ef4f5c783f082537db2b7acae9cb3c9687f22c8
+Model byte-identical to independently loader-verified candidate: PASS (exact byte comparison to archived Stage2 candidate).
+Local checks: XML parse, unique IDs, QName prefix resolution, MKI traces and facet/code sets, RAS membership and full ESL provenance/QSB, concern membership and source dispersion, unchanged linked region sets: PASS.
+EMF loader: Claude reported all six candidate models loaded against the frozen Ecore in targeted verification; not rerun locally. No model bytes changed after that verification.
+Final record deltas and source-context limitations: see package Final_adjudication.csv and README.md.

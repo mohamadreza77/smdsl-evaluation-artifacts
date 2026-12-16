@@ -1,0 +1,12 @@
+Case: AndroidX
+Ecore_SHA256_verified: yes
+QName_type_bounds_reference_static_check: PASS
+Original_model_unchanged_except_listed_PMRS: PASS
+All_MKI_traces_and_facets: PASS
+All_BQ_RAS_and_QSB_unions: PASS
+Concern_source_dispersion_and_region_sets_unchanged: PASS
+EMF_loader: NOT_RUN (not installed)
+Old_model_sha256: 25da0e42bc66eafb096cb702e8c9255e0f3e4fb7c886c6b45ad065cb67286a17
+Candidate_model_sha256: 56e7b2b1fdfde3881960d82d86724a2f46103f9590dae7896800aa03ce4ccd86
+
+Static validation is not an EMF-compatible load; independent loader verification is required for changed models.

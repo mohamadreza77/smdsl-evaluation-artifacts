@@ -1,0 +1,401 @@
+We have now completed the empirical groundwork and evaluation of SMDSL across all six migration cases, including the individual audits, successive corrections, and final cross-case harmonization.
+Please carefully review the attached report: SMDSL_Empirical_Evaluation_V4_LaTeX, which reconstructs and synthesizes our entire empirical journey. Drawing on your knowledge of the actual artifacts, audit rounds, accepted and rejected findings, methodological decisions, and final technical closure, independently assess whether this report:
+
+* Faithfully reflects what we actually did and learned throughout the experiment.
+* Accurately describes the evaluation framework, operational definitions, coding criteria, and final results.
+* Provides correct, meaningful, and traceable examples of the evaluation dimensions.
+* Properly distinguishes genuine SMDSL limitations from modeling errors, design trade-offs, source-document limitations, and evaluation-method limitations.
+* Draws scientifically defensible conclusions without overstating SMDSL's capabilities or the strength of the empirical evidence.
+* Captures the important observations and lessons from our journey without overlooking any significant findings.
+
+Please identify any factual inaccuracies, methodological inconsistencies, unsupported claims, misleading interpretations, or important missing observations. For each material finding, identify the relevant report section, supporting evidence, and recommended correction.
+Distinguish necessary corrections from optional editorial improvements. Do not reopen previously settled evaluation decisions unless you identify a substantive problem.
+Finally, provide your overall verdict on whether this report faithfully and comprehensively reflects our completed empirical investigation and constitutes a sound foundation for the subsequent Analytical Evaluation.
+***
+I'll read the report in full first, then check its claims against the final artifacts and the audit history.
+
+Important finding already: the report's PRE and CLEANUP definitions differ from the frozen protocol text. Checking how the cases actually coded those facets, then recomputing all figures.
+
+ASP.NET's CBQ-07 is AQ-D even though 41 of its 47 answer items have EFFECT at SE-1. Every other case scores CBQ-07 as AQ-P. Checking whether that's an evidence difference or a criterion difference:
+
+Review of SMDSL_Empirical_Evaluation_V4: findings against the final artifacts
+
+The report is numerically accurate and mostly faithful to what we did. It is not yet a sound foundation for the Analytical Evaluation. Two analytical-queryability (AQ) classifications rest on different criteria across cases. The report's PRE and CLEANUP definitions silently depart from the frozen protocol. Several conclusions also claim more than the design supports.
+
+Three of these issues (R1–R3), plus the AndroidX CLEANUP omission (R5), sit in the artifacts themselves and slipped through my own cross-case audits and the technical-closure verdict. I compared CBQ-01 and CBQ-03 criteria across cases. I never compared AQ classes against each query's answer schema, and never audited whether facets were left off because SMDSL can't represent them. None of the findings reopens a decision we already adjudicated.
+
+What I verified and found correct
+Artifacts: all 12 attached artifacts are byte-identical to the versions verified at closure. The final AndroidX model file (25da0e42…), which was missing at closure, now loads directly against the frozen Ecore.
+Summary table: every per-case value reproduces from the records: ESLs, MKIs, RA, SE, CCR, Core AQ, median QSB and MD/MDD.
+Pooled figures: these reproduce too: 852 MKIs; RA 385/465/1/1; SE 1,921/548/50; AQ 12/35/1; 180 MDs (MDD 0.211); 385 ESLs; 35/72 consolidated concerns; all eight Core QSB medians.
+Model inventory table: all cells are correct. ASP.NET's 53 Steps includes 4 nested Steps, which my first recount missed.
+Section 3.7 examples: every MKI, model element ID, SE code, answer set, QSB union and Modeling Decision reference resolves exactly. That includes ANDX-031, HIB-007, VUE-048, ASP-121 (with ASP-MD-027), JAK-070, ANG-175 (with ANG-MD-029), HIB-123, and the HIB-007 EFFECT history (2→1) against Vue 048 (1→2). It also includes the HIB-MKI-091 retirement (CCR 8/12→9/12) and the JAK-MKI-076 retirement.
+Figures 2–7: they match the data.
+Strengths: the report is candid about RA-P being the majority, QSB not measuring effort, the KC caveat, Extended queries being exploratory, and MDD not measuring effort. It separates source ambiguity from language limitations.
+Necessary corrections
+
+R1. Core query answer schemas were never harmonized (Moderate · High confidence)
+
+Report: §1.5 says the common benchmark questions "were verified to be identical across cases".
+Evidence: the query texts are identical, but the recorded answer types differ.
+Vue and ASP.NET record tuples: SET<MKI×support-level> (CBQ-04), SET<mechanism×cleanup> (CBQ-05), SET<MKI×effect-kind> (CBQ-07), SET<MKI×ordered-steps> (CBQ-08).
+Jakarta and AngularJS record SET<MKI>; AndroidX and Hibernate record Set.
+Why it matters: AQ-D requires "all attributes requested by the query". Cases were therefore judged against different requested attributes. This is the root cause of R2 and R3.
+Correction: fix one answer schema per Core query and record it in every Benchmark Query Record. Then re-check AQ for CBQ-04/05/07/08. I expect only the cells in R2 and R3 to move.
+
+R2. CBQ-07 AQ uses different criteria for ASP.NET and Hibernate (Moderate · High confidence on the inconsistency; the direction is your decision)
+
+Case	AQ	Answer items with no typed effect	EFFECT coded SE-1 / SE-2
+ASP.NET	AQ-D	0	41 / 6
+Hibernate	AQ-P	0	8 / 40
+Both cases link every answer item to a typed SemanticEffect, so the structural situation is the same.
+ASP.NET counts the effect kind as sufficient. Hibernate requires the detailed consequence. Hibernate actually has the stronger coverage.
+The other four cases each have at least one item with EFFECT:0, so AQ-P holds for them under either reading.
+Correction: after R1, pick one reading and apply it to both cases. "Kind suffices" makes Hibernate AQ-D. "Detail required" makes ASP.NET AQ-P.
+Report text affected: §3.4 ("ASP.NET obtains four direct Core answers"), §3.8 (the opposing-profiles argument), C3, Appendix B and Figure 5.
+
+R3. AndroidX CBQ-05 is AQ-P with no textual gap identified (Moderate · Medium-High confidence)
+
+AndroidX's single answer item is the Jetifier Bridge _c0038 with cleanupRequired="false". That is the same encoding as ASP.NET's 11 non-cleanup Bridges, which support ASP.NET's AQ-D.
+The AndroidX rationale names no requested part that needs textual interpretation, and the protocol requires one for AQ-P.
+Correction: set it to AQ-D, or document which requested attribute is textual.
+
+Combined effect of R2 and R3: pooled AQ-D becomes 12–14 of 48, depending on the R2 reading.
+
+If "detail required": ASP.NET becomes 3/5/0 and AndroidX 3/5/0, so §3.8's "4 vs 2 direct" contrast disappears.
+If "kind suffices": Hibernate becomes 2/6/0.
+
+R4. PRE and CLEANUP are redefined without disclosure (Moderate · High confidence)
+
+§2.2 PRE: the report says "should be satisfied … not necessarily mandatory". The normative protocol (both the 9 Nov and 23 Nov versions) says "must be satisfied". Only the superseded 8 Nov draft says "should".
+§2.2 CLEANUP: the report renames the facet "Migration-related cleanup" and adds "obsolete artifact, including recommended cleanup". The protocol says "an explicit requirement to remove or retire a temporary migration mechanism".
+What the cases actually did: practice matches the report, not the protocol. Examples:
+PRE is coded on recommendations (ANDX-009, JAK-053, ASP-031).
+AngularJS codes CLEANUP on removing leftover script tags, typings and config files (ANG-026, 164, 165, 167), and on pre-migration dead-code removal (ANG-027).
+Unsupported claim: §2.8 says the final definitions "were applied retrospectively to all six cases during cross-case verification". R1 and R5 show this was not systematic.
+Correction: record both changes as explicit protocol amendments, with the frozen wording, the new wording and the rationale. Revise the §2.8 sentence. This needs no recoding apart from R5.
+
+R5. ANDX-MKI-085 drops a facet because SMDSL can't represent it (Moderate · High confidence)
+
+Evidence: the statement says tool-generated qualified-name/import artifacts "should be cleaned up after the project runs". It is coded STEP only, and its interpretation reads: "ordinary transformation cleanup cannot be first-class in SMDSL".
+Why it matters: facet presence must be decided independently of SMDSL. Under the report's own CLEANUP definition this is CLEANUP, and AngularJS codes the same kind of evidence that way.
+Correction: add CLEANUP, almost certainly at SE-0, since _step0006 doesn't mention cleanup. RA stays RA-P.
+Effect: AndroidX SE becomes 257/30/6; the pooled total becomes 2,520 with 51 at SE-0.
+
+R6. The 76.3% SE-2 headline is misleading without a per-facet breakdown (Moderate · High confidence)
+
+	SRC	TGT	REL	BRIDGE	PRES	AUTO	CLEANUP	STEP	EFFECT	COND	PRE
+SE-2 rate	98.8%	97.6%	91.2%	85.9%	87.5%	63.9%	44.8%	41.1%	38.2%	10.7%	0.0%
+SRC, TGT and REL supply 82% of all SE-2 occurrences. Without them, SE-2 falls to 39.2% (346/883).
+C2's phrase "demonstrating value beyond merely copying prose" rests mostly on facets that become SE-2 whenever a named Feature or Transformation exists.
+Correction: add the per-facet table to §3.2 and restate C2 around it. The low COND, PRE and EFFECT rates are also the quantitative backing that §4.2 currently lacks.
+
+R7. Some conclusions claim more than the design supports (Moderate)
+
+§4.6 summary: "SMDSL provides substantial representational and analytical value over an unstructured evidence baseline." No prose-baseline task was measured. QSB counts dispersion, and AQ measures what the model can answer. Reword to what was measured, and add a "no prose-baseline task measurement" row to §5.
+Same paragraph: "the final differences … can be interpreted as legitimate differences in migration knowledge and structural expressibility." This cannot stand as written given R1–R3. Profiles also depend on modeler choices, Mapping organization (which §3.3 itself concedes), ESL granularity and extraction compression. Reword to: no remaining differences are attributable to known inconsistent criteria.
+§4.5: "Predefined benchmark questions expose analytical value" is listed as an SMDSL strength. It is a property of the evaluation method; move it.
+
+R8. The audit-channel description doesn't match the record (Moderate · Medium confidence)
+
+§1.4 independent reading: the report says the auditor "formed an independent understanding … before seeing researcher-created MKIs and models".
+The Evidence Records document this only for Vue, with a passing reference in Hibernate. The ASP.NET, AngularJS, AndroidX and Jakarta records contain no such record.
+The cross-case rounds were artifact-based by design.
+Cite this per case from the conversation logs, or narrow the claim.
+Auditor model: "Claude Opus 5.5" is not recorded per round in the artifacts. Record the model and version per round from session metadata.
+§1.4/§5 "rejected" recommendations: the report says "many"/"several" auditor recommendations were rejected. What happened is narrower: when you asked for re-adjudication, I withdrew my own blanket EFFECT/COND recodes, and item-level findings were accepted in all six cases. Say that.
+§5 auditor-limitations row: this should cite actual misses:
+the undeclared-prefix defect persisted from Vue v4 through v8 past my checks;
+the HIB-123 omission went unnoticed until the query wording was restored;
+R1–R3 and R5 passed technical closure.
+
+R9. Significant observations are missing (Moderate)
+
+Serialization integrity: the Vue v4–v8 and AndroidX v5 models were well-formed XML but could not be loaded by an EMF-style loader because of undeclared xsi:type prefixes. Plain-XML conformance checks passed them. Lesson: validate with an EMF-compatible loader.
+Core query wording drift: Hibernate CBQ-03–08 were paraphrased until v6. Restoring the frozen wording exposed the missing HIB-123. Paraphrase can silently narrow an answer set.
+Stale derived codes: Jakarta 114–117 kept RA-P after their COND recode, and ANDX-MD-014 contradicted the model flags. Derived classifications need recomputing after every edit.
+CBQ-01 is AQ-D in all six cases (§4.1 says "several"). For Vue this partly reflects NoDirectMappings added after the freeze, in v8, when the CBQ-01 definition was clarified. Disclose that this was a model change, not a metamodel change.
+Minor factual fixes
+§1.3: per the Hibernate Evidence Record, the Java conflict is inside the user guide (ESL-070's preface says Java 11; its compatibility table lists 17/21), plus a version-list difference between ESL-066 and ESL-070. It is not user guide versus migration guide.
+§4.3: the list of cases with explicit tooling evidence omits AngularJS, which has one item (ngMigration Assistant), and that item drives its AQ-N.
+§3.6 inventory: note that the Steps column includes nested Steps, so the counts can be reproduced.
+§1.5: "the final audit reported no remaining material cross-case inconsistency" needs updating after this review.
+Optional editorial improvements
+An unresolved citation key [rose2011] appears in §1.2.
+There is a typo in §4.6 ("regardings").
+Number and caption the early tables; currently only Tables 17–19 carry numbers.
+§4.2 could cite JAK-104 alongside HIB-142 under "cleanup tied to Bridge".
+§5 could note that the auditor may already know these public migrations, which limits how independent a "blind" reading can be.
+Verdict
+
+The report faithfully reconstructs the experiment's history, numbers and examples. Its main lessons hold up: evidence-first extraction, keeping answer sets independent of the model, the criterion-not-outcome principle, and separating source issues from language issues.
+
+It is not yet a sound foundation for the Analytical Evaluation. Before it can be:
+
+R1–R3 and R5 need small record-level fixes plus your decision on CBQ-07;
+R4 needs the protocol amendments documented;
+R6–R7 need the headline and conclusions recalibrated;
+R8–R9 need the audit provenance corrected and the missing lessons added.
+
+Apart from the three AQ/facet edits, these are text changes. Once they're made, I would expect the report to support the Analytical Evaluation.
+
+Want me to save this review to the project, or draft the per-facet SE table and the revised C2/C3 and conclusion wording?
+***
+We approved the attached Protocol Amendment, including the decision that CBQ-07 requires the essential semantic consequence, not just the effect kind. We have prepared a localized candidate revision after your V4 review. Please perform a targeted independent verification, not another full six-case audit.
+Use the baseline archives, candidate records/models, Record_delta.csv, Model_delta.csv, CBQ08_membership_adjudication.csv, and the approved amendment. Verify (1) the two AQ corrections and missing PRE/CLEANUP facets, including the new optional/scoped PMRs and disputed modality/permission cases; (2) CBQ-03/05 localized RAS additions; and especially (3) the CBQ-08 membership changes, because the original RAS equaled STEP membership in all six cases. Check the recorded assertion against the actual registered source context: an ordered procedure's constituent can be supported by another MKI, but runtime order, isolated advice, or a model Step alone does not justify membership. If a removed item actually contributes to a documented ordered procedure, identify the ESL and restore it; if evidence is unavailable, explicitly say so. Do not infer a new ordered procedure from the model. Preserve STEP coding unless a separately demonstrated facet error requires correction.
+Please load the three changed models against the exact frozen Ecore, verify the three PMR insertions and absence of unrelated model changes, then recompute affected RA/SE, RAS/QSB and AQ values. Source Registers, concern boundaries, MD counts, Core query wording and the metamodel are intentionally unchanged. AnswerType notation is not a concern by itself. Distinguish confirmed corrections, defensible retained choices, and genuine remaining blockers; give exact IDs and replacement values only where needed. Do not perform score normalization or reopen settled unrelated decisions. Conclude whether these candidate records can be frozen and used for V5.***
+***
+I'll unpack the six archives into isolated directories and check the frozen Ecore and the three changed models first. After that I'll go through the record deltas and the CBQ-08 membership in detail.
+
+Each candidate Evidence Record is a lossless rendering of its CSVs. Now the full record delta against the verified baseline, so I can confirm nothing beyond Record_delta.csv changed:
+
+Verdict: these candidate records can't be frozen for V5 as delivered. The PRE/CLEANUP fixes, the two AQ corrections, the CBQ-03/05 additions and the three models all check out. What remains are record-only fixes, mostly in the CBQ-08 membership delta. After those edits and a re-run of the recompute, the records can be frozen without another audit.
+
+One limit applies throughout: the archives contain no copies of the source sections. My checks of source context therefore rest on the recorded statements and the section names (locators) in the Source Registers. Where those aren't enough, I say so below.
+
+Confirmed corrections
+Models:
+The Ecore is byte-identical to the frozen one.
+The only change in each model is the inserted PMR: Vue _pmr0010, ASP.NET _pmr0015, AndroidX _pmr0007. Deleting each inserted PMR gives back the exact baseline file.
+All six models load in an EMF loader (pyecore) against the frozen Ecore, which closes the README's "no EMF loader" gap.
+AQ corrections:
+ASP.NET CBQ-07 moves from D to P: 41 of its 47 answer items record the consequence only in rationale text (EFFECT:1).
+AndroidX CBQ-05 moves from P to D: the model has a single Bridge, _c0038, with cleanupRequired=false.
+PRE/CLEANUP: these all follow the amendment and the section locators:
+ASP-030 gets CLEANUP:1 and ANDX-085 gets CLEANUP:0.
+ANDX-011 and 014 get PRE:1 with an optional PMR, so they move from RA-F to RA-P.
+PRE is removed from ANG-005 and 030, and added to ANG-018.
+ASP-025 gets PRE with an optional PMR.
+VUE-009 gets PRE with a mandatory PMR scoped to the migration-build path.
+CBQ-03/05 additions: VUE-009 in CBQ-03 is confirmed. ASP-056 in CBQ-05 is defensible: its wording is permissive ("can be replaced"), but the record presents it as evidence of the final host switch, not as the source of a cleanup obligation. Neither addition changes QSB or AQ.
+CBQ-08 membership:
+24 of the 25 removals are confirmed; ANG-102 is the open one.
+All 12 additions are confirmed: ASP-024, ANG-026, ANG-152 and ANG-160 to 168.
+ASP-108/109 were rightly removed: ESL-021 describes the request flow at runtime, and no retained item describes a remote-authentication setup procedure.
+ANG-047 is a defensible keep: it is the stated ordering requirement of the hybrid-bootstrap setup in ESL-011, not merely a runtime order.
+Remaining blockers
+B1 – ANG-035/036 break the RA/SE rule. Both are now SRC:2 only but still RA-P. The records' own interpretation says the named Feature does not capture the full admissibility rule. Change both to SRC:1 and keep RA-P. Pooled SE becomes 1919/552/51.
+B2 – Three Vue step links still point one step too early. This is the same error the candidate fixed for VUE-009. There is no count impact.
+VUE-111: _s0001 → _s0002
+VUE-107: _s0003 → _s0006
+VUE-010: _s0004 → _s0011
+B3 – CBQ-08 omissions. The candidate's rule that an item can belong to a procedure without a STEP facet was applied only to cleanup items and ASP-024. Three items of procedures the candidate already keeps are missing:
+VUE-007 and VUE-008: the Preparations and Installation phases of ESL-003. Vue QSB stays 6.
+ANDX-067: ESL-051 is "Step 2: enable Jetifier", the only numbered step of that workflow with no member. AndroidX QSB goes from 17 to 19.
+B4 – Two ASP.NET items kept against the removal rule.
+ASP-073 is a stand-alone "validate after migration" instruction in a general middleware page (ESL-038). VUE-057 and ASP-131, which are the same kind of item, were removed.
+ASP-064's order ("understand the events before choosing the insertion point") was derived by the modeler, and its section (ESL-036) is about runtime pipeline order.
+Remove both; QSB drops by 2.
+B5 – Remote-app setup is handled unevenly. The optional settings ASP-187/188/190/191 are kept, but the required configuration of the same setup is absent: ASP-182 (shared API key and app URI, the same ESL-013 as 190/191), ASP-189 and ASP-181 (ESL-012). Add all three (QSB +1). The alternative is to remove all four optional items instead.
+B6 – ASP-193's interpretation was edited without a log entry. The change is cosmetic; add it to Record_delta.
+Adjudication items where the evidence isn't available
+ANG-102: I can't establish from the locators that the lazy-loading section prescribes an order, so the removal stands for now. Restoring it would add ESL-020: AngularJS CBQ-08 QSB 21 → 22 and Core median 17.5 → 18.0.
+ANG-117 and ASP-152: both records say they need a source-order check, which I can't do. Removing ANG-117 changes no count; removing ASP-152 lowers ASP.NET QSB by 2.
+Values after B1–B5
+Unchanged: RA (383/467/1/1), Core AQ (12 D/35 P/1 N), and AQ-P for every CBQ-08.
+Changed:
+Case	CBQ-08 answer items	CBQ-08 QSB	Core QSB median
+Vue	15	6	11.0
+ASP.NET	32	16	14.0
+AngularJS	32	21	17.5
+AndroidX	19	19	13.5
+Pooled CBQ-08 QSB median: 12.5 (the candidate reported 13.0). It depends only on the final ASP.NET value.
+V5 report: the README's impact table leaves out the per-case and pooled median changes, so V5 must take these from the final recompute.
+***
+Following your targeted verification, we have completed a bounded final correction round. The attached package contains the six revised final case archives, adjudication decisions, exact record deltas, recomputed metrics, and integrity checks.
+Please independently verify the following:
+
+1. Resolution of B1–B6: Check whether each finding from your previous audit has been correctly addressed. Where we disagreed with a finding, assess our justification against the actual artifacts.
+2. Outstanding CBQ-08 decisions: Evaluate our adjudication of ANG-MKI-102, ANG-MKI-117, and ASP-MKI-152, considering the available evidence and documented source-context limitations.
+3. Preservation of artifacts: Confirm that no unintended changes have been introduced and that all six concrete models remain byte-identical to the versions you previously validated against the frozen Ecore.
+4. Quantitative correctness: Independently recompute the affected metrics, including per-case and pooled RA, SE, AQ, QSB, and the per-facet SE distributions. Verify that the updated Evidence Records faithfully reflect the CSV records.
+5. Protocol consistency: Confirm that the final corrections comply with the approved protocol amendment and our established evaluation criteria.
+
+Please treat this as a bounded closure verification, not a new unrestricted evaluation round. Nevertheless, report any newly discovered substantive error that would invalidate the results or materially affect our scientific conclusions.
+Distinguish genuine blocking issues from defensible modeling or evaluation judgments, optional improvements, and documented limitations. Do not require changes merely because an alternative representation or interpretation is possible.
+Conclude with an explicit verdict:
+
+* Are B1–B6 satisfactorily resolved?
+* Are the final artifacts technically valid and internally consistent?
+* Are the recomputed results correct?
+* Are there any remaining substantive blockers?
+* Can we freeze these six case archives and proceed to Empirical Evaluation Report V5 and subsequently the Analytical Evaluation?
+
+Please be rigorous, evidence-based, concise, and decisive.
+***
+Verifying the final closure package now: extracting the six case archives and the closure package, then checking B1–B6, the three adjudications, model integrity, and recomputing metrics.
+
+The six final case archives can be frozen and used for Report V5 and then the Analytical Evaluation. I found no remaining blocking issue: B1–B6 are resolved, and every figure I recomputed matches what you report.
+
+1. B1–B6
+B1: ANG-035/036 are now SRC:1 with RA-P. This matches their own interpretations, and the RA/SE rule now holds for both.
+B2: VUE-111 now links to _s0002, VUE-107 to _s0006 and VUE-010 to _s0011. These match the step descriptions in the model, and every trace ID in all six cases resolves to a model element.
+B3–B5: the CBQ-08 membership changes are exactly the ones agreed. VUE-007/008 and ANDX-067 are added, ASP-064/073 are removed, and ASP-181/182/189 are added. The ESL sets and QSB values were regenerated correctly.
+B6: I accept your rebuttal; my finding was wrong. The candidate CSV, the earlier v7 audit CSV and the final CSV all have the same ASP-193 Interpretation. My reference copy came from the v8 baseline Evidence Record write-up, which shows that field slightly differently. There was no data edit.
+2. ANG-102, ANG-117, ASP-152
+ANG-102 (kept excluded): defensible. The statement describes a teardown that repeats at runtime, which the amended protocol excludes.
+ANG-117 (excluded): defensible. It recommends a strategy with no sequence of steps, the same as ANG-007/178. QSB is unaffected because ESL-056 is still cited through ANG-168.
+ASP-152 (excluded): defensible as a conservative call, with one asymmetry. ASP-154 ("static assets move to wwwroot", ESL-053) has the same mapping-type wording and the same section-name-only basis, yet it is kept.
+Removing ASP-154 would change no count.
+Restoring ASP-152 would raise ASP.NET QSB from 14 to 16 and the pooled CBQ-08 median from 11.5 to 12.5, as your README already says.
+This is a judgement to disclose in V5, not an error.
+Cited conversations: the "Conversation with Claude" line ranges you cite are not in the package. They are history, not frozen evidence. All three decisions stand on the recorded statements and section names alone.
+3. Preservation
+Models: all six are byte-identical to the versions I validated earlier, and the Ecore is unchanged.
+EMF load: I re-loaded all six in pyecore against the frozen Ecore myself, and all load. This closes the "Local_EMF_rerun: Not run" entry in your integrity checks.
+Records: Source Registers, Concern Records and Modeling Decision Records are byte-identical in all six cases. The final round changed exactly 5 MKI rows and 4 CBQ-08 rows, matching Final_round_record_delta.csv; nothing else changed.
+4. Recomputation
+
+Everything was recomputed from the record files and matches every reported file:
+
+Measure	Result
+RA, pooled	383/467/1/1
+SE, pooled	1919/552/51 of 2,522 (76.09% SE-2)
+Core AQ	12 D / 35 P / 1 N
+CBQ-08 QSB per case	Vue 6, ASP.NET 14, Jakarta 5, Angular 21, AndroidX 19, Hibernate 9
+CBQ-08 QSB, pooled median	11.5
+Core QSB median per case	Vue 11.0, ASP.NET 13.0, Jakarta 8.0, Angular 17.5, AndroidX 13.5, Hibernate 10.0
+Per-case RA/SE, all 77 per-facet SE rows, and every Core and Extended query's ESL set and QSB also match.
+All 30 Evidence Record tables match their CSVs row for row.
+The V4 baseline figures in your table reproduce too: 385/465/1/1, 1921/548/50 of 2,519, and a CBQ-08 median of 16.5.
+5. Protocol consistency
+The changes comply with Amendment v1. CBQ-03 still lists only mandatory requirements, and the CLEANUP coding is unchanged.
+The CBQ-08 rule is applied consistently. Steps of documented procedures are included, while runtime order and isolated advice are excluded. STEP coding is preserved.
+Non-blocking points to disclose in V5
+The ASP-152/154 treatment rests only on section names, not on the source text.
+The three exclusion decisions should cite the recorded statements and section names; the earlier conversations belong only in the history.
+The separately attached zips have the same contents as the copies in the package's final_cases/ folder but are not the same files, so their SHAs differ. The Jakarta and Hibernate zip names also differ from the folder names inside them. V5 should cite the SHAs in your archive manifest.
+No copies of the source sections are available, which remains a limitation for CBQ-08 membership.
+Verdict
+B1–B6 resolved: Yes (B6 was my false positive).
+Artifacts valid and internally consistent: Yes.
+Recomputed results correct: Yes.
+Remaining substantive blockers: None.
+Freeze and proceed to V5, then the Analytical Evaluation: Yes, with the points above disclosed.
+***
+Following our final artifact verification and your approval of the empirical dataset, we have updated the empirical evaluation report from V4 to V5, incorporating the approved protocol amendments, final corrections, recomputed results, and your previous recommendations.
+Please carefully review the attached V5 report in light of our entire empirical evaluation journey and independently assess whether it:
+
+* Faithfully and comprehensively reflects what we actually did, observed, learned, and decided throughout the six case studies.
+* Accurately describes our evaluation framework, methodological refinements, audit process, and final adjudications.
+* Conforms to the final frozen artifacts, including numerical results, figures, tables, and illustrative examples.
+* Properly distinguishes genuine SMDSL limitations from modeling errors, source ambiguities, methodological limitations, and defensible design trade-offs.
+* Adequately addresses all material findings from your V4 review and subsequent closure verification.
+* Presents scientifically defensible conclusions without overstating the empirical evidence or overlooking significant observations.
+
+For any remaining issue, identify the relevant section, explain your concern, provide supporting evidence, and recommend a correction. Distinguish substantive issues from optional editorial improvements.
+Please treat this as a final report-level verification rather than reopening the already validated empirical artifacts.
+Finally, provide your overall verdict: Does V5 faithfully, accurately, and comprehensively reflect our empirical evaluation journey, and does it constitute a sound scientific foundation for proceeding to the Analytical Evaluation?
+***
+V5 faithfully and accurately reflects the empirical evaluation and is a sound foundation for the Analytical Evaluation. Four text-only fixes remain. None of them changes a count, a classification or a conclusion.
+
+What I checked
+Numbers: every reported number matches my recomputation from the final records. That covers Table 17, the percentages in §3.1–3.5, the per-facet table (Table 18), the model inventory (Table 19), the QSB matrix, the pooled aggregates, the before→after changes, and the CBQ-08 sensitivity figures.
+Figures 2–8: these match the final data visually, including the per-case SE shares, the AQ bars and the QSB heat map.
+Examples in §3.7–3.8: every identifier, code, trace, reference answer set, QSB and Modeling Decision resolves exactly against the final records. Vue v8 did add four NoDirectMappings (14 → 18).
+Earlier findings: all R1–R9 items and the minor fixes from my V4 review are addressed. Closure notes N1, N2 and N4 are addressed in §5.
+Necessary corrections (all text-only)
+
+V5-1. Missing provenance appendix (Moderate · High)
+
+§1.5 and the §3 introduction both point to "Appendix ??". Only Appendices A and B exist, and no archive, model or Ecore SHA appears anywhere in the report. This is closure note N3, which V5 has not addressed.
+Fix: add an Appendix C containing:
+the six final archive names and their SHA-256s (from Archive_manifest.csv);
+the six model SHAs and the Ecore SHA (373a9bd3…);
+one line on the repackaged zips and the Jakarta/Hibernate naming mismatch.
+
+V5-2. Who rechecked all 48 Core pairs is blurred (Moderate · High)
+
+§1.5 and §2.8 say "the targeted verification rechecked all 48 Core query-case pairs". The two roles were different:
+You re-derived the AQ rationale for all 48 pairs under the amended criteria.
+My Stage-2 review was explicitly targeted at the changed items, not a re-audit of all six cases.
+At closure I recomputed all 48 QSB values and the AQ totals, but I did not re-judge the AQ classes that didn't change.
+Fix: describe the two roles separately.
+
+V5-3. Two long-standing errors aren't named (Moderate · Medium)
+
+CBQ-08 answers matched STEP. The original CBQ-08 answer sets were simply the STEP-coded items in all six cases, and this passed every earlier audit. Fixing it removed 25 members, added 12 and moved the CBQ-08 median from 16.5 to 11.5, the largest metric change in the amendment stage. §3.8 describes this neutrally ("reference-answer design influences QSB"). It was also an error in deriving the answer sets, and an audit miss.
+Vue step links were off by one. VUE-009, 010, 107 and 111 pointed one Step too early from the first version onward.
+Fix: list both in §4.4 (researcher errors) and in the §5 row on LLM-auditor limitations.
+Optional: add the ANG-035/036 RA/SE slip, which the Stage-2 candidate itself introduced, to lesson (iii) in §4.3.
+
+V5-4. The source-review ordering claim rests on transcripts outside the frozen package (Uncertain · Medium)
+
+§1.4 and Table 3 cite line ranges in the "Conversation with Claude" transcripts. Those transcripts are not in the archives or the closure package, so I couldn't verify the line ranges.
+Fix: put the transcripts (or the cited excerpts) in the artifact repository, or state where they are held and that they are not part of the frozen dataset.
+Optional / editorial
+§4.3, B6 sentence: say that my reference copy came from the v8 Evidence Record text, which differed cosmetically from the v8 CSV. The final Evidence Records match their CSVs exactly.
+§5: ANG-MKI-102 cites both ESL-019 and ESL-020, not ESL-020 alone.
+§3 introduction: "results grounded in … audit conversations" contradicts §5, which treats the conversations as process evidence only.
+§3.4: "where the prose baseline is especially dispersed" should read "where the registered evidence is most dispersed", so it doesn't imply a measured baseline.
+§5: consider adding one sentence noting that each of the three review rounds before the bounded closure still found real defects. The final dataset is consistent under the checks that were run, not proven defect-free.
+Formatting:
+[rose2011] is still an unresolved citation key.
+Tables 4, 5, 11, 13 and 16 are missing from the numbering.
+Not checked: I did not open the GitHub repository (browsing wasn't requested).
+Verdict
+Faithful, accurate and comprehensive: yes. The numbers, figures, tables and examples match the frozen artifacts. Limitations are correctly separated from modeling errors, source ambiguity, method boundaries and design trade-offs, and the conclusions are appropriately bounded.
+Substantive blockers: none.
+Ready for the Analytical Evaluation: yes, once V5-1 to V5-4 are in.
+***
+I have personally reviewed, revised, and simplified the empirical evaluation report. Please review this latest version in light of our entire empirical investigation and the final frozen artifacts.
+Does the report faithfully and sufficiently reflect our experiment, evaluation framework, operational definitions, methodology, numerical results, observations, findings, limitations, and conclusions?
+Please identify only material inaccuracies, inconsistencies, unsupported claims, or important missing scientific insights.
+Keep in mind that this is an internal working report intended to support the subsequent Analytical Evaluation and serve as a foundation for composing the paper, not a publication-ready manuscript. Therefore, minor editorial issues and detailed revision histories are not our current concern.
+Please provide a concise overall verdict on whether the report is scientifically sound and sufficiently complete for us to conclude the empirical evaluation phase and proceed to the Analytical Evaluation.
+***
+The simplified report is scientifically sound, and every result in it is still correct. However, four disclosures that were added after my V4 review were lost in the simplification. Three of them need to go back in before the empirical phase is closed; none affects any number.
+
+What still checks out:
+
+Numbers: all values match the earlier V5 I verified against the frozen records. This covers the profiles, per-facet SE, AQ, QSB matrix, MDD, inventory, pooled figures and claims C1–C6.
+Figures: all 16 figure images are byte-identical to that version.
+Examples: the §3.7 examples are unchanged.
+Material issues (text only)
+The closing conclusion of §4.5 contradicts itself.
+The sentence lists extraction, ESL granularity, modeler judgement and Mapping organization "as well as the language", then continues "i.e., the final differences … can be interpreted as legitimate differences in migration knowledge and structural expressibility".
+That second half is the V4 overclaim, and it reverses the first half. The line "the study does not isolate their causal contributions" was also dropped.
+Fix: restore that line, and say only that no remaining difference is attributable to a known inconsistent criterion.
+The change of criteria after the V4 results is misdescribed (§1.5, §2.2 line 308, §2.8 lines 579–582).
+"The final definitions above were applied retrospectively to all six cases during cross-case verification" is the sentence I flagged as unsupported in the V4 review. It is still not accurate.
+What actually happened: Amendment v1 came after the V4 results. It changed the PRE and CLEANUP definitions, the AQ rule for empty answer sets, and the minimum answer content for Core queries. It was applied by re-checking targeted items, not by recoding every facet occurrence.
+The amendment moved RA-F from 385 to 383, reclassified two AQ cells, and lowered the CBQ-08 median QSB from 16.5 to 11.5.
+Table 7's PRE and CLEANUP wording also differs from the protocol PDF, and nothing in the report explains why.
+Fix: add a short paragraph naming the amendment, its timing, scope, method and effects, plus one row in the validity table.
+The CBQ-08 limitation was removed (§5).
+The CBQ-08 answer sets, and so the 11.5 median, rest on judgements made from section names, without copies of the source sections.
+The stated sensitivity is gone: restoring ASP-152 gives a median of 12.5, and restoring ANG-102 raises Angular's CBQ-08 QSB from 21 to 22.
+The lesson that the original CBQ-08 answer sets were simply the STEP-coded items in all six cases is also gone.
+Fix: one validity row covering all three points.
+The auditor description is inaccurate (§1.4). I recommend fixing this one, but it is the least serious.
+"Claude Opus 5.5" is stated as fact, but the model and version used in each round were not logged.
+"Many cross-case recommendations were rejected" is wrong: the auditor withdrew the blanket recodes during re-adjudication, and most item-level findings were accepted. Your own §1.5 says "withdrawn".
+The claim that the auditor understood the sources "before seeing" the artifacts rests on transcripts that are not part of the frozen dataset.
+
+Worth keeping for the paper (optional):
+
+Models that were valid XML still failed to load with an EMF-compatible loader. This is useful evidence for the conformance and tooling part of the Analytical Evaluation.
+"CBQ-01 is AQ-D in all six cases" is listed as a strength. For Vue, that partly depends on four NoDirectMappings added to the v8 model after the CBQ-01 criterion was clarified.
+Verdict
+
+Once items 1–3 are restored (each needs a few sentences, and item 4 is recommended), the report is complete enough to close the empirical phase and move to the Analytical Evaluation.
+***
+I have addressed your latest substantive concerns while deliberately keeping the report focused on the final methodology, definitions, results, and findings rather than the detailed revision history.
+Please review the attached version once more and assess whether it faithfully reflects our empirical investigation and final frozen artifacts.
+Focus only on material scientific inaccuracies, methodological inconsistencies, or unsupported conclusions. Remember that this is an internal working report, not a publication-ready manuscript.
+Please provide a concise verdict on whether we can close the empirical evaluation and proceed to the Analytical Evaluation.
+***
+Verdict: yes, you can close the empirical evaluation and move on to the Analytical Evaluation. The report faithfully reflects the investigation and the frozen artifacts, and no material issue blocks closure.
+
+I compared this version line by line with the previous one. All 16 figures are byte-identical and every number is unchanged, so the earlier verification against the frozen records still holds.
+
+How the four points were handled:
+
+Conclusion: resolved. The "legitimate differences" clause is gone, and the statement that the study does not isolate causal contributions is back.
+Retrospective criteria: largely resolved. §2 now says the protocol was refined during the work and that affected artifacts and results were reviewed, corrected and verified. §2.2 discloses that definitions were amended retrospectively.
+Source snapshots: acceptable for an internal report. §5 now states that, where source snapshots were missing, adjudication relied on the recorded statements and registered evidence locations.
+You could optionally add one clause saying this mainly affects CBQ-08, where the pooled median could be 11.5 or 12.5.
+Auditor description: resolved. The text no longer names a specific model version, says the auditor was "asked to establish" its source understanding, and describes accepted versus withdrawn findings accurately.
+
+One remaining sentence (minor, not blocking): §2.8 still says "The final definitions above were applied retrospectively to all six cases during cross-case verification." That suggests every facet was recoded, which didn't happen. The amended criteria were applied by re-checking the affected items and all 48 Core query–case evaluations. Suggested replacement: "…were applied through targeted re-adjudication of affected items and all 48 Core evaluations; facet coding was not exhaustively recoded." This changes no result.
+***

@@ -1,0 +1,41 @@
+Hibernate ORM 6.6.x -> Hibernate ORM 7.0.x
+Researcher artifact validation (v7_final_cross_case_harmony)
+==============================================================================
+
+Final accepted correction
+- CBQ-03 now includes HIB-MKI-123 in addition to HIB-MKI-001 and HIB-MKI-002.
+- Evidence basis: HIB-ESL-051 states that Sybase ASE XML support must be enabled before the new XML array mapping can be used.
+- CBQ-03 QSB: 5 -> 6.
+- CBQ-03 AQ remains AQ-P.
+- Core QSB: [11, 34, 6, 0, 6, 15, 54, 9]; median remains 10.
+
+Why AQ remains Partial
+- HIB-MKI-001 and HIB-MKI-002 are represented by first-class mandatory PMRs.
+- HIB-MKI-123 is evidence-derived PRE, but structurally only a scoped correspondence condition is available.
+- Its coding remains PRE:0;COND:1, so the full mandatory-prerequisite answer is not directly recoverable from first-class PMR structure alone.
+
+Unchanged evaluation profile
+- RA F/P/T/U: 70/65/0/0
+- SE 2/1/0: 357/69/4 (total 430)
+- CCR: 9/12 (75.0%)
+- Core AQ D/P/N: 1/7/0
+- Extended AQ D/P/N: 0/8/0
+- MD/MDD: 39/0.289
+
+Integrity checks
+- All eight Core Query texts remain exactly the frozen catalogue wording.
+- CBQ-03 RAS is exactly HIB-MKI-001;HIB-MKI-002;HIB-MKI-123.
+- HIB-ESL-051 contributes only HIB-MKI-123 to CBQ-03.
+- Every query's ContributingESL_IDs and QSB recompute exactly from its RAS.
+- Source Register, Migration Concern Record, MKI Record, Modeling Decision Record, and concrete model are byte-identical to v6.
+- Concrete model parses successfully and is unchanged.
+- No RA/SE/KC/MD/model recomputation is required.
+
+Artifact SHA-256
+- Source Register: 19d05241a424238d804c8e28d9725c4c7be31cf751e85950b87820cd7e2f6780
+- Migration Concern Record: 3ff3f6d35e3a665b452f5cd0fe8d9575dfeb79b62050e264e2d859d9acfadab3
+- MKI Record: 17da888dec33591991041b0f6cb7dd6bf4a22964db09f7c44d48a1a2df63f1d3
+- Benchmark Query Record: 808296c5cd562ce588b5c582c383e9808b1b7e43dcfa60ac955f25b6539a0344
+- Modeling Decision Record: 4d7e2ce7610faa2c35ed3471a28db76c3991b42693a1724a1fc664effe03c097
+- Concrete model: 2fbdf864a1e556b67d61d115b0f657d7b90af73ac5a21c2970395110c9e5e03c
+- Evidence Record: 6e0dd10e9ff2ed53de70b1ff886c708ab6571fb0935780df152ad465f531fa7d

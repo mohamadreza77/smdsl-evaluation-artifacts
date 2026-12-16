@@ -1,0 +1,309 @@
+We have now completed the Analytical Evaluation of SMDSL, building upon our empirical groundwork, observations, findings, and final frozen artifacts.
+Please carefully review the attached Report 12 and independently assess whether:
+
+The analytical framework, including the five DSL justification dimensions (J1–J5) and seven design-quality dimensions (D1–D7), is scientifically sound, meaningful, and appropriately grounded in the literature.
+The definitions, measures, assessments, examples, and numerical results are accurate and consistent with our empirical groundwork and frozen artifacts.
+The thematic analysis of the 180 Modeling Decisions (Analysis A) and the cross-case analytical demonstration (Analysis B) provide meaningful and defensible findings.
+The identified strengths, limitations, design implications, and answers to both analytical research questions are sufficiently supported by our evidence and collective experience throughout this investigation.
+Any important observations or scientific insights from our groundwork have been overlooked.
+
+Please focus on substantive scientific issues, inconsistencies, methodological weaknesses, and unsupported claims rather than minor editorial matters. Remember that this is an internal working report, not a publication-ready manuscript.
+Finally, provide a concise and decisive verdict: Is the Analytical Evaluation scientifically sound and sufficiently complete to conclude our evaluation of SMDSL?
+***
+Verdict: not yet complete, but close. Report 12 is sound in structure, and its conclusions are appropriately cautious: RQ1 is answered as a conditional justification, and RQ2 as a well-motivated language with identifiable limits. Every number I checked matches the frozen artifacts. Three revisions are needed before the evaluation can be concluded; none of them requires collecting new data. I reviewed Report 12 only; Report 11 was not attached.
+
+What I verified:
+
+J1–J3 and J5 figures: 9 of 11 facets occur in all six cases; AUTO occurs in 5 and BRIDGE in 4. The 12 AQ-D cells fall only in CBQ-01, 05 and 06. Hibernate CBQ-07 QSB is 54; MDD is 0.211; there are 72 concerns, 35 consolidated.
+D2 gap table: all values are correct, including 479 of 603 gaps (79.4%) in conditions, prerequisites, effects and procedures.
+Ecore facts: 16 concrete classes, 2 abstract, 8 enums; the multiplicities and default values the report cites are correct.
+Analysis A: the 7×6 theme table sums correctly.
+Analysis B: NoDirectMapping counts of 18/6/8/7/0/8 (47 total, 46 source Features); 22 Bridges, 8 flagged for cleanup.
+Needed before closing
+
+A1. J1's facet-recurrence measure is not independent of SMDSL (Major)
+
+The report says the measure uses evidence-derived facets "not the presence of SMDSL constructs". But the 11 facets map one-to-one onto SMDSL's constructs: SRC/TGT↔Feature, REL↔Transformation/NoDirectMapping, COND↔ApplicabilityCondition, PRE↔PreMigrationRequirement, AUTO↔AutomationDegree, STEP↔Strategy/Step, BRIDGE↔Bridge, PRES↔Preservation, EFFECT↔SemanticEffect, CLEANUP↔cleanupRequired.
+The facet list is closed, so knowledge outside it is invisible to the measure. Examples are task independence (JAK-070), tool identity and ownership, which are limitations the report itself documents.
+The measure only counts presence: CLEANUP scores 6/6 although four cases contain just one occurrence each.
+What J1 actually shows: SMDSL's categories are used in every case, not that the domain has a common core independent of the language.
+Fix:
+State that the facets mirror SMDSL's constructs.
+Add how often each facet occurs, not only whether it occurs.
+Add the recurring knowledge that falls outside the vocabulary (RA-T/U items, SE-0 occurrences, limitation themes), which also supports commonality.
+Rate J1 "supported (within SMDSL's facet framework)".
+
+A2. J2 and J3 are rated "strongly supported" partly because of how the study was designed (Moderate)
+
+J2's "72/72 multi-source concerns" follows from defining exactly 12 broad concerns per case.
+J3's "demand" is our own fixed benchmark catalogue, with no evidence from practitioners. DCQC also measures how well SMDSL answers the questions, not whether anyone needs them answered.
+The real evidence is that 46 of the 48 answer sets are non-empty and that QSB shows the answers are spread across the sources.
+Fix: rate both "supported within the evaluated corpora", and move DCQC to the D dimensions.
+
+A3. D4 and D5 are unfinished (Moderate)
+
+D4 defines six origins of modeling judgement, then defers the assessment. D5 ends with "Refer to Analysis:".
+Analysis A names three origins of judgement (enabled by SMDSL, forced by domain or source, caused by language limits) but never counts them.
+How much judgement the language itself causes is the key evidence for D4 and for J5's cost argument.
+Fix: assign a primary origin to each of the 180 existing Modeling Decisions, report counts per case, and complete the D4 and D5 rationales.
+Strongly recommended
+
+A4. Analysis A's reliability is limited. The themes were assigned after the fact by a single coder without a codebook, and the per-decision coding table isn't among the frozen artifacts. Deposit the table and have an independent coder re-code a sample of 30–40 decisions, or state this as a limitation.
+
+A5. Analysis B's Query 1 "exact match" is partly by construction.
+
+The models were corrected toward the answer sets during the audits; for example, Vue v8 added NoDirectMappings after CBQ-01 was clarified.
+Vue's 18 = 18 is also a coincidence: the 18 answer-set items point to 17 NoDirectMappings, and the 18th NoDirectMapping (_c0101) is linked only to VUE-MKI-134, which is not in the answer set.
+The sets match at source-Feature level (17 = 17), not item by item.
+Fix: present Query 1 as showing that the query runs unchanged on every model and gives consistent results, not as independent validation.
+
+A6. Two lessons from the empirical work are missing.
+
+Provenance is not part of the language. The Ecore has no evidence or source reference, so all traceability lives in external CSVs. That is why the Vue step-link errors went unnoticed for several versions, and why source conflicts survive only as rationale text. Together with the report's own point about epistemic status (documented, inferred, assumed or unknown), this suggests one design implication: a first-class evidence link carrying that status.
+D7 realization: several hand-written model files were valid XML but would not load in EMF, and these defects were caught only by late external checks. That qualifies the "Supported through Ecore/EMF" assessment.
+Optional: NoDirectMapping and OperatorHelp require at least one Operator, which is another mandatory field that can exceed the evidence (D5).
+
+A7. Consistency points (minor).
+
+D5 versus CBQ-05: D5's argument about Bridge's cleanupRequired defaulting to false appears to contradict the AQ-D results for AndroidX and ASP.NET CBQ-05. Say why it doesn't: CBQ-05 asks only whether an explicit retirement direction is documented, whereas the Hibernate CBQ-04 "MANUAL" values are unsupported positive claims.
+Dimension names: D-dimension names differ between the table, the section headings and the figure (for example, D5 is "Completeness/Correctness" in the table but "Semantic Integrity" in its section).
+AQ figure: it labels AQ-N as "Unsupported" and has no case labels.
+Literature traceability: add a short table mapping each J and D dimension to its source principle and to the evidence used. Kahraman is named as a backbone source but is never applied.
+***
+Independently classify the 36 blinded Modeling Decisions using the attached coding guide, assigning one theme, one origin and a brief rationale to each decision.
+Afterward, I will provide our complete 180-decision classification table. Compare the classifications, audit the full dataset, verify aggregate counts, identify questionable assignments by DecisionID, and recommend justified corrections. Pay particular attention to language-limitation-driven and mixed decisions.
+Assess the methodological soundness of the classification without treating this audit as independent human inter-rater validation.
+***
+I coded all 36 sampled decisions blind, giving each one theme, one origin and a short rationale. The codes are in Claude_BlindSample36_coding.csv. I also saved them to the project as claude/MD_BlindSample36_Claude_coding.csv before seeing your labels, so the saved copy shows what I coded blind.
+
+How independent these codes are:
+
+I am not an independent human coder. I am probably the same kind of model that produced your origin labels, so our errors may be correlated.
+I had already seen many of these decision records during the audits.
+Report 12 had shown me one theme label in this sample: ANDX-MD-005 = G.
+I also already knew Report 12's list of SMDSL limitations, which may have pushed me toward O4 on alternatives, scoped prerequisites, tools and cleanup.
+Your origin labels and Analysis A's per-decision theme codes were not visible to me.
+Blind codes
+Origin	Theme	Decisions
+O1 domain-driven (12)	N	ASP-004; HIB-004, HIB-005; JAK-011; VUE-002, VUE-011, VUE-012, VUE-017, VUE-018
+	R	ASP-015
+	C	ANDX-014; JAK-026
+O2 evidence-driven (6)	E	ASP-027; ANDX-023; ANG-026
+	C	ANDX-031
+	W	ANG-002; JAK-027
+O3 representation-driven (15)	R	ASP-008, ASP-017; ANDX-003, ANDX-011; ANG-003, ANG-012, ANG-017
+	G	ASP-020; ANDX-005; HIB-010; JAK-024; VUE-006
+	N	HIB-012
+	W	HIB-029
+	A	JAK-025
+O4 language-limitation (3)	A	ANG-029: no construct for an assessment tool, so the item was left unrepresented
+	C	JAK-021: the record itself names the missing status vocabulary
+	N	HIB-021: three alternatives collapsed into one Transformation, with the choice left as text
+O5 mixed	—	none assigned
+
+Totals by theme: N 11, R 8, G 5, C 4, E 3, W 3, A 2.
+
+Lowest-confidence calls. The CSV gives the alternative label for each:
+
+O1 vs O3: ASP-008, ASP-017, HIB-005, ANG-003.
+O3 vs O4: HIB-021, HIB-012.
+O1 vs O4: ANDX-014, where the requirement's scope has no structural carrier.
+O2 vs O4: ANDX-031 (the cleanup flag defaults to false, so "unspecified" can't be expressed) and ANG-002 / JAK-027 (nothing marks an order as synthesized rather than taken from the source).
+Theme only: JAK-025 (A vs W) and ANG-026 (E vs N).
+Where the coding guide is weak
+
+These are the places I'd expect most disagreement with your table:
+
+O1 vs O3 has no clear boundary. When the source settles an equivalence itself (HIB-005: "no direct replacement"), it's unclear whether the decision is domain-driven or a pure encoding choice. I coded equivalence and alternative judgements as O1 and choices between roles or levels of granularity as O3. The guide should say which.
+O4 requires a limitation "grounded in the record". Many records never mention the metamodel even when the result is a textual fallback, as in HIB-021. The guide needs a rule for limitations that are implicit in the outcome; otherwise O4 will be undercounted, or applied inconsistently.
+O5 is very sensitive to the coder. Several decisions combine an evidence issue with a missing way to mark provenance or the "unspecified" case. Strict O5 use and a "pick the principal trigger" rule will give quite different O4 and O5 counts. Whichever is chosen, the co-origins should be recorded, as the guide asks.
+The sample is small. It has six decisions per case, and several obvious O4 candidates are not in it, such as HIB-MD-031 (cleanup on Preservation) and the decisions about where to host a Strategy. Agreement on these 36 will therefore say little about how reliable O4 coding is across all 180.
+
+Send the full 180-decision table when it's ready. I'll compare it with these blind codes, check the aggregate counts, and audit every O4 and O5 assignment.
+***
+Attached is our complete classification of the 180 Modeling Decisions.
+Please:
+
+Compare your 36 blinded classifications against ours. Calculate percentage agreement and Cohen's kappa separately for themes and origins.
+Identify and explain disagreements by DecisionID.
+Audit all 180 classifications, paying particular attention to O1 versus O3, implicit language limitations (O4), and mixed origins (O5).
+Recommend precise refinements to the coding guide and justified classification corrections.
+Provide a revised classification CSV and updated cross-case distributions if corrections are warranted.
+Assess whether the findings and interpretations in Analysis A remain defensible.
+
+Preserve the original classifications for traceability and do not modify the frozen empirical records. Distinguish substantive coding errors from reasonable differences in judgement.
+***
+The classification holds up, and Analysis A's findings remain defensible. Theme coding is reliable. Origin coding is only moderately reliable, mainly because O1 (domain-driven) and O3 (representation-driven) are hard to tell apart. Language-limitation decisions (O4) are probably undercounted. All 180 records match the frozen Modeling Decision records exactly, and your theme counts reproduce Report 12.
+
+This is a check between two LLMs (very likely from the same model family), not human inter-rater validation. I had also seen these records before coding.
+
+1. Agreement on the 36 blind-coded decisions
+	Agreement	Cohen's κ (95% CI)
+Theme	32/36 (88.9%)	0.86 (0.72–0.97)
+Origin (five codes)	27/36 (75.0%)	0.64 (0.41–0.83)
+Origin with O1 and O3 merged	33/36	0.81
+O4 or O5 vs the rest	35/36	0.84
+2. Disagreements
+Theme:
+ASP-008 and ASP-017: your code N is better than my R.
+ANG-017: your C is defensible.
+ANG-026: I recommend E rather than W. The question is about the source's scope, not about ordering, matching ANDX-024 and JAK-018.
+Origin: six of the nine disagreements are O1↔O3 swaps, running in both directions: ASP-008, ASP-017, HIB-005, JAK-011, VUE-002 and VUE-006. Your table also treats this boundary inconsistently:
+Decisions where the source explicitly says there is no equivalent are O3 in HIB-005, ASP-010, HIB-027, JAK-007 and ANG-031.
+Comparable decisions are O1 in VUE-011, ANG-006, ANG-021, HIB-004 and HIB-037.
+ANG-021 and ANG-031 cover the same filter/orderBy items but have different origins.
+Other origin differences:
+ANDX-014: your O4 is defensible.
+HIB-021: should be O4, explained under the corrections below.
+3. Full-table audit
+
+Corrections: 8 decisions, original codes kept alongside
+
+HIB-006, HIB-008, HIB-021: O5 → O4. The same pattern (alternatives whose choice stays in free text) is O4 in ASP-001, ASP-012, JAK-019 and HIB-039. HIB-008 and HIB-039 are encoded identically but were coded differently.
+VUE-006: O1 → O3. It is the only granularity-theme decision coded O1.
+JAK-008: O1 → O5 (O1+O4). The vendor-continuation status survives only as text, and JAK-021 itself records that SMDSL has no status vocabulary for it.
+ASP-005: O3 → O5 (O3+O4). The record describes an artificial source-side placement chosen "to avoid a target→target Transformation". This is the same missing-intermediate-phase limitation as ANDX-028 and HIB-033.
+Themes: ANG-026 W → E, and ANDX-001 R → C (your guide lists support lifecycle under C).
+
+Flagged, not changed: ANDX-014, HIB-028, HIB-012, ANG-009, the ASP-012 vs ASP-017 pair, and 15 rows on the O1/O3 boundary. These are reasonable differences in judgement.
+
+Patterns across the table:
+
+O4 follows the existing limitation tags almost one-to-one. 24 of the 25 O4 codes carry an IllustrativeDesignLimitation tag, and 24 of the 25 tags became O4. In practice, O4 mostly records whether the researcher wrote the limitation into the decision record. Implicit limitations like ASP-005 and JAK-008 are missed, so treat the O4 count as a minimum.
+O5 was mostly a Hibernate-only label. Six of the seven original O5 codes were Hibernate decisions labelled "D+L", while the same pattern elsewhere was coded O4.
+
+Audited counts:
+
+Origin	Original	Audited
+O1	36	34
+O2	27	27
+O3	85	85
+O4	25	28 (15.6%)
+O5	7	6
+O4 + O5	32	34 (18.9%)
+
+Audited themes: R 53, N 47, C 25, A 15, E 15, G 13, W 12. All seven themes now occur in all six cases.
+
+4. Coding-guide refinements
+Separate O1 from O3 with a clear rule. Code O3 when the source itself states the distinction and the modeler only picks the matching construct; code O1 when the modeler had to determine it. Report O1+O3 combined as the main figure.
+Let O4 be grounded by the outcome as well as the record. A textual fallback, artificial hosting or placement, a mandatory value assigned without evidence, or an omission counts if it can be traced to a specific metamodel element. Assign origins without seeing the limitation tags.
+Fix standard codes for recurring patterns: alternatives with a free-text choice → O4; the same plus a material domain judgement → O5; mandatory-value assignment questions → O4.
+Theme tie-breaks: support lifecycle → C; the source's role or scope → E; relations between alternative paths → N.
+Record a secondary origin for every row, so you can report O4 both as primary origin and as any origin.
+Use a second coder who is blind to the tags and the first codes, ideally a human. Report κ with confidence intervals.
+5. Is Analysis A still defensible?
+
+Yes, with these updates:
+
+"Predominantly semantic" still holds: R + N = 100/180 (55.6%). That describes what decisions are about, not why they were needed. 57 of those 100 are O3 encoding choices made with adequate constructs.
+"Judgement ≠ poor design" is supported: 66% of decisions are non-defect O1/O3 judgements, 15% are driven by the evidence, and 15.6–18.9% stem from language limitations.
+Where O4 concentrates matches Report 12's design implications: alternative sets, scope, lifecycle and cleanup placement, tool identity and mandatory values, and Strategy hosting and end state. This match is partly circular, because the tags were written with the same list of limitations in mind.
+Caveats Report 12 must state:
+The O4 count is a minimum.
+The O1/O3 split has low reliability.
+All coding was done retrospectively by LLMs.
+The decisions were logged by a single researcher.
+The counts describe recorded decisions, not effort or cost.
+
+The audited table keeps all original columns and appends Audit* columns: ModelingDecisionThemes_with_origins_audited.csv. The full write-up, including per-case tables and the theme × origin crosstab, is MD_coding_audit_report.md. I saved both to the project.
+***
+We have now revised and completed the Analytical Evaluation of SMDSL, building upon our empirical groundwork, findings, frozen artifacts, your previous audit (A1–A7), and the supplementary Modeling Decision classification audit.
+We have adopted ModelingDecisionThemes_with_origins_audited.csv as the authoritative analytical classification artifact.
+Please critically review the attached updated Report12 and assess whether:
+
+The analytical framework, including the five DSL justification dimensions (J1–J5) and seven design-quality dimensions (D1–D7), is scientifically sound, meaningful, and appropriately grounded in the literature.
+The definitions, measures, assessments, examples, numerical results, and interpretations are accurate, internally consistent, and aligned with our frozen empirical artifacts.
+Analysis A, including both thematic and origin-based classifications of the 180 Modeling Decisions, is methodologically defensible, accurately reflects the audited classifications, and appropriately acknowledges the coding limitations.
+Analysis B provides meaningful and defensible evidence of reusable analytical processing while appropriately distinguishing structural queryability from semantic completeness and correctness.
+The identified strengths, limitations, design implications, and answers to both analytical research questions are sufficiently supported by our evidence and collective experience throughout this investigation.
+Any important scientific observations or insights from our groundwork have been overlooked.
+
+Specifically, reassess your previous findings A1–A7 and classify each as resolved, partially resolved, or unresolved. Identify whether the revisions have introduced any new inconsistencies or methodological weaknesses.
+Please distinguish between:
+
+Necessary corrections before concluding the evaluation.
+Optional improvements that can be addressed during manuscript preparation.
+Limitations that should be acknowledged rather than resolved through additional experiments.
+
+Focus on substantive scientific issues rather than minor editorial matters. Remember that Report12 is an internal working report, not a publication-ready manuscript. Do not recommend reopening the empirical evaluation, modifying the frozen metamodel, or expanding the experimental scope unless a substantive methodological deficiency warrants it.
+Finally, provide a concise, critical, and decisive verdict: Is the Analytical Evaluation scientifically sound, defensible, and sufficiently complete to conclude our evaluation of SMDSL?
+***
+Verdict: the Analytical Evaluation is scientifically sound and defensible. Once three short text corrections are made (N1–N3 below), it is complete enough to conclude the evaluation of SMDSL. None of the corrections changes a number or a conclusion. No reopening of the empirical work, no metamodel changes and no new experiments are needed.
+
+What I checked
+Numbers: every figure in the report matches the frozen artifacts. That covers:
+the J1 facet table (case totals 425/479/358/535/295/430, 2,522 overall);
+J3's direct-coverage values, the 46 of 48 non-empty answer sets and the median QSBs;
+J5's count of 28 + 6 limitation-related decisions;
+D2's 603 structural gaps;
+the D4 metamodel inventory and the D5 metamodel facts;
+Analysis B's tables.
+Classification file: your FINAL classification file is identical to my audited version, and Analysis A's theme and origin tables reproduce exactly from it: themes 53/47/25/15/15/13/12; origins O3 85, O1 34, O4 28, O2 27, O5 6.
+Figures: the four remaining figures are unchanged from the version I checked before.
+Status of A1–A7
+ID	Status	What remains
+A1: J1 circularity	Partially resolved	The rating, frequency column and caveat note are good. But the sentence claiming the measure "avoids arguing that a DSL is justified merely because we used its own metamodel" is still there and contradicts the note. The note also understates the issue as "informed by … SMDSL": the 11 facets correspond one-to-one to SMDSL constructs.
+A2: J2/J3 ratings	Resolved	—
+A3: D4/D5 unfinished	Largely resolved	D4 and J5 now use the origin counts, with a proper non-causal caveat. D5 still ends with "Assessment: Partially supported;" and no reasoning.
+A4: Analysis A reliability	Partially resolved	The guide, the table, the audit and a limitation note are all there, but the note misstates who did the coding (N1).
+A5: Analysis B Query 1	Resolved	—
+A6: Overlooked insights	Partially resolved	Provenance and epistemic status are now in D5 and the design implications. Still missing: the realization lesson for D7. Hand-written model files were valid XML but would not load in EMF, and this was caught only by late external checks.
+A7: Consistency	Partially resolved	Fixed: the D5-vs-CBQ-05 reconciliation, dimension names in the text, and a literature mapping. Still open: the D-profile figure uses different dimension names, the AQ figure labels AQ-N "Unsupported", D5's literature row names no source, and D3 cites the OML paper instead of Wand–Weber directly.
+Necessary corrections (text only)
+N1. Analysis A misdescribes who did the coding (Moderate).
+The note says the themes were assigned "by a single coder (the author)" and says nothing about the origin labels.
+Your coding guide states those labels were produced by an LLM and "must not be described as independent human coding". Both the origin assignment and its audit were done by LLMs, most likely from the same model family.
+Say this explicitly, and change the FINAL CSV's CodingStatus field, which still reads "Provisional … pending researcher/auditor review".
+Report κ next to the agreement percentages (theme 0.86, origin 0.64), and say that the O4 count is a minimum.
+N2. Fix J1's contradiction (Moderate).
+Replace the parenthetical with something like: facets were coded from evidence rather than inferred from model constructs, but because the facet vocabulary mirrors SMDSL's construct categories, CFR shows recurrence of SMDSL's categories rather than a language-independent domain core.
+Name the one-to-one correspondence. The current rating can stay.
+N3. Complete D5's assessment (Minor). Add one sentence. For example: valid models can carry automation values the evidence doesn't support, and cleanup and modality values that are only defaults; evidence and epistemic status are kept outside the model.
+Optional, during manuscript preparation
+D7: add the serialization lesson and qualify "technical realization supported".
+O3 wording: don't describe O3 decisions as "enabled by SMDSL's semantic distinctions". O3 means encoding choices that don't indicate a defect, and it includes all 13 granularity-theme decisions.
+Figures: align the figure's dimension names with the text, and relabel AQ-N in the AQ figure.
+Literature: cite Wand–Weber directly for the D3 defect types, name sources for D5, and show how the Kahraman framework is actually applied.
+Analysis B:
+Add a footnote that Vue's "18 RAS MKIs vs 18 retrieved NDMs" is a coincidence of counts. The answer set reaches 17 NoDirectMappings; the 18th (_c0101) is reached only through VUE-MKI-134.
+Deposit the Java query runner and its outputs.
+Limitations to acknowledge rather than resolve
+Users and effort: there is no evidence from practitioners, usability, effort or a prose baseline. The report already says this.
+Facets: the facet vocabulary is not independent of SMDSL.
+Coding: there was one modeler, and the decision coding is LLM-assisted with an LLM audit. The O4 count is a minimum, and the split between O1 and O3 is not reliable.
+Analysis B is illustrative, not a sample. Its three queries were picked when their AQ results were already known: one success and two known limitation cases. They show that the same query runs on every model and expose limitations, but they don't estimate answerability.
+Source snapshots: some CBQ-08 judgements were made without copies of the source sections, a limitation carried over from the empirical phase.
+***
+Please conduct a final verification of the attached Report12, finalized Modeling Decision classification CSV, and revised coding audit report.
+Confirm whether N1–N3 from your previous audit have been satisfactorily addressed, all numerical results and interpretations remain consistent with the frozen artifacts, and no new substantive inconsistencies have been introduced.
+Note that the researcher individually reviewed, refined and approved all 180 final classifications.
+Focus exclusively on substantive scientific and methodological issues, excluding previously acknowledged limitations and deferred editorial improvements.
+Provide a concise and decisive verdict: Can we officially conclude the Analytical Evaluation of SMDSL and freeze its artifacts?
+***
+Verdict: yes. You can officially conclude the Analytical Evaluation of SMDSL. Before freezing the artifacts, make one small labelling fix to the audit report (F1 below). It changes no result.
+
+N1–N3 are resolved:
+
+N1 (coding provenance): the Analysis A note now says the origin labels were first proposed by an LLM. It says you reviewed, refined and approved all 180 theme and origin labels, and that the consistency audit was done by an LLM. It also restates that this is not independent human inter-rater validation and that I had prior exposure to the records. Adding κ was optional and wasn't done, which is fine.
+N2 (J1 contradiction): the parenthetical claiming the measure "avoids arguing…" is gone. The report now says the facets closely correspond to SMDSL's categories, and that CFR measures recurrence within that framework, not a language-independent domain core.
+N3 (D5 assessment): D5 now has a real rationale, covering mandatory classifications, default values and the missing evidence and epistemic-status abstractions.
+Also new: Analysis B now states that its three queries were deliberately selected and do not estimate overall answerability. That is an appropriate addition.
+
+Consistency with the frozen artifacts:
+
+Report text: the only changes are the ones above plus dropping "only" from J5. All numbers and tables are unchanged, and the four figures are byte-identical to the version I verified before.
+Classification CSV: the values in every retained column are identical to the FINAL file I verified previously. The theme and origin distributions still reproduce: themes 53/47/25/15/15/13/12; origins O3 85, O1 34, O4 28, O2 27, O5 6.
+Dropped column: the CodingStatus column was removed. This is minor, but the CSV now no longer says that the origin labels were LLM-proposed and then approved by you. Add one line saying so in the file header or a README.
+
+F1, to fix before freezing (Moderate, provenance only):
+
+The revised audit report still reads as written by me ("My blind codes…"), but it contains your edits:
+The section disclosing that this was an LLM-vs-LLM check, that I had prior exposure, and that I am likely the same model family as the original coder was removed.
+"O4 is a lower bound" was changed to "not an established lower bound". That softer wording is defensible.
+The caveats were rewritten.
+A statement that you reviewed all 180 decisions was added to G6, in my voice. I can't verify that claim.
+Report 12 itself keeps the independence disclosures, so the science is unaffected. But a frozen artifact shouldn't attribute your statements to the auditor.
+Fix, either way:
+freeze my original report (claude/MD_coding_audit_report.md in the project) as the audit of record, and keep your version as a separately labelled researcher addendum; or
+restore the removed section and mark every edit you made.
+***
