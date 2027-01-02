@@ -96,9 +96,3 @@ The final packages provide the recorded evidence chains, model traces, decisions
 - The query runner is a **structural demonstration**, not an EMF conformance validator and not a migration-execution engine.
 - The study does not establish practitioner usability, comparative superiority, reduced migration effort, or migration correctness in deployed applications.
 - The repository retains historical audit versions; choose the final folders above when reproducing reported results.
-
-## Citation and reuse
-
-If these artifacts support your research, please cite the associated SMDSL publication. The journal manuscript's final bibliographic details will be added after publication.
-
-**License:** No explicit license file is currently included. Public access to the repository does not itself grant an open-source or open-data reuse license.
