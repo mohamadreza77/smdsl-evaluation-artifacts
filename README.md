@@ -2,7 +2,7 @@
 
 Research artifacts accompanying **“Modeling Software Platform Migration Knowledge: An Empirical and Analytical Evaluation of SMDSL”**, a manuscript prepared for *Software and Systems Modeling (SoSyM)*.
 
-**SMDSL** is an EMF/Ecore-based domain-specific language for describing software platform migration knowledge: source and target capabilities, correspondences, applicability conditions, prerequisites, temporary compatibility mechanisms, preservation, semantic effects, and migration procedures. The evaluation studies the language's *representational and analytical capabilities*. It does **not** assess automated migration execution or developer productivity.
+**SMDSL** is an EMF/Ecore-based domain-specific language for describing software platform migration knowledge: source and target capabilities, correspondences, applicability conditions, prerequisites, temporary compatibility mechanisms, preservation, semantic effects, and migration procedures. The evaluation studies the language's *representational and analytical capabilities*.
 
 ## Repository at a glance
 
@@ -12,7 +12,7 @@ Research artifacts accompanying **“Modeling Software Platform Migration Knowle
 - Final case records, concrete SMDSL models, earlier revisions, and audit histories.
 - The [SMDSL Ecore metamodel](SMDSL.ecore), [cross-case structural query runner](FrozenModelQueries.java), and [audited Modeling Decision classifications](ModelingDecisionThemes_with_origins.csv).
 
-These are results for the selected documentation corpora; they are not population estimates or claims about the quality of migration outcomes.
+These are results for the selected documentation corpora.
 
 ## Authoritative final case packages
 
@@ -51,7 +51,7 @@ Some final packages also include a separate final-adjudication note. The Source 
 - **BQ / RAS:** a benchmark question and its evidence-derived reference answer set.
 - **MD (Modeling Decision):** a recorded non-trivial representational choice.
 
-The empirical evaluation uses five dimensions: **RA** (Representational Adequacy), **SE** (Structural Explicitness), **KC** (Knowledge Consolidation), **AQ** (Analytical Queryability), and **MJ** (Modeling Judgement). **QSB** measures the dispersion of evidence needed to answer a query; **MDD** measures recorded modeling-decision frequency. Neither is a direct measure of developer effort.
+The empirical evaluation uses five dimensions: **RA** (Representational Adequacy), **SE** (Structural Explicitness), **KC** (Knowledge Consolidation), **AQ** (Analytical Queryability), and **MJ** (Modeling Judgement). **QSB** measures the dispersion of evidence needed to answer a query; **MDD** measures recorded modeling-decision frequency.
 
 ## Analytical materials
 
@@ -85,14 +85,7 @@ For EMF-level inspection or validation of the concrete models, use [`SMDSL.ecore
 
 ### Ecore file and line endings
 
-The repository's `SMDSL.ecore` is the **LF line-ending** version of the frozen metamodel. The archived development copy uses CRLF endings. Their text agrees after line-ending normalization, although their **byte-level SHA-256 hashes differ**:
-
-| Copy | SHA-256 |
-| --- | --- |
-| Archived CRLF copy | `373a9bd337ee8d1c6648434da6845f90a52d7691b35da52c8d9cd0628aa06797` |
-| Repository LF copy | `3ae08d54fbcf5ea223aca378713b36dc9961201b7c4431d22084122033125a46` |
-
-This difference does not indicate a semantic change to the metamodel.
+The repository's `SMDSL.ecore` is the **LF line-ending** version of the frozen metamodel. The archived development copy uses CRLF endings. Their text agrees after line-ending normalization, although their **byte-level SHA-256 hashes differ**: This difference does not indicate a semantic change to the metamodel.
 
 ## Scope and reproducibility notes
 
